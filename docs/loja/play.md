@@ -3,9 +3,9 @@
 > Textos para copiar na Play Console (**Crescer → Presença na loja →
 > Página principal da loja**). Os limites foram contados caractere por
 > caractere (o número ao lado de cada campo). Idioma padrão: **pt-BR**;
-> acrescente **en-US** e **es-419** em *Gerenciar traduções → Adicionar
-> traduções próprias*. Os textos só descrevem o que o jogo já tem. O tema é
-> dedução lógica (capivaras escondidas num tabuleiro), não "objetos
+> acrescente **en-US**, **es-419**, **fr-FR**, **de-DE** e **it-IT** em
+> *Gerenciar traduções → Adicionar traduções próprias*. Os textos só
+> descrevem o que o jogo já tem. O tema é dedução lógica (capivaras escondidas num tabuleiro), não "objetos
 > escondidos".
 
 ## Dados gerais
@@ -19,7 +19,7 @@
 | Site | `https://www.chstech.dev.br` |
 | Política de privacidade | `https://capitermas.vercel.app/privacidade` |
 | Ícone (512 × 512) | `docs/loja/icone-512.png` |
-| Recurso gráfico (1024 × 500) | `docs/loja/banner-1024x500.png` (um só para os três idiomas; sem texto além da marca) |
+| Recurso gráfico (1024 × 500) | `docs/loja/banner-1024x500.png` (um só para todos os idiomas; sem texto além da marca) |
 | Capturas de tela (celular) | `docs/loja/capturas/play/<idioma>/01…06-*.png` (1080 × 1920, retrato, 6 por idioma) |
 
 ### Capturas e recurso gráfico
@@ -29,8 +29,9 @@ dirigido pelo Playwright), montadas com o Pillow: fundo da paleta do jogo,
 uma frase curta no topo e a tela com cantos arredondados. Ordem: partida
 (fase 39, 8×8 com pedras e laranjas), dica, lista de fases, vitória, fase
 do dia e início; a loja fica de fora. Em cada idioma (`pt-BR`, `en-US`,
-`es-419`) suba as da pasta correspondente. As mesmas telas em 1290 × 2796,
-para a App Store (iPhone 6,7"/6,9"), ficam em
+`es-419`) suba as da pasta correspondente. Ainda não há capturas em
+francês, alemão e italiano: até gerá-las, essas fichas usam as de
+`en-US`. As mesmas telas em 1290 × 2796, para a App Store (iPhone 6,7"/6,9"), ficam em
 `docs/loja/capturas/app-store/<idioma>/`. Para refazer (precisa do
 Playwright instalado numa pasta fora do repositório; veja o topo do
 script):
@@ -168,6 +169,133 @@ A TU RITMO
 Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
 
 ¡Encuentra al capi!
+```
+
+> Francês, alemão e italiano foram traduzidos sem revisão de um falante
+> nativo: vale uma leitura antes de publicar. As páginas de privacidade e
+> termos continuam em português, inglês e espanhol.
+
+## Francês (França) — fr-FR
+
+**Nome do app** (27/30)
+```text
+CapiFind! Puzzle de logique
+```
+
+**Descrição curta** (79/80)
+```text
+Trouve le capi ! Un capybara par ligne, colonne et couleur. Que de la logique !
+```
+
+**Descrição completa** (1655/4000)
+```text
+Les capybaras se sont cachés sur la grille ! Dans CapiFind!, chaque niveau est un puzzle de logique : une grille de blocs colorés avec des capybaras cachés, et ta mission est de trouver où est chacun, rien qu’en réfléchissant.
+
+COMMENT JOUER
+• Il y a un capybara dans chaque ligne, chaque colonne et chaque couleur : chaque couleur cache un seul capybara.
+• Les capybaras ne se touchent jamais, même en diagonale.
+• Les pierres occupent leur case : pas de capybara là.
+• Les oranges affichent un nombre : combien de capybaras se trouvent dans les cases autour.
+• Un appui pose une feuille (pas de capi ici) ; un double appui rapide trouve le capi !
+
+QUE DE LA LOGIQUE, JAMAIS DE HASARD
+Chaque niveau a une seule solution, et on y arrive toujours par déduction. Si tu bloques, il y a toujours une prochaine étape logique qui attend d’être trouvée.
+
+DES INDICES QUI EXPLIQUENT
+Bloqué ? L’indice ne te donne pas la réponse toute faite : il met en avant les cases qui comptent et explique le raisonnement, pour que tu apprennes l’astuce et la réutilises dans les niveaux suivants.
+
+3 LOUPES PAR NIVEAU
+Tu as cherché un capybara là où il n’y en a pas ? « Pas de capi ici ! » s’affiche et tu perds une loupe. Prends ton temps et essaie de finir sans en perdre une seule.
+
+60 NIVEAUX ET UN DÉFI DU JOUR
+La campagne compte 60 niveaux qui font découvrir peu à peu des grilles plus grandes, des pierres et des oranges. Et chaque jour, un nouveau défi pour garder l’esprit vif.
+
+À TON RYTHME
+Des couleurs joyeuses et des capybaras adorables. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
+
+Trouve le capi !
+```
+
+## Alemão (Alemanha) — de-DE
+
+**Nome do app** (21/30)
+```text
+CapiFind! Logikrätsel
+```
+
+**Descrição curta** (80/80)
+```text
+Finde das Capi! Ein Capybara pro Zeile, Spalte und Farbe. Nur Logik, kein Raten!
+```
+
+**Descrição completa** (1592/4000)
+```text
+Die Capybaras haben sich auf dem Spielfeld versteckt! In CapiFind! ist jedes Level ein Logikrätsel: ein Feld aus bunten Blöcken mit versteckten Capybaras, und deine Aufgabe ist es, nur durch Nachdenken herauszufinden, wo jedes einzelne sitzt.
+
+SO WIRD GESPIELT
+• In jeder Zeile, jeder Spalte und jeder Farbe ist ein Capybara: Jede Farbe versteckt genau eins.
+• Capybaras berühren sich nie, auch nicht diagonal.
+• Steine belegen ihr Feld: Dort ist kein Capybara.
+• Orangen zeigen eine Zahl: wie viele Capybaras in den Feldern drumherum sind.
+• Einmal tippen legt ein Blatt (hier ist kein Capi); schnelles Doppeltippen findet das Capi!
+
+NUR LOGIK, KEIN RATEN
+Jedes Rätsel hat genau eine Lösung, und du kommst immer allein durch Logik ans Ziel. Wenn du feststeckst, wartet immer ein nächster logischer Schritt darauf, entdeckt zu werden.
+
+TIPPS, DIE WAS BEIBRINGEN
+Festgefahren? Ein Tipp verrät nicht einfach die Lösung: Er hebt die wichtigen Felder hervor und erklärt den Gedankengang, damit du den Trick lernst und in späteren Leveln anwendest.
+
+3 LUPEN PRO LEVEL
+Ein Capybara gesucht, wo keins ist? „Hier ist kein Capi!“ erscheint und du verlierst eine Lupe. Denk in Ruhe nach und versuch, ohne Verlust ans Ziel zu kommen.
+
+60 LEVEL UND EIN TAGESRÄTSEL
+Die Kampagne hat 60 Level, die nach und nach größere Spielfelder, Steine und Orangen einführen. Und jeden Tag gibt es ein neues Rätsel, das deinen Kopf fit hält.
+
+IN DEINEM TEMPO
+Fröhliche Farben und knuffige Capybaras. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
+
+Finde das Capi!
+```
+
+## Italiano (Itália) — it-IT
+
+**Nome do app** (26/30)
+```text
+CapiFind! Puzzle di logica
+```
+
+**Descrição curta** (72/80)
+```text
+Trova il capi! Un capibara per riga, colonna e colore. Solo logica pura!
+```
+
+**Descrição completa** (1513/4000)
+```text
+I capibara si sono nascosti sulla griglia! In CapiFind! ogni livello è un puzzle di logica: una griglia di blocchi colorati con capibara nascosti, e la tua missione è scoprire dov’è ognuno solo ragionando.
+
+COME SI GIOCA
+• C’è un capibara in ogni riga, in ogni colonna e in ogni colore: ogni colore nasconde un solo capibara.
+• I capibara non si toccano mai, nemmeno in diagonale.
+• I sassi occupano la casella: lì non c’è nessun capibara.
+• Le arance mostrano un numero: quanti capibara ci sono nelle caselle intorno.
+• Un tocco mette una fogliolina (qui niente capi); un doppio tocco veloce trova il capi!
+
+SOLO LOGICA, NIENTE AZZARDO
+Ogni livello ha una sola soluzione, e ci arrivi sempre solo con la deduzione. Se ti blocchi, c’è sempre un prossimo passo logico che aspetta di essere scoperto.
+
+INDIZI CHE INSEGNANO
+Bloccato? L’indizio non ti dà la risposta già pronta: evidenzia le caselle importanti e spiega il ragionamento, così impari il trucco e lo usi nei livelli successivi.
+
+3 LENTI PER LIVELLO
+Hai cercato un capibara dove non c’è? Appare "Qui niente capi!" e perdi una lente. Ragiona con calma e prova a finire senza perderne nessuna.
+
+60 LIVELLI E UNA SFIDA DEL GIORNO
+La campagna ha 60 livelli che introducono poco a poco griglie più grandi, sassi e arance. E ogni giorno c’è una sfida nuova per tenere la mente allenata.
+
+AL TUO RITMO
+Colori allegri e capibara adorabili. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.
+
+Trova il capi!
 ```
 
 ## Notas da versão

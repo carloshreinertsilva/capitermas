@@ -4,8 +4,11 @@ import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
 import 'package:capi_termas/screens/jogo.dart';
 import 'package:capi_termas/ui/tema.dart';
+import 'package:capi_termas/l10n/de.dart';
 import 'package:capi_termas/l10n/en.dart';
 import 'package:capi_termas/l10n/es.dart';
+import 'package:capi_termas/l10n/fr.dart';
+import 'package:capi_termas/l10n/it.dart';
 import 'package:capi_termas/l10n/idioma.dart';
 import 'package:capi_termas/main.dart';
 import 'package:capi_termas/servicos.dart';
@@ -138,34 +141,76 @@ void main() {
     Lingua.atual.value = Idioma.pt;
   });
 
-  test('idiomas: todo texto do jogo tem tradução em inglês e espanhol', () {
+  // Os idiomas traduzidos (todos menos o português, que é o original).
+  final traduzidos = [
+    for (final i in Idioma.values)
+      if (i != Idioma.pt) i,
+  ];
+
+  test('idiomas: todo texto do jogo tem tradução em todos os idiomas', () {
     final textos = {...textosNoCodigo(), ...textosPorVariavel()};
     expect(textos.length, greaterThan(150));
-    final semIngles = [
-      for (final t in textos)
-        if (!en.containsKey(t)) t,
-    ];
-    final semEspanhol = [
-      for (final t in textos)
-        if (!es.containsKey(t)) t,
-    ];
-    expect(semIngles, isEmpty, reason: 'faltam em inglês');
-    expect(semEspanhol, isEmpty, reason: 'faltam em espanhol');
+    for (final idioma in traduzidos) {
+      final faltam = [
+        for (final t in textos)
+          if (!idioma.tabela.containsKey(t)) t,
+      ];
+      expect(faltam, isEmpty, reason: 'faltam em ${idioma.nome}');
+    }
   });
 
   test('idiomas: as traduções mantêm os mesmos {campos}', () {
     final campo = RegExp(r'\{\w+\}');
     Set<String> campos(String s) =>
         campo.allMatches(s).map((m) => m[0]!).toSet();
-    for (final tabela in [en, es]) {
-      for (final e in tabela.entries) {
-        expect(campos(e.value), campos(e.key), reason: e.key);
+    for (final idioma in traduzidos) {
+      for (final e in idioma.tabela.entries) {
+        expect(
+          campos(e.value),
+          campos(e.key),
+          reason: '${idioma.name}: ${e.key}',
+        );
       }
     }
   });
 
-  test('idiomas: inglês e espanhol têm as mesmas chaves', () {
-    expect(en.keys.toSet(), es.keys.toSet());
+  test('idiomas: todos têm as mesmas chaves do inglês', () {
+    for (final idioma in traduzidos) {
+      expect(idioma.tabela.keys.toSet(), en.keys.toSet(), reason: idioma.name);
+    }
+  });
+
+  test('idiomas: nenhuma tradução ficou igual à chave por engano', () {
+    // Palavras que são iguais de propósito em algum idioma.
+    const iguais = {
+      'rosa',
+      'verde',
+      'bege',
+      'Tempo',
+      'Labirinto',
+      'Tempo {t}',
+      'Clube',
+      'Fase {n}',
+      '{estrelas} em {tempo}',
+    };
+    for (final idioma in [Idioma.fr, Idioma.de, Idioma.it]) {
+      for (final e in idioma.tabela.entries) {
+        if (iguais.contains(e.key)) continue;
+        expect(e.value, isNot(e.key), reason: '${idioma.name}: ${e.key}');
+      }
+    }
+  });
+
+  test('idiomas: os botões que os testes acham pelo começo do rótulo', () {
+    // "Assinar {produto}, {preco}" é procurado pelo texto antes do
+    // primeiro campo: ele não pode ser vazio.
+    for (final idioma in traduzidos) {
+      expect(
+        idioma.tabela['Assinar {produto}, {preco}']!.split('{').first,
+        isNotEmpty,
+        reason: idioma.name,
+      );
+    }
   });
 
   test('tr troca o texto, os campos e o plural', () {
@@ -180,6 +225,21 @@ void main() {
     expect(diaDaSemana(DateTime.monday), 'lunes');
     Lingua.atual.value = Idioma.en;
     expect(dataNoIdioma(DateTime(2026, 12, 8)), 'Dec 8, 2026');
+    Lingua.atual.value = Idioma.fr;
+    expect(tr('Fase {n}', {'n': 3}), 'Niveau 3');
+    expect(trN(1, '{n} estrela', '{n} estrelas'), '1 étoile');
+    expect(trN(2, '{n} estrela', '{n} estrelas'), '2 étoiles');
+    expect(dataNoIdioma(DateTime(2026, 12, 8)), '08/12/2026');
+    expect(diaDaSemana(DateTime.monday), 'lundi');
+    Lingua.atual.value = Idioma.de;
+    expect(trN(1, '{n} dica', '{n} dicas'), '1 Tipp');
+    expect(trN(5, '{n} dica', '{n} dicas'), '5 Tipps');
+    expect(dataNoIdioma(DateTime(2026, 12, 8)), '08.12.2026');
+    expect(diaDaSemana(DateTime.monday), 'Montag');
+    Lingua.atual.value = Idioma.it;
+    expect(trN(3, '{n} laranja', '{n} laranjas'), '3 arance');
+    expect(dataNoIdioma(DateTime(2026, 12, 8)), '08/12/2026');
+    expect(diaDaSemana(DateTime.monday), 'lunedì');
   });
 
   test('as dicas do resolvedor saem traduzidas com os números', () {
@@ -222,19 +282,32 @@ void main() {
     Lingua.atual.value = Idioma.es;
     final espanhol = tr(passo.texto, argsDaDica(passo.args));
     expect(espanhol, contains('color ${es[passo.args['cor']]!}'));
+    for (final (idioma, tabela, palavra) in [
+      (Idioma.fr, fr, 'couleur'),
+      (Idioma.de, de, 'Farbe'),
+      (Idioma.it, it, 'colore'),
+    ]) {
+      Lingua.atual.value = idioma;
+      final texto = tr(passo.texto, argsDaDica(passo.args));
+      expect(texto, contains('$palavra ${tabela[passo.args['cor']]!}'));
+      expect(texto, isNot(contains('{')));
+    }
   });
 
   group('idioma automático', () {
     final antes = Lingua.aparelho;
     tearDown(() => Lingua.aparelho = antes);
 
-    test('segue o aparelho: pt, es e qualquer outro em inglês', () {
+    test('segue o aparelho, e qualquer outro idioma fica em inglês', () {
       for (final (codigo, idioma) in [
         ('pt', Idioma.pt),
         ('es', Idioma.es),
         ('en', Idioma.en),
-        ('fr', Idioma.en),
+        ('fr', Idioma.fr),
+        ('de', Idioma.de),
+        ('it', Idioma.it),
         ('ja', Idioma.en),
+        ('ru', Idioma.en),
       ]) {
         Lingua.aparelho = () => codigo;
         expect(escolherIdioma(idiomaAutomatico), idioma, reason: codigo);
@@ -273,6 +346,17 @@ void main() {
     expect(find.text('Settings'), findsOneWidget);
     expect(find.text('Language'), findsOneWidget);
 
+    // Os idiomas novos também aparecem no seletor, cada um no seu nome.
+    await tocar(tester, 'Language: Deutsch');
+    expect(s.progresso.idioma, 'de');
+    expect(find.text('Einstellungen'), findsOneWidget);
+    await tocar(tester, 'Sprache: Français');
+    expect(find.text('Réglages'), findsOneWidget);
+    await tocar(tester, 'Langue\u00A0: Italiano');
+    expect(find.text('Impostazioni'), findsOneWidget);
+    await tocar(tester, 'Lingua: English');
+    expect(find.text('Settings'), findsOneWidget);
+
     // Automático: volta ao idioma do aparelho (espanhol).
     await tocar(tester, 'Language: Auto');
     expect(s.progresso.idioma, idiomaAutomatico);
@@ -285,7 +369,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  // As telas nos três idiomas, nos tamanhos dos testes de tela: um
+  // As telas em todos os idiomas, nos tamanhos dos testes de tela: um
   // texto que não cabe faz o teste falhar (estouro de layout).
   for (final idioma in Idioma.values) {
     for (final tela in const [Size(360, 640), Size(430, 932)]) {

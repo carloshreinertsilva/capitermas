@@ -20,6 +20,9 @@
 		<string>pt-BR</string>
 		<string>en</string>
 		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>it</string>
 	</array>
 	<!-- Só HTTPS padrão do sistema: dispensa a documentação de exportação
 	     a cada envio ao TestFlight. -->

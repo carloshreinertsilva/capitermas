@@ -26,10 +26,13 @@ publicação do site: veja o `README.md`.
 
 ## Pontos de atenção
 
-- O jogo fala português, inglês e espanhol. **Todo texto que o jogador vê
-  passa por `tr('texto em português')`** (ou `trN` para plural), com a
-  tradução em `lib/l10n/`. O teste `test/traducoes_test.dart` falha se
-  faltar inglês ou espanhol: rode-o ao criar ou mudar texto.
+- O jogo fala português, inglês, espanhol, francês, alemão e italiano.
+  **Todo texto que o jogador vê passa por `tr('texto em português')`** (ou
+  `trN` para plural), com a tradução em `lib/l10n/`. O teste
+  `test/traducoes_test.dart` falha se faltar tradução em algum idioma ou
+  se uma tela não couber, e `test/glifos_test.dart` se a fonte não tiver
+  um caractere: rode-os ao criar ou mudar texto. Idioma novo: veja o
+  comentário do `enum Idioma` em `lib/l10n/idioma.dart`.
 - Anúncios seguem `PoliticaDeAnuncios` em `lib/services/anuncios.dart`: sem
   banner, nada durante a partida, intersticial só entre fases, nunca antes
   da fase 6 nem nos primeiros 5 minutos, 6 minutos entre anúncios, nunca
