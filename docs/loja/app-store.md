@@ -4,8 +4,9 @@
 > da versão). Limites contados caractere por caractere; as palavras-chave
 > também ficam abaixo de 100 *bytes* (acentos contam 2), por segurança.
 > Idioma principal: **Português (Brasil)**. Acrescente **Inglês (EUA)**,
-> **Espanhol (México)** e **Espanhol (Espanha)**: o mesmo texto em espanhol
-> serve para os dois (é um espanhol neutro). O nome na loja é só
+> **Espanhol (México)**, **Espanhol (Espanha)**, **Francês (França)**,
+> **Alemão** e **Italiano**: o mesmo texto em espanhol serve para os dois
+> espanhóis (é um espanhol neutro). O nome na loja é só
 > "CapiFind!"; o subtítulo diz o que o jogo é (puzzle de lógica, não
 > "objetos escondidos").
 
@@ -193,6 +194,199 @@ Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progre
 **Novidades desta versão** (124/4000)
 ```text
 ¡La primera versión de CapiFind! 60 niveles de lógica en el tablero, el nivel del día y pistas que explican el razonamiento.
+```
+
+> Francês, alemão e italiano foram traduzidos sem revisão de um falante
+> nativo: vale uma leitura antes de publicar. As páginas de privacidade e
+> termos continuam em português, inglês e espanhol.
+
+## Francês (França)
+
+**Nome** (9/30)
+```text
+CapiFind!
+```
+
+**Subtítulo** (27/30)
+```text
+Puzzle de logique en grille
+```
+
+**Texto promocional** (125/170)
+```text
+Trouve le capi ! 60 puzzles de logique sur une grille, un nouveau défi chaque jour et des indices qui expliquent chaque coup.
+```
+
+**Palavras-chave** (92/100 caracteres, 96 bytes; separadas por vírgula, sem espaço)
+```text
+casse-tête,logique,capybara,puzzle,grille,cerveau,déduction,défi,quotidien,offline,réflexion
+```
+
+**Descrição** (1655/4000)
+```text
+Les capybaras se sont cachés sur la grille ! Dans CapiFind!, chaque niveau est un puzzle de logique : une grille de blocs colorés avec des capybaras cachés, et ta mission est de trouver où est chacun, rien qu’en réfléchissant.
+
+COMMENT JOUER
+• Il y a un capybara dans chaque ligne, chaque colonne et chaque couleur : chaque couleur cache un seul capybara.
+• Les capybaras ne se touchent jamais, même en diagonale.
+• Les pierres occupent leur case : pas de capybara là.
+• Les oranges affichent un nombre : combien de capybaras se trouvent dans les cases autour.
+• Un appui pose une feuille (pas de capi ici) ; un double appui rapide trouve le capi !
+
+QUE DE LA LOGIQUE, JAMAIS DE HASARD
+Chaque niveau a une seule solution, et on y arrive toujours par déduction. Si tu bloques, il y a toujours une prochaine étape logique qui attend d’être trouvée.
+
+DES INDICES QUI EXPLIQUENT
+Bloqué ? L’indice ne te donne pas la réponse toute faite : il met en avant les cases qui comptent et explique le raisonnement, pour que tu apprennes l’astuce et la réutilises dans les niveaux suivants.
+
+3 LOUPES PAR NIVEAU
+Tu as cherché un capybara là où il n’y en a pas ? « Pas de capi ici ! » s’affiche et tu perds une loupe. Prends ton temps et essaie de finir sans en perdre une seule.
+
+60 NIVEAUX ET UN DÉFI DU JOUR
+La campagne compte 60 niveaux qui font découvrir peu à peu des grilles plus grandes, des pierres et des oranges. Et chaque jour, un nouveau défi pour garder l’esprit vif.
+
+À TON RYTHME
+Des couleurs joyeuses et des capybaras adorables. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
+
+Trouve le capi !
+```
+
+**Novidades desta versão** (133/4000)
+```text
+La première version de CapiFind! 60 puzzles de logique sur une grille, un défi du jour et des indices qui expliquent le raisonnement.
+```
+
+**Fim da descrição (assinatura; veja "Compras e o Clube CapiFind")** (458/4000)
+```text
+Club CapiFind (abonnement mensuel ou annuel, renouvellement automatique) : sans pub, indices illimités et tous les anciens défis du jour. Le montant est débité de ton compte Apple et l’abonnement se renouvelle automatiquement, sauf s’il est résilié au moins 24 heures avant la fin de la période, dans Réglages › ton nom › Abonnements.
+Conditions d’utilisation : https://capitermas.vercel.app/termos
+Confidentialité : https://capitermas.vercel.app/privacidade
+```
+
+## Alemão
+
+**Nome** (9/30)
+```text
+CapiFind!
+```
+
+**Subtítulo** (29/30)
+```text
+Logikrätsel auf dem Spielfeld
+```
+
+**Texto promocional** (111/170)
+```text
+Finde das Capi! 60 Logikrätsel auf dem Spielfeld, jeden Tag ein neues Rätsel und Tipps, die jeden Zug erklären.
+```
+
+**Palavras-chave** (86/100 caracteres, 88 bytes; separadas por vírgula, sem espaço)
+```text
+Rätsel,Logik,Capybara,Puzzle,Denkspiel,Knobeln,Gehirnjogging,Deduktion,täglich,offline
+```
+
+**Descrição** (1592/4000)
+```text
+Die Capybaras haben sich auf dem Spielfeld versteckt! In CapiFind! ist jedes Level ein Logikrätsel: ein Feld aus bunten Blöcken mit versteckten Capybaras, und deine Aufgabe ist es, nur durch Nachdenken herauszufinden, wo jedes einzelne sitzt.
+
+SO WIRD GESPIELT
+• In jeder Zeile, jeder Spalte und jeder Farbe ist ein Capybara: Jede Farbe versteckt genau eins.
+• Capybaras berühren sich nie, auch nicht diagonal.
+• Steine belegen ihr Feld: Dort ist kein Capybara.
+• Orangen zeigen eine Zahl: wie viele Capybaras in den Feldern drumherum sind.
+• Einmal tippen legt ein Blatt (hier ist kein Capi); schnelles Doppeltippen findet das Capi!
+
+NUR LOGIK, KEIN RATEN
+Jedes Rätsel hat genau eine Lösung, und du kommst immer allein durch Logik ans Ziel. Wenn du feststeckst, wartet immer ein nächster logischer Schritt darauf, entdeckt zu werden.
+
+TIPPS, DIE WAS BEIBRINGEN
+Festgefahren? Ein Tipp verrät nicht einfach die Lösung: Er hebt die wichtigen Felder hervor und erklärt den Gedankengang, damit du den Trick lernst und in späteren Leveln anwendest.
+
+3 LUPEN PRO LEVEL
+Ein Capybara gesucht, wo keins ist? „Hier ist kein Capi!“ erscheint und du verlierst eine Lupe. Denk in Ruhe nach und versuch, ohne Verlust ans Ziel zu kommen.
+
+60 LEVEL UND EIN TAGESRÄTSEL
+Die Kampagne hat 60 Level, die nach und nach größere Spielfelder, Steine und Orangen einführen. Und jeden Tag gibt es ein neues Rätsel, das deinen Kopf fit hält.
+
+IN DEINEM TEMPO
+Fröhliche Farben und knuffige Capybaras. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
+
+Finde das Capi!
+```
+
+**Novidades desta versão** (123/4000)
+```text
+Die erste Version von CapiFind! 60 Logikrätsel auf dem Spielfeld, ein Tagesrätsel und Tipps, die den Gedankengang erklären.
+```
+
+**Fim da descrição (assinatura; veja "Compras e o Clube CapiFind")** (464/4000)
+```text
+CapiFind-Club (Monats- oder Jahresabo, verlängert sich automatisch): keine Werbung, unbegrenzte Tipps und alle früheren Tagesrätsel. Die Zahlung wird über deinen Apple Account abgerechnet, und das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird, unter Einstellungen › dein Name › Abonnements.
+Nutzungsbedingungen: https://capitermas.vercel.app/termos
+Datenschutz: https://capitermas.vercel.app/privacidade
+```
+
+## Italiano
+
+**Nome** (9/30)
+```text
+CapiFind!
+```
+
+**Subtítulo** (27/30)
+```text
+Puzzle di logica su griglia
+```
+
+**Texto promocional** (124/170)
+```text
+Trova il capi! 60 puzzle di logica sulla griglia, una sfida nuova ogni giorno e indizi che spiegano il perché di ogni mossa.
+```
+
+**Palavras-chave** (91/100 caracteres, 91 bytes; separadas por vírgula, sem espaço)
+```text
+rompicapo,logica,capibara,puzzle,griglia,mente,deduzione,sfida,giornaliero,offline,cervello
+```
+
+**Descrição** (1513/4000)
+```text
+I capibara si sono nascosti sulla griglia! In CapiFind! ogni livello è un puzzle di logica: una griglia di blocchi colorati con capibara nascosti, e la tua missione è scoprire dov’è ognuno solo ragionando.
+
+COME SI GIOCA
+• C’è un capibara in ogni riga, in ogni colonna e in ogni colore: ogni colore nasconde un solo capibara.
+• I capibara non si toccano mai, nemmeno in diagonale.
+• I sassi occupano la casella: lì non c’è nessun capibara.
+• Le arance mostrano un numero: quanti capibara ci sono nelle caselle intorno.
+• Un tocco mette una fogliolina (qui niente capi); un doppio tocco veloce trova il capi!
+
+SOLO LOGICA, NIENTE AZZARDO
+Ogni livello ha una sola soluzione, e ci arrivi sempre solo con la deduzione. Se ti blocchi, c’è sempre un prossimo passo logico che aspetta di essere scoperto.
+
+INDIZI CHE INSEGNANO
+Bloccato? L’indizio non ti dà la risposta già pronta: evidenzia le caselle importanti e spiega il ragionamento, così impari il trucco e lo usi nei livelli successivi.
+
+3 LENTI PER LIVELLO
+Hai cercato un capibara dove non c’è? Appare "Qui niente capi!" e perdi una lente. Ragiona con calma e prova a finire senza perderne nessuna.
+
+60 LIVELLI E UNA SFIDA DEL GIORNO
+La campagna ha 60 livelli che introducono poco a poco griglie più grandi, sassi e arance. E ogni giorno c’è una sfida nuova per tenere la mente allenata.
+
+AL TUO RITMO
+Colori allegri e capibara adorabili. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.
+
+Trova il capi!
+```
+
+**Novidades desta versão** (124/4000)
+```text
+La prima versione di CapiFind! 60 puzzle di logica sulla griglia, la sfida del giorno e indizi che spiegano il ragionamento.
+```
+
+**Fim da descrição (assinatura; veja "Compras e o Clube CapiFind")** (456/4000)
+```text
+Club CapiFind (abbonamento mensile o annuale, rinnovo automatico): niente pubblicità, indizi illimitati e tutte le sfide del giorno passate. L’importo viene addebitato sul tuo Account Apple e l’abbonamento si rinnova automaticamente, a meno che non venga annullato almeno 24 ore prima della fine del periodo, in Impostazioni › il tuo nome › Abbonamenti.
+Termini d’uso: https://capitermas.vercel.app/termos
+Privacy: https://capitermas.vercel.app/privacidade
 ```
 
 ## Compras e o Clube CapiFind (desde a 0.2.0)

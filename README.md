@@ -26,7 +26,9 @@ duas se encostem (nem na diagonal).
 - **Dicas** mostram a próxima casa certa e explicam o raciocínio.
 - **60 fases de campanha** e uma **fase do dia**. Toda fase tem solução
   única e sai só com lógica (conferido pelo gerador).
-- Idiomas: português, inglês e espanhol.
+- Idiomas: português, inglês, espanhol, francês, alemão e italiano
+  (`lib/l10n/`; as páginas de privacidade e termos seguem só em
+  português, inglês e espanhol).
 - Anúncios do Google AdMob (premiado e intersticial, com consentimento
   UMP) e compras das lojas (`in_app_purchase`) desde a 0.2.0: veja
   `docs/admob.md` e `docs/compras.md`. A política de quando um anúncio pode

@@ -1,0 +1,414 @@
+// Traduções em alemão (du), pela chave em português. Um arquivo só por
+// idioma: as seções seguem as de textos/telas.dart, textos/jogo.dart e
+// textos/loja.dart. O alemão costuma sair longo: o teste de telas
+// (test/traducoes_test.dart) mede se tudo cabe.
+
+/// Traduções em alemão, pela chave em português.
+const Map<String, String> de = {
+  // ---------- Telas (textos/telas.dart) ----------
+  // Comuns.
+  'Voltar': 'Zurück',
+  'Fases': 'Level',
+  'Loja': 'Shop',
+  'Fase do dia': 'Tagesrätsel',
+  '{n} dia seguido': '{n} Tag in Folge',
+  '{n} dias seguidos': '{n} Tage in Folge',
+  '{n} estrela': '{n} Stern',
+  '{n} estrelas': '{n} Sterne',
+  '{n} laranja': '{n} Orange',
+  '{n} laranjas': '{n} Orangen',
+  '{n} dica': '{n} Tipp',
+  '{n} dicas': '{n} Tipps',
+  'Dicas ilimitadas': 'Unbegrenzte Tipps',
+  'Não deu para abrir a página. Tente de novo mais tarde.':
+      'Die Seite lässt sich nicht öffnen. Versuch es später noch mal.',
+
+  // Dias da semana (l10n/idioma.dart).
+  'segunda': 'Montag',
+  'terça': 'Dienstag',
+  'quarta': 'Mittwoch',
+  'quinta': 'Donnerstag',
+  'sexta': 'Freitag',
+  'sábado': 'Samstag',
+  'domingo': 'Sonntag',
+
+  // Início (screens/inicio.dart).
+  'Encontre o capi': 'Finde das Capi',
+  'Capivara espiando atrás dos blocos coloridos':
+      'Capybara lugt hinter bunten Blöcken hervor',
+  'Jogar · Todas as fases concluídas': 'Spielen · Alle Level geschafft',
+  'Jogar · Fase {n}': 'Spielen · Level {n}',
+  'Jogar · Fases': 'Spielen · Level',
+  'Fase do dia, {n} dia seguido': 'Tagesrätsel, {n} Tag in Folge',
+  'Fase do dia, {n} dias seguidos': 'Tagesrätsel, {n} Tage in Folge',
+  'Feita hoje · {n} dia seguido': 'Heute gelöst · {n} Tag in Folge',
+  'Feita hoje · {n} dias seguidos': 'Heute gelöst · {n} Tage in Folge',
+  '{n} dia seguido · não perca!': '{n} Tag in Folge · dranbleiben!',
+  '{n} dias seguidos · não perca!': '{n} Tage in Folge · dranbleiben!',
+  'Uma fase nova todo dia': 'Jeden Tag ein neues Rätsel',
+
+  // Fases (screens/fases.dart e blocos em servicos.dart).
+  '{bloco} · fases {de} a {ate}': '{bloco} · Level {de} bis {ate}',
+  'Fase {fase}, {n} estrela': 'Level {fase}, {n} Stern',
+  'Fase {fase}, {n} estrelas': 'Level {fase}, {n} Sterne',
+  'Fase {fase}, liberada': 'Level {fase}, freigeschaltet',
+  'Fase {fase}, bloqueada': 'Level {fase}, gesperrt',
+  'Conclua a fase {n} para avançar.': 'Schaff Level {n}, um weiterzukommen.',
+  'Quintal': 'Hinterhof',
+  'Jardim': 'Garten',
+  'Pomar': 'Obstgarten',
+  'Bosque': 'Wäldchen',
+  'Labirinto': 'Labyrinth',
+  'Grade 5×5': 'Raster 5×5',
+  'Grade 6×6': 'Raster 6×6',
+  'Grade 8×8': 'Raster 8×8',
+  'Grade 9×9': 'Raster 9×9',
+  'Aparecem as pedras': 'Jetzt mit Steinen',
+  'Aparecem as laranjas': 'Jetzt mit Orangen',
+
+  // Fase do dia (screens/diaria.dart).
+  'Hoje, {dia}': 'Heute, {dia}',
+  '{data} · grade {n}×{n}': '{data} · Raster {n}×{n}',
+  'Feita em {tempo}': 'Gelöst in {tempo}',
+  'Jogar a fase de hoje': 'Heutiges Rätsel spielen',
+  'Jogar de novo a fase de hoje': 'Heutiges Rätsel nochmal spielen',
+  'Jogar a de hoje': 'Heute spielen',
+  'Jogar de novo': 'Nochmal spielen',
+  'Últimos 7 dias': 'Letzte 7 Tage',
+  'Clube': 'Club',
+  'Fase do dia {data}': 'Tagesrätsel {data}',
+  'só para o Clube CapiFind': 'nur für den CapiFind-Club',
+
+  // Vitória (screens/vitoria.dart).
+  'CapiFind! · Fase do dia {data}': 'CapiFind! · Tagesrätsel {data}',
+  '{estrelas} em {tempo}': '{estrelas} in {tempo}',
+  '{n} dia seguido achando capivaras!': '{n} Tag in Folge Capybaras gefunden!',
+  '{n} dias seguidos achando capivaras!':
+      '{n} Tage in Folge Capybaras gefunden!',
+  'Texto copiado! É só colar onde quiser.':
+      'Text kopiert! Füg ihn ein, wo du willst.',
+  'Fase do dia concluída!': 'Tagesrätsel gelöst!',
+  'Achou todos!': 'Alle gefunden!',
+  'Fase {n} concluída': 'Level {n} geschafft',
+  'Capivara comemorando': 'Capybara jubelt',
+  'Tempo': 'Zeit',
+  'Erros': 'Fehler',
+  'Dicas usadas': 'Tipps genutzt',
+  'Novo recorde!': 'Neuer Rekord!',
+  'Laranjas ganhas': 'Orangen verdient',
+  'Dias seguidos': 'Tage in Folge',
+  'Próxima fase': 'Nächstes Level',
+  'Ver fases': 'Alle Level',
+  'Compartilhar': 'Teilen',
+  'Início': 'Start',
+
+  // Configurações (screens/configuracoes.dart).
+  'Configurações': 'Einstellungen',
+  'Como jogar': 'Anleitung',
+  'As capivaras estão escondidas nos blocos coloridos. Cada cor esconde '
+          'uma capivara só, e tem também uma em cada linha e em cada coluna.':
+      'Die Capybaras verstecken sich in den bunten Blöcken. Jede Farbe '
+      'versteckt genau ein Capybara, und auch in jeder Zeile und jeder '
+      'Spalte ist genau eins.',
+  'Capivaras não podem encostar uma na outra, nem na diagonal.':
+      'Capybaras dürfen sich nicht berühren, auch nicht diagonal.',
+  'Pedra: ali não cabe capivara.': 'Stein: Da passt kein Capybara hin.',
+  'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
+          'ocupa a casa.':
+      'Orange: Die Zahl zählt die Capybaras in den 8 Feldern drumherum. Die '
+      'Orange belegt ihr Feld.',
+  'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
+          'para tirar.':
+      'Einmal tippen: Hier ist kein Capi. Das Feld bekommt ein Blatt; tipp '
+      'nochmal, um es wegzunehmen.',
+  'Dois toques rápidos: achei o capi! A capivara aparece na casa.':
+      'Schnell doppeltippen: Capi gefunden! Das Capybara erscheint auf dem '
+      'Feld.',
+  'Arraste o dedo para deixar folhinhas em várias casas.':
+      'Zieh mit dem Finger, um Blätter auf mehrere Felder zu legen.',
+  'Com leitor de tela: ativar a casa deixa ou tira a folhinha, e a ação de '
+          'toque longo põe a capivara.':
+      'Mit Screenreader: Aktivierst du ein Feld, legst oder entfernst du ein '
+      'Blatt; die Aktion für langes Drücken setzt ein Capybara.',
+  'Você tem 3 lupas: capivara na casa errada não fica, a casa ganha '
+          'folhinha e você perde uma lupa. Sem lupas, dá para continuar com '
+          'um anúncio ou recomeçar.':
+      'Du hast 3 Lupen: Ein Capybara auf dem falschen Feld bleibt nicht, das '
+      'Feld bekommt ein Blatt und du verlierst eine Lupe. Ohne Lupen kannst '
+      'du mit Werbung weiterspielen oder neu anfangen.',
+  'Estrelas: 3 sem erros nem dicas, 2 com um só erro ou dica, 1 com mais '
+          'que isso.':
+      'Sterne: 3 ohne Fehler und Tipps, 2 mit nur einem Fehler oder Tipp, 1 '
+      'bei mehr.',
+  'Fechar como jogar': 'Anleitung schließen',
+  'Marcar automático': 'Auto-Markieren',
+  'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
+      'Setzt du ein Capybara, bekommen die Felder, die es ausschließt, ein '
+      'Blatt.',
+  'Som': 'Sound',
+  'Efeitos sonoros do jogo.': 'Soundeffekte im Spiel.',
+  'Restaurar compras': 'Käufe wiederherstellen',
+  'Termos de Uso': 'Nutzungsbedingungen',
+  'Política de Privacidade': 'Datenschutzerklärung',
+  'CapiFind! · versão {versao}': 'CapiFind! · Version {versao}',
+  'Opções de privacidade': 'Datenschutzoptionen',
+  '{titulo} ligado': '{titulo} an',
+  '{titulo} desligado': '{titulo} aus',
+  'Idioma': 'Sprache',
+  'Idioma: {nome}': 'Sprache: {nome}',
+
+  // ---------- Partida (textos/jogo.dart) ----------
+  'Fase {n}': 'Level {n}',
+  'Cadê as capivaras?': 'Wo sind die Capybaras?',
+  'As capivaras se esconderam nos blocos coloridos! Cada cor esconde uma '
+          'capivara só, e também tem uma em cada linha e em cada coluna. '
+          'Nenhuma encosta na outra, nem na diagonal.\n\nVocê tem 3 lupas: '
+          'procurar onde não tem capivara custa uma lupa.':
+      'Die Capybaras haben sich in den bunten Blöcken versteckt! Jede Farbe '
+      'versteckt genau ein Capybara, und auch in jeder Zeile und jeder '
+      'Spalte ist eins. Keins berührt ein anderes, auch nicht '
+      'diagonal.\n\nDu hast 3 Lupen: Suchst du, wo kein Capybara ist, '
+      'kostet das eine Lupe.',
+  '1 toque: aqui não tem capi': '1× tippen: Hier ist kein Capi',
+  'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal de que '
+          'ali não tem capivara. Toque de novo para tirar a folhinha. '
+          'Arrastando o dedo, você deixa folhinhas em várias casas de uma '
+          'vez.\n\nExperimente na casa acima!':
+      'Tipp einmal auf ein Feld, um ein Blatt hinzulegen: Dein Zeichen, dass '
+      'dort kein Capybara ist. Tipp nochmal, um das Blatt wegzunehmen. Ziehst '
+      'du mit dem Finger, legst du Blätter auf mehrere Felder auf '
+      'einmal.\n\nProbier’s oben am Feld aus!',
+  '2 toques: achei o capi!': 'Doppeltippen: Capi gefunden!',
+  'Sabe onde a capivara está? Toque duas vezes rápido na casa e ela '
+          'aparece. Cuidado: se não tiver capivara ali, você perde uma '
+          'lupa.\n\nExperimente na casa acima!':
+      'Weißt du, wo das Capybara ist? Tipp schnell zweimal auf das Feld, und '
+      'es taucht auf. Vorsicht: Ist dort keins, verlierst du eine '
+      'Lupe.\n\nProbier’s oben am Feld aus!',
+  '1 toque': '1× tippen',
+  '2 toques': 'Doppeltippen',
+  'Pedras no caminho': 'Steine im Weg',
+  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
+          'da linha, da coluna e da cor.':
+      'Auf ein Feld mit Stein passt kein Capybara. Es zählt trotzdem zu '
+      'seiner Zeile, Spalte und Farbe.',
+  'Laranjas que contam': 'Zählende Orangen',
+  'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
+          'A laranja ocupa a casa: ali não cabe capivara.':
+      'Die Zahl auf der Orange sagt, wie viele Capybaras in den 8 Feldern '
+      'drumherum sind. Die Orange belegt ihr Feld: Dort passt kein Capybara '
+      'hin.',
+  '1 lupa': '1 Lupe',
+  '1 dica': '1 Tipp',
+  'Não tem capi aqui!': 'Hier ist kein Capi!',
+  'Tudo certo por aqui! Continue assim.': 'Bisher alles richtig! Weiter so.',
+  'Acabaram as dicas': 'Keine Tipps mehr',
+  'Quer ganhar mais uma dica?': 'Willst du noch einen Tipp?',
+  'Ver anúncio para ganhar 1 dica': 'Werbung ansehen für 1 Tipp',
+  'Ver anúncio: +1 dica': 'Werbung: +1 Tipp',
+  'Ir à loja': 'Zum Shop',
+  'Agora não': 'Jetzt nicht',
+  'esconde fácil': 'leicht zu finden',
+  'bem escondido': 'gut versteckt',
+  'escondidíssimo': 'super versteckt',
+  'Tempo {t}': 'Zeit {t}',
+  'Desfazer': 'Rückgängig',
+  'Dica, ilimitadas': 'Tipp, unbegrenzt',
+  'Dica, {n} em estoque': 'Tipp, noch {n}',
+  'Dica': 'Tipp',
+  'Reiniciar': 'Neustart',
+  'Marcar automático ligado': 'Auto-Markieren an',
+  'Marcar automático desligado': 'Auto-Markieren aus',
+  'Automático': 'Auto',
+  'Recomeçar a fase?': 'Level neu starten?',
+  'O tabuleiro fica limpo. O tempo, os erros e as lupas continuam como '
+          'estão.':
+      'Das Spielfeld wird geleert. Zeit, Fehler und Lupen bleiben, wie sie '
+      'sind.',
+  'Cancelar': 'Abbrechen',
+  'Recomeçar': 'Neu starten',
+  'Achou todas as capivaras!': 'Du hast alle Capybaras gefunden!',
+  'Sem lupas: escolha como continuar.':
+      'Keine Lupen mehr: Wie willst du weitermachen?',
+  'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.':
+      'Eins pro Zeile, Spalte und Farbe. Orangen zählen die Capybaras '
+      'drumherum.',
+  'Uma capivara por linha, coluna e cor, sem encostar.':
+      'Ein Capybara pro Zeile, Spalte und Farbe, ohne Berührung.',
+  'Capivaras {a} de {b}': 'Capybaras {a} von {b}',
+  'Capivaras: {a} / {b}': 'Capybaras: {a} / {b}',
+  'Dica: {texto}': 'Tipp: {texto}',
+  'Aplicar': 'Anwenden',
+  'Fechar dica': 'Tipp schließen',
+  'Fechar': 'Schließen',
+  'Entendi': 'Verstanden',
+  'Entendi!': 'Alles klar!',
+  'Continuar (+1 lupa)': 'Weiter (+1 Lupe)',
+  'Ver anúncio e continuar (+1 lupa)': 'Werbung ansehen und weiter (+1 Lupe)',
+  'Acabaram as lupas!': 'Keine Lupen mehr!',
+  'As capivaras continuam escondidas.': 'Die Capybaras sind noch versteckt.',
+  'Continuar': 'Weiter',
+  'Ver anúncio e continuar': 'Werbung ansehen und weiter',
+  '+1 lupa': '+1 Lupe',
+  'Recomeçar a fase': 'Level neu starten',
+  'lupas {qtd} de {total}': 'Lupen {qtd} von {total}',
+
+  // Dicas do resolvedor (core/solver.dart).
+  'Na linha {n} só sobrou uma casa livre: a capivara fica ali.':
+      'In Zeile {n} ist nur noch ein Feld frei: Dort ist das Capybara.',
+  'A cor {cor} só tem uma casa livre: a capivara está aqui.':
+      'Die Farbe {cor} hat nur noch ein freies Feld: Hier ist das Capybara.',
+  'Na coluna {n} só sobrou uma casa livre: a capivara fica ali.':
+      'In Spalte {n} ist nur noch ein Feld frei: Dort ist das Capybara.',
+  'Esta laranja já tem zero capivaras em volta: as outras casas ao redor '
+          'ficam vazias.':
+      'Um diese Orange sind null Capybaras: Die Felder drumherum bleiben '
+      'leer.',
+  'Esta laranja já tem todas as capivaras em volta: as outras casas ao '
+          'redor ficam vazias.':
+      'Diese Orange hat schon alle ihre Capybaras: Die übrigen Felder '
+      'drumherum bleiben leer.',
+  'Esta laranja precisa de {n} em volta e só sobraram essas casas: todas '
+          'recebem capivara.':
+      'Diese Orange braucht {n} drumherum, und nur diese Felder sind übrig: '
+      'In jedem ist ein Capybara.',
+  'Se uma capivara ficasse nesta casa, outra parte da grade ficaria sem '
+          'lugar possível. Então esta casa fica vazia.':
+      'Säße hier ein Capybara, hätte ein anderer Teil des Rasters keinen '
+      'Platz mehr. Also bleibt dieses Feld leer.',
+  'Se uma capivara ficasse nesta casa, a linha {n} ficaria sem lugar '
+          'possível. Então esta casa fica vazia.':
+      'Säße hier ein Capybara, hätte Zeile {n} keinen Platz mehr. Also '
+      'bleibt dieses Feld leer.',
+  'Se uma capivara ficasse nesta casa, a coluna {n} ficaria sem lugar '
+          'possível. Então esta casa fica vazia.':
+      'Säße hier ein Capybara, hätte Spalte {n} keinen Platz mehr. Also '
+      'bleibt dieses Feld leer.',
+  'Se uma capivara ficasse nesta casa, uma laranja ficaria sem lugar '
+          'possível. Então esta casa fica vazia.':
+      'Säße hier ein Capybara, ginge eine Orange nicht mehr auf. Also bleibt '
+      'dieses Feld leer.',
+  'As casas livres da cor {cor} estão todas na linha {n}. A capivara da linha {n} é dessa cor, então o resto da linha {n} fica vazio.':
+      'Die freien Felder der Farbe {cor} liegen alle in Zeile {n}. Das '
+      'Capybara von Zeile {n} hat diese Farbe, also bleibt der Rest von '
+      'Zeile {n} leer.',
+  'As casas livres da cor {cor} estão todas na coluna {n}. A capivara da coluna {n} é dessa cor, então o resto da coluna {n} fica vazio.':
+      'Die freien Felder der Farbe {cor} liegen alle in Spalte {n}. Das '
+      'Capybara von Spalte {n} hat diese Farbe, also bleibt der Rest von '
+      'Spalte {n} leer.',
+  'As casas livres da linha {n} são todas da cor {cor}. A capivara da cor {cor} está na linha {n}, então o resto da cor {cor} fica vazio.':
+      'Die freien Felder von Zeile {n} haben alle die Farbe {cor}. Das '
+      'Capybara der Farbe {cor} ist in Zeile {n}, also bleibt der Rest der '
+      'Farbe {cor} leer.',
+  'As casas livres da coluna {n} são todas da cor {cor}. A capivara da cor {cor} está na coluna {n}, então o resto da cor {cor} fica vazio.':
+      'Die freien Felder von Spalte {n} haben alle die Farbe {cor}. Das '
+      'Capybara der Farbe {cor} ist in Spalte {n}, also bleibt der Rest der '
+      'Farbe {cor} leer.',
+  'As cores {cor} e {cor2} só cabem nas mesmas duas linhas. As duas capivaras dessas linhas são delas: o resto fica vazio.':
+      'Die Farben {cor} und {cor2} passen nur in dieselben zwei Zeilen. Die '
+      'beiden Capybaras dieser Zeilen gehören ihnen: Der Rest bleibt leer.',
+  'As cores {cor} e {cor2} só cabem nas mesmas duas colunas. As duas capivaras dessas colunas são delas: o resto fica vazio.':
+      'Die Farben {cor} und {cor2} passen nur in dieselben zwei Spalten. Die '
+      'beiden Capybaras dieser Spalten gehören ihnen: Der Rest bleibt leer.',
+  'Se uma capivara ficasse nesta casa, a cor {cor} ficaria sem lugar possível. Então esta casa fica vazia.':
+      'Säße hier ein Capybara, hätte die Farbe {cor} keinen Platz mehr. Also '
+      'bleibt dieses Feld leer.',
+
+  // Nomes das cores do tabuleiro (core/puzzle.dart, nomesDasCores).
+  'azul': 'Blau',
+  'amarela': 'Gelb',
+  'rosa': 'Rosa',
+  'verde': 'Grün',
+  'lilás': 'Lila',
+  'pêssego': 'Pfirsich',
+  'verde-água': 'Aquamarin',
+  'limão': 'Limette',
+  'bege': 'Beige',
+
+  // ---------- Loja (textos/loja.dart) ----------
+  // Catálogo (services/loja.dart).
+  'Clube CapiFind · mensal': 'CapiFind-Club · monatlich',
+  'Clube CapiFind · anual': 'CapiFind-Club · jährlich',
+  'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
+      'Keine Werbung, unbegrenzte Tipps und alle früheren Tagesrätsel.',
+  'Sem anúncios': 'Ohne Werbung',
+  'Compra única: nunca mais aparece anúncio entre as fases.':
+      'Einmalkauf: Nie wieder Werbung zwischen den Leveln.',
+  '5 dicas': '5 Tipps',
+  'Um empurrãozinho para as fases difíceis.':
+      'Ein kleiner Schubs für knifflige Level.',
+  '20 dicas': '20 Tipps',
+  'Estoque farto de dicas.': 'Ein großer Vorrat an Tipps.',
+  '{preco} por mês': '{preco} pro Monat',
+  '{preco} por ano': '{preco} pro Jahr',
+
+  // Loja (screens/loja.dart).
+  'Nenhuma compra para restaurar.': 'Keine Käufe zum Wiederherstellen.',
+  'Compras restauradas: {n}.': 'Käufe wiederhergestellt: {n}.',
+  'Pronto: {produto}!': 'Fertig: {produto}!',
+  'Clube CapiFind': 'CapiFind-Club',
+  'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
+      'Keine Werbung · unbegrenzte Tipps · alle früheren Tagesrätsel',
+  'Você já é do Clube CapiFind': 'Du bist schon im CapiFind-Club',
+  'Você já é do clube. Boa procura!':
+      'Du bist schon im Club. Viel Spaß beim Suchen!',
+  // Começa com texto fixo: o teste de telas acha o botão pelo começo.
+  'Assinar {produto}, {preco}': 'Abonnieren: {produto}, {preco}',
+  'Plano anual': 'Jahresabo',
+  'Plano mensal': 'Monatsabo',
+  'Renova automaticamente. Cancele quando quiser.':
+      'Verlängert sich automatisch. Jederzeit kündbar.',
+  'Dicas': 'Tipps',
+  '{produto}, já comprado': '{produto}, schon gekauft',
+  'Comprar {produto}, {preco}': 'Kaufen: {produto}, {preco}',
+  'Comprado': 'Gekauft',
+  'Compra simulada — confirmar?': 'Simulierter Kauf – bestätigen?',
+  'Nenhum valor será cobrado: isto é só um protótipo.':
+      'Es wird nichts berechnet: Das ist nur ein Prototyp.',
+  'Cancelar compra': 'Kauf abbrechen',
+  'Confirmar compra': 'Kauf bestätigen',
+  'Confirmar': 'Bestätigen',
+
+  // Anúncio simulado (services/anuncios.dart).
+  'Anúncio (simulado)': 'Werbung (simuliert)',
+  'Assista até o fim para ganhar {premio}.':
+      'Schau bis zum Ende, um {premio} zu bekommen.',
+  'Aqui entraria um anúncio entre as fases.':
+      'Hier käme Werbung zwischen den Leveln.',
+  'Pronto!': 'Fertig!',
+  'Fechar anúncio': 'Werbung schließen',
+  // Compras de verdade (screens/loja.dart).
+  'Não deu para falar com a loja. Tente de novo mais tarde.':
+      'Der Store ist nicht erreichbar. Versuch es später noch mal.',
+  'As compras só podem ser feitas no app para Android e iPhone.':
+      'Käufe gibt es nur in der App für Android und iPhone.',
+  'O valor é cobrado na sua conta Apple ao confirmar. A assinatura renova automaticamente pelo mesmo preço e período, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele em Ajustes › seu nome › Assinaturas.':
+      'Die Zahlung wird bei Bestätigung über deinen Apple Account '
+      'abgerechnet. Das Abo verlängert sich automatisch zum selben Preis und '
+      'Zeitraum, wenn es nicht mindestens 24 Stunden vor Ende des aktuellen '
+      'Zeitraums gekündigt wird. Verwalten oder kündigen unter Einstellungen '
+      '› dein Name › Abonnements.',
+  'O valor é cobrado na sua conta do Google Play ao confirmar. A assinatura renova automaticamente pelo mesmo preço e período até você cancelar. Gerencie ou cancele no Google Play › Perfil › Pagamentos e assinaturas › Assinaturas.':
+      'Die Zahlung wird bei Bestätigung über dein Google Play-Konto '
+      'abgerechnet. Das Abo verlängert sich automatisch zum selben Preis und '
+      'Zeitraum, bis du es kündigst. Verwalten oder kündigen unter Google '
+      'Play › Profil › Zahlungen und Abos › Abos.',
+  'Pagamento pendente: o item chega assim que a loja aprovar.':
+      'Zahlung ausstehend: Du bekommst den Artikel, sobald der Store sie '
+      'bestätigt.',
+  'Não deu para concluir a compra. Tente de novo.':
+      'Der Kauf hat nicht geklappt. Versuch es noch mal.',
+  'Este item não está disponível agora. Tente mais tarde.':
+      'Dieser Artikel ist gerade nicht verfügbar. Versuch es später.',
+  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
+      'Der Store antwortet nicht. Nicht verfügbare Artikel kommen zurück, '
+      'sobald du online bist.',
+  '{produto}, indisponível agora': '{produto}, gerade nicht verfügbar',
+  'Aguarde…': 'Moment…',
+
+  // Anúncios de verdade (services/anuncios.dart).
+  'Carregando vídeo': 'Video wird geladen',
+  'Nenhum vídeo disponível agora. Tente de novo daqui a pouco.':
+      'Gerade ist kein Video verfügbar. Versuch es gleich noch mal.',
+  'Ganhar 1 dica': '1 Tipp holen',
+};
