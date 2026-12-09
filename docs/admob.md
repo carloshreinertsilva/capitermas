@@ -2,15 +2,13 @@
 
 Os anúncios do CapiFind! são de verdade desde a versão 0.2.0 (Google
 Mobile Ads, mesma conta AdMob do CapiBlocks, editor
-`ca-app-pub-2477171262502738`). O código está pronto; **faltam os IDs do
-CapiFind!**, que só existem depois de criar o app no AdMob. Até lá:
+`ca-app-pub-2477171262502738`). Os apps e os blocos do CapiFind! já existem no AdMob e os IDs estão no
+código (tabela abaixo). Para lembrar:
 
 - depuração (e compilações com `--dart-define=ADMOB_TESTE=true`) usam os
   blocos de teste do Google ("Test Ad");
-- uma compilação de lançamento com marcador não pede anúncio nenhum (o
-  premiado avisa "Nenhum vídeo disponível agora");
-- o `AndroidManifest.xml` e o `Info.plist` usam o **ID de app de teste** do
-  Google (um ID inválido fecha o app ao abrir).
+- compilações de lançamento usam os blocos de verdade: **nunca clique
+  nos próprios anúncios** (veja o aviso abaixo).
 
 **Antes de enviar uma versão de produção**, rode:
 
@@ -26,12 +24,12 @@ marcadores).
 
 | Valor | Arquivo | Hoje |
 |---|---|---|
-| ID do app Android (`ca-app-pub-...~...`) | `android/app/src/main/AndroidManifest.xml` (`com.google.android.gms.ads.APPLICATION_ID`) | ID de app de teste do Google |
-| ID do app iOS (`ca-app-pub-...~...`) | `ios/Runner/Info.plist` (`GADApplicationIdentifier`) | ID de app de teste do Google |
-| Premiado Android | `lib/services/config_anuncios.dart` → `premiadoAndroid` | `TODO_PREMIADO_ANDROID` |
-| Intersticial Android | `lib/services/config_anuncios.dart` → `intersticialAndroid` | `TODO_INTERSTICIAL_ANDROID` |
-| Premiado iOS | `lib/services/config_anuncios.dart` → `premiadoIos` | `TODO_PREMIADO_IOS` |
-| Intersticial iOS | `lib/services/config_anuncios.dart` → `intersticialIos` | `TODO_INTERSTICIAL_IOS` |
+| ID do app Android (`ca-app-pub-...~...`) | `android/app/src/main/AndroidManifest.xml` (`com.google.android.gms.ads.APPLICATION_ID`) | `ca-app-pub-2477171262502738~5237570021` |
+| ID do app iOS (`ca-app-pub-...~...`) | `ios/Runner/Info.plist` (`GADApplicationIdentifier`) | `ca-app-pub-2477171262502738~6421165890` |
+| Premiado Android | `lib/services/config_anuncios.dart` → `premiadoAndroid` | `…/8855757546` |
+| Intersticial Android | `lib/services/config_anuncios.dart` → `intersticialAndroid` | `…/4916512536` |
+| Premiado iOS | `lib/services/config_anuncios.dart` → `premiadoIos` | `…/8400461976` |
+| Intersticial iOS | `lib/services/config_anuncios.dart` → `intersticialIos` | `…/9570073417` |
 
 Os IDs não são segredo (ficam visíveis dentro de qualquer app publicado).
 

@@ -7,11 +7,10 @@ import 'package:flutter/foundation.dart';
 ///   (`com.google.android.gms.ads.APPLICATION_ID`);
 /// * iPhone: `ios/Runner/Info.plist` (`GADApplicationIdentifier`).
 ///
-/// Enquanto o app do CapiFind! não existir no AdMob, esses dois usam o ID
-/// de app de **teste** do Google (um ID inválido fecha o app ao abrir) e os
-/// blocos de produção abaixo são marcadores `TODO_...`. Antes de publicar,
-/// rode `dart run tool/verificar_ids.dart`: ele falha enquanto sobrar
-/// marcador ou ID de teste. Passo a passo em `docs/admob.md`.
+/// Os IDs de app e os blocos de produção abaixo são os do CapiFind! no
+/// AdMob. Antes de publicar, rode `dart run tool/verificar_ids.dart`: ele
+/// falha se sobrar marcador ou ID de teste. Passo a passo em
+/// `docs/admob.md`.
 ///
 /// Compilações de depuração, e as feitas com
 /// `--dart-define=ADMOB_TESTE=true`, usam os blocos de teste do Google
@@ -21,10 +20,10 @@ abstract final class ConfigDeAnuncios {
   static const editor = 'ca-app-pub-2477171262502738';
 
   // Blocos de produção, criados no console do AdMob (docs/admob.md).
-  static const premiadoAndroid = '$editor/TODO_PREMIADO_ANDROID';
-  static const intersticialAndroid = '$editor/TODO_INTERSTICIAL_ANDROID';
-  static const premiadoIos = '$editor/TODO_PREMIADO_IOS';
-  static const intersticialIos = '$editor/TODO_INTERSTICIAL_IOS';
+  static const premiadoAndroid = '$editor/8855757546';
+  static const intersticialAndroid = '$editor/4916512536';
+  static const premiadoIos = '$editor/8400461976';
+  static const intersticialIos = '$editor/9570073417';
 
   // Blocos de teste oficiais do Google.
   static const testePremiadoAndroid = 'ca-app-pub-3940256099942544/5224354917';
