@@ -44,7 +44,11 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 - Os usuários interagem ou trocam conteúdo entre si? **Não**.
 - Compartilha a localização do usuário? **Não**.
 - Permite comprar produtos digitais? **Sim** (refaça o questionário na versão 0.2.0 se ele foi respondido com "Não").
-- Resultado esperado: **Livre (L)** no Brasil, **PEGI 3**, **ESRB Everyone**.
+- Dentro de compras digitais: só **Compras de bens digitais**; itens
+  aleatórios (caixas de itens) **Não**; troca de itens entre jogadores **Não**.
+- Resultado obtido em 9/12/2026: **PEGI 3**, **ESRB Everyone**, **USK 0**,
+  **IARC 3+** e, no Brasil, **14 anos** (a única resposta "Sim" foi a de
+  compras digitais; as demais foram "Não").
 
 ### Público-alvo e conteúdo
 
@@ -67,6 +71,12 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
   explicação (em inglês) de que não há conta e de que o conteúdo pago é
   liberado pelo Google Play Billing, que os revisores podem testar com uma
   conta de teste de licença.
+
+### Status de comerciante e Termos de Serviço
+
+- "Seu status de comerciante se aplica a este app?": **Sim** (herdado da
+  conta da CHS).
+- Termos de Serviço: `https://capitermas.vercel.app/termos/`.
 
 ### Outros
 
