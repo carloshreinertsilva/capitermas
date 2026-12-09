@@ -82,7 +82,7 @@ deixar adiantado, use `docs/loja/app-store.md` e `docs/loja/formularios.md`.
 
 GitHub → **Actions → iOS: TestFlight → Run workflow** (branch `main`).
 Leva uns 20 a 30 minutos. O número do build é o número da execução do
-workflow; a versão (`0.1.0`) vem do `pubspec.yaml`.
+workflow; a versão (por exemplo `0.2.0`) vem do `pubspec.yaml`.
 
 Depois que a Apple processar o build (de 10 a 30 minutos, chega um
 e-mail): App Store Connect → o app → **TestFlight → Testes internos → +**,
@@ -90,8 +90,8 @@ crie um grupo, adicione os testadores (pessoas da equipe da conta) e o
 build. Eles instalam pelo app TestFlight.
 
 > Testadores **externos** (fora da equipe) exigem a revisão beta da Apple
-> e a ficha de privacidade preenchida. Veja o aviso sobre compras e
-> anúncios simulados em `docs/loja/formularios.md` antes disso.
+> e a ficha de privacidade preenchida. Veja `docs/loja/formularios.md`
+> (privacidade, anúncios e compras) antes disso.
 
 Se o workflow falhar com limite de certificados: a conta tem um número
 máximo de certificados de distribuição. O workflow revoga o seu no fim,
@@ -151,7 +151,7 @@ Play Console → **Criar app**:
 No **Painel**, preencha as tarefas de "Configurar o app" com as respostas
 de `docs/loja/formularios.md`: política de privacidade
 (`https://capitermas.vercel.app/privacidade`), acesso ao app, anúncios
-(**Não**, enquanto forem simulados), classificação de conteúdo, público-alvo,
+(**Sim**, desde a 0.2.0), ID de publicidade, classificação de conteúdo, público-alvo,
 segurança dos dados, apps governamentais, recursos financeiros, saúde. E a
 **Página principal da loja** com os textos de `docs/loja/play.md` e o ícone
 `docs/loja/icone-512.png`. (Recurso gráfico 1024×500 e capturas de tela
@@ -244,8 +244,8 @@ versão (`0.1.0`), idiomas da ficha.
 ## 5. Antes de ir além do teste interno
 
 - Capturas de tela (iPhone e Android) e o recurso gráfico 1024×500.
-- Esconder ou trocar pelos de verdade os anúncios e as compras
-  **simulados**: a revisão da Apple recusa compras falsas, e a Play exige
-  declarar anúncios de verdade. Com o AdMob e as compras, atualize
-  `web/privacidade`, `docs/loja/formularios.md`, o `PrivacyInfo.xcprivacy`
-  e as respostas de privacidade das duas lojas.
+- Anúncios e compras de verdade (0.2.0): criar os apps e blocos no AdMob
+  e trocar os IDs (`docs/admob.md`; `dart run tool/verificar_ids.dart`
+  tem de passar), criar os produtos e assinaturas nas lojas
+  (`docs/compras.md`) e responder os formulários de
+  `docs/loja/formularios.md`.

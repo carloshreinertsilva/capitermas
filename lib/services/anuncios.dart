@@ -48,6 +48,21 @@ class PoliticaDeAnuncios {
 
 /// Serviço de anúncios usado pelas telas.
 abstract class ServicoDeAnuncios {
+  /// Existem vídeos premiados de verdade. Sem eles (site de demonstração),
+  /// as telas não prometem "ver anúncio": a recompensa vem direto.
+  bool get temVideos => true;
+
+  /// As configurações precisam oferecer "Opções de privacidade" (o
+  /// consentimento de anúncios, onde a lei exige).
+  bool get opcoesDePrivacidade => false;
+
+  /// Prepara os anúncios depois que o app abre: consentimento, SDK e os
+  /// primeiros anúncios pré-carregados.
+  Future<void> iniciar() async {}
+
+  /// Mostra de novo o formulário de consentimento.
+  Future<void> mostrarOpcoesDePrivacidade() async {}
+
   /// Anúncio premiado pedido pelo jogador. true = assistiu até o fim
   /// e ganha a recompensa. [premio] só descreve a recompensa ao jogador
   /// (já no idioma do jogo; sem ele, "1 dica").
@@ -58,17 +73,167 @@ abstract class ServicoDeAnuncios {
   Future<void> talvezMostrarIntersticial(int faseConcluida);
 }
 
-/// Implementação do protótipo: um diálogo de tela cheia que finge ser
-/// um anúncio.
-///
-/// Para a versão de verdade, troque esta classe por uma que use o pacote
-/// `google_mobile_ads`:
-/// * [mostrarPremiado] → `RewardedAd.load(...)` e `ad.show(onUserEarnedReward: ...)`;
-/// * [talvezMostrarIntersticial] → `InterstitialAd.load(...)` e `ad.show()`,
-///   sempre depois de consultar a mesma [PoliticaDeAnuncios].
-/// Os IDs de bloco de anúncio e o `MobileAds.instance.initialize()` entram
-/// no `main.dart`.
-class AnunciosSimulados implements ServicoDeAnuncios {
+/// Site de demonstração (web, lançamento): não há AdMob. Nenhum
+/// intersticial; a recompensa do premiado vem sem anúncio, e as telas
+/// trocam "Ver anúncio" por um botão simples ([temVideos] é false).
+class AnunciosDesligados extends ServicoDeAnuncios {
+  @override
+  bool get temVideos => false;
+
+  @override
+  Future<bool> mostrarPremiado({String? premio}) async => true;
+
+  @override
+  Future<void> talvezMostrarIntersticial(int faseConcluida) async {}
+}
+
+/// O que aconteceu com um premiado que chegou a ser pedido ao SDK.
+enum ResultadoDoPremiado {
+  /// Assistiu até o fim: ganha a recompensa.
+  assistiu,
+
+  /// Apareceu, mas foi fechado antes do fim.
+  fechou,
+
+  /// Não apareceu (falhou ao abrir).
+  falhou,
+}
+
+/// A entrega dos anúncios pelo SDK (AdMob em `admob.dart`; uma falsa nos
+/// testes). Só sabe carregar e mostrar: quem decide quando é
+/// [AnunciosReais], com a [PoliticaDeAnuncios].
+abstract class EntregaDeAnuncios {
+  /// Consentimento (UMP) e, se ele deixar, o SDK e o pré-carregamento.
+  Future<void> iniciar();
+
+  bool get opcoesDePrivacidade;
+  Future<void> mostrarOpcoesDePrivacidade();
+
+  /// Há um premiado carregado e dentro da validade.
+  bool get premiadoPronto;
+
+  /// Pede um premiado (se não houver um a caminho) e espera até [limite].
+  Future<void> esperarPremiado(Duration limite);
+
+  Future<ResultadoDoPremiado> mostrarPremiado();
+
+  /// true = o intersticial apareceu. Sem um carregado, não espera: só
+  /// pede outro para a próxima vez e devolve false.
+  Future<bool> mostrarIntersticial();
+}
+
+/// Anúncios de verdade: a [PoliticaDeAnuncios] decide, a [entrega] mostra.
+class AnunciosReais extends ServicoDeAnuncios {
+  AnunciosReais({
+    required this.entrega,
+    required this.navegador,
+    required this.politica,
+    required this.livreDeAnuncios,
+    this.relogio = DateTime.now,
+    this.esperaDoVideo = const Duration(seconds: 8),
+  });
+
+  final EntregaDeAnuncios entrega;
+  final GlobalKey<NavigatorState> navegador;
+  final PoliticaDeAnuncios politica;
+
+  /// (semAnuncios, clube) no momento da consulta.
+  final ({bool semAnuncios, bool clube}) Function() livreDeAnuncios;
+  final DateTime Function() relogio;
+
+  /// Quanto o jogador espera por um vídeo que ainda está carregando.
+  final Duration esperaDoVideo;
+
+  @override
+  bool get opcoesDePrivacidade => entrega.opcoesDePrivacidade;
+
+  @override
+  Future<void> iniciar() => entrega.iniciar();
+
+  @override
+  Future<void> mostrarOpcoesDePrivacidade() =>
+      entrega.mostrarOpcoesDePrivacidade();
+
+  @override
+  Future<bool> mostrarPremiado({String? premio}) async {
+    if (!entrega.premiadoPronto) {
+      await _comEspera(entrega.esperarPremiado(esperaDoVideo));
+    }
+    if (!entrega.premiadoPronto) {
+      _semVideo();
+      return false;
+    }
+    final r = await entrega.mostrarPremiado();
+    if (r == ResultadoDoPremiado.falhou) {
+      _semVideo();
+      return false;
+    }
+    politica.registrarTelaCheia(relogio());
+    return r == ResultadoDoPremiado.assistiu;
+  }
+
+  @override
+  Future<void> talvezMostrarIntersticial(int faseConcluida) async {
+    final livre = livreDeAnuncios();
+    final pode = politica.podeMostrarIntersticial(
+      faseConcluida: faseConcluida,
+      agora: relogio(),
+      semAnuncios: livre.semAnuncios,
+      clube: livre.clube,
+    );
+    if (!pode) return;
+    // Sem anúncio pronto (rede, sem preenchimento): simplesmente não aparece.
+    if (await entrega.mostrarIntersticial()) {
+      politica.registrarTelaCheia(relogio());
+    }
+  }
+
+  /// Uma rodinha sobre o jogo enquanto o vídeo termina de carregar.
+  Future<void> _comEspera(Future<void> carregando) async {
+    final ctx = navegador.currentContext;
+    if (ctx == null) {
+      await carregando;
+      return;
+    }
+    final nav = navegador.currentState!;
+    var aberto = true;
+    unawaited(
+      showDialog<void>(
+        context: ctx,
+        barrierDismissible: false,
+        builder: (_) => Center(
+          child: Semantics(
+            label: tr('Carregando vídeo'),
+            child: const CircularProgressIndicator(color: Colors.white),
+          ),
+        ),
+      ).whenComplete(() => aberto = false),
+    );
+    await carregando;
+    if (aberto) nav.pop();
+  }
+
+  void _semVideo() {
+    final ctx = navegador.currentContext;
+    if (ctx == null) return;
+    ScaffoldMessenger.maybeOf(ctx)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            tr('Nenhum vídeo disponível agora. Tente de novo daqui a pouco.'),
+            style: Tema.texto(16, cor: Colors.white),
+          ),
+          backgroundColor: Tema.madeiraEscura,
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+  }
+}
+
+/// Anúncio de mentira: um diálogo de tela cheia que finge ser um anúncio.
+/// Usado nos testes e na web em depuração (e nos testes do navegador).
+class AnunciosSimulados extends ServicoDeAnuncios {
   AnunciosSimulados({
     required this.navegador,
     required this.politica,

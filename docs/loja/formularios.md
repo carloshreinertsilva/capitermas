@@ -1,13 +1,15 @@
 # Formulários das lojas — CapiFind!
 
 Respostas sugeridas para os questionários da Play Console e do App Store
-Connect, baseadas no que o app faz **hoje** (versão 0.1.0): sem SDK de
-anúncios, sem Firebase, sem compras reais (anúncios e loja são simulados),
-sem conta, sem permissões, progresso só no aparelho (`shared_preferences`).
+Connect, baseadas no que o app faz **desde a versão 0.2.0**: anúncios do
+Google AdMob (premiado e intersticial, com a mensagem de consentimento do
+Google), compras e assinaturas pelas lojas (`in_app_purchase`), sem
+Firebase, sem conta, sem permissões pedidas ao jogador, progresso só no
+aparelho (`shared_preferences`). Veja `docs/admob.md` e `docs/compras.md`.
 
-> **Quando o AdMob ou as compras de verdade entrarem, estas respostas
-> mudam** (veja a seção "Depois" de cada formulário) e a página
-> `web/privacidade` tem de ser atualizada antes do envio.
+> Antes de enviar uma versão de produção: `dart run tool/verificar_ids.dart`
+> (os IDs do AdMob) e as páginas `web/privacidade` e `web/termos`
+> publicadas no site.
 
 ---
 
@@ -15,56 +17,46 @@ sem conta, sem permissões, progresso só no aparelho (`shared_preferences`).
 
 ### Segurança dos dados (Conteúdo do app → Segurança dos dados)
 
-**Agora (0.1.x, anúncios e compras simulados):**
-
 | Pergunta | Resposta |
 |---|---|
-| O app coleta ou compartilha algum dos tipos de dados do usuário exigidos? | **Não** |
-| (as demais perguntas somem quando a resposta é "Não") | |
+| Coleta ou compartilha algum dos tipos de dados exigidos? | **Sim** |
+| Todos os dados são criptografados em trânsito? | **Sim** |
+| Oferece um jeito de pedir a exclusão dos dados? | **Sim**: desinstalar apaga os dados do jogo; os dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) e em Configurações → Opções de privacidade, no jogo |
+| Localização aproximada | Coletada e compartilhada · Publicidade ou marketing, Prevenção de fraudes · obrigatória (não opcional) · processada temporariamente: não |
+| ID do dispositivo ou outros IDs (ID de publicidade) | Coletado e compartilhado · Publicidade ou marketing, Análise, Prevenção de fraudes · obrigatório |
+| Interações no app (atividade no app) | Coletadas e compartilhadas · Publicidade ou marketing, Análise · obrigatórias |
+| Registros de falhas e Diagnóstico (informações e desempenho do app) | Coletados e compartilhados · Análise, Prevenção de fraudes · obrigatórios |
+| Histórico de compras (informações financeiras) | Coletado (não compartilhado) · Funcionalidade do app (entregar e restaurar compras) · obrigatório |
 
-Por quê: o app não faz nenhuma chamada de rede com dados do jogador. O
-progresso fica em `SharedPreferences` no aparelho; dados que nunca saem do
-aparelho não contam como "coletados" para o Google.
-
-**Depois (com Google AdMob e Google Play Billing):**
-
-| Pergunta | Resposta |
-|---|---|
-| Coleta ou compartilha dados? | **Sim** |
-| Criptografados em trânsito? | **Sim** |
-| Forma de pedir a exclusão? | **Sim**: desinstalar apaga os dados do jogo; dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) |
-| Localização aproximada | Coletada e compartilhada · Publicidade, Prevenção de fraudes · obrigatória |
-| ID do dispositivo ou outros IDs (ID de publicidade) | Coletado e compartilhado · Publicidade, Análise, Prevenção de fraudes · obrigatório |
-| Interações no app | Coletadas e compartilhadas · Publicidade, Análise · obrigatórias |
-| Registros de falhas e diagnóstico | Coletados e compartilhados · Análise, Prevenção de fraudes · obrigatórios |
-| Histórico de compras | Coletado · Funcionalidade do app (entregar e restaurar compras) · obrigatório |
-
-Fonte oficial do Google: https://developers.google.com/admob/android/privacy/play-data-disclosure
+Tudo o que é "coletado e compartilhado" vem do SDK do Google Mobile Ads;
+o histórico de compras vem do Google Play Billing, no aparelho. Fonte
+oficial do Google:
+https://developers.google.com/admob/android/privacy/play-data-disclosure
+(confira na hora de enviar: o Google atualiza essa lista).
 
 ### Classificação de conteúdo (questionário IARC)
 
 - E-mail: `contato@chstech.dev.br`
 - Categoria: **Jogo**
 - Violência, sangue, medo, sexo/nudez, linguagem ofensiva, drogas/álcool/tabaco: **Não** em todas.
-- Jogos de azar ou simulação de apostas: **Não** (gotas e dicas são do próprio quebra-cabeça; nada é sorteado).
+- Jogos de azar ou simulação de apostas: **Não** (lupas e dicas são do próprio quebra-cabeça; nada é sorteado).
 - Os usuários interagem ou trocam conteúdo entre si? **Não**.
 - Compartilha a localização do usuário? **Não**.
-- Permite comprar produtos digitais? **Não** agora; **Sim** quando a loja de verdade entrar (refaça o questionário).
+- Permite comprar produtos digitais? **Sim** (refaça o questionário na versão 0.2.0 se ele foi respondido com "Não").
 - Resultado esperado: **Livre (L)** no Brasil, **PEGI 3**, **ESRB Everyone**.
 
 ### Público-alvo e conteúdo
 
-- Faixas etárias: **13–15, 16–17 e 18+** (como no CapiBlocks). Marcar menores
-  de 13 põe o app no programa "Families", que restringe anúncios e exige
-  SDKs certificados. **Decisão do Carlos**: se quiser crianças como público,
-  o AdMob terá de ser configurado para conteúdo infantil.
+- Faixas etárias: **13–15, 16–17 e 18+** (como no CapiBlocks; decisão do
+  Carlos: não é app infantil). Marcar menores de 13 põe o app no programa
+  "Families", que restringe anúncios e exige SDKs certificados. O app pede
+  ao AdMob só anúncios de classificação **PG** (público geral).
 - "O app pode atrair crianças sem querer?": **Sim** (capivaras fofas). O
   Google só mostra um aviso; não obriga o programa Families.
 
 ### Anúncios
 
-- "Seu app contém anúncios?": **Não** enquanto os anúncios forem simulados.
-  Mude para **Sim** na versão que trouxer o AdMob (antes de enviar).
+- "Seu app contém anúncios?": **Sim**.
 
 ### Acesso ao app
 
@@ -72,7 +64,14 @@ Fonte oficial do Google: https://developers.google.com/admob/android/privacy/pla
 
 ### Outros
 
-- App de notícias? **Não** · Governamental / saúde / COVID? **Não** · Serviços financeiros? **Não** · ID de publicidade (Android 13+): **Não** usa agora; **Sim** com o AdMob (o SDK declara a permissão `AD_ID` sozinho).
+- **ID de publicidade** (Conteúdo do app → ID de publicidade): "O app usa
+  um ID de publicidade?" **Sim**. Finalidades: **Publicidade ou marketing**
+  (e Análise, Prevenção de fraudes, como o SDK do Google). A permissão
+  `com.google.android.gms.permission.AD_ID` vem do SDK do AdMob.
+- App de notícias? **Não** · Governamental / saúde / COVID? **Não** ·
+  Serviços financeiros? **Não**.
+- **Compras no app**: a ficha mostra "Contém anúncios" e "Compras no app"
+  sozinha, a partir dos produtos criados (veja `docs/compras.md`).
 
 ---
 
@@ -80,23 +79,22 @@ Fonte oficial do Google: https://developers.google.com/admob/android/privacy/pla
 
 ### Privacidade do app (App Privacy)
 
-**Agora:** "Você ou seus parceiros coletam dados deste app?" → **Não, não
-coletamos dados deste app**. Resultado na página da App Store: "Dados não
-coletados".
-
-**Depois (com AdMob e compras pela App Store):**
+"Você ou seus parceiros coletam dados deste app?" → **Sim**.
 
 | Tipo de dado | Uso | Vinculado à identidade? | Usado para rastrear? |
 |---|---|---|---|
-| Identificadores › ID do dispositivo (IDFA, só se o jogador permitir no aviso do iPhone) | Publicidade de terceiros | Não | **Sim** |
+| Identificadores › ID do dispositivo (IDFA, só se o jogador permitir no pedido do iPhone) | Publicidade de terceiros | Não | **Sim** |
 | Localização › Aproximada (IP) | Publicidade de terceiros | Não | Sim |
 | Uso › Interação com o produto / Dados de publicidade | Publicidade de terceiros, Análise | Não | Sim |
 | Diagnóstico › Dados de falhas e desempenho | Análise | Não | Não |
 | Compras › Histórico de compras | Funcionalidade do app | Não | Não |
 
-Com o IDFA, o app passa a precisar de `NSUserTrackingUsageDescription` no
-`Info.plist`, do pedido de rastreamento (ATT) e de atualizar
-`ios/Runner/PrivacyInfo.xcprivacy` (o SDK do Google traz o seu próprio).
+"Rastreamento = Sim" vale **se a mensagem de IDFA estiver publicada no
+AdMob** (é ela que mostra o pedido de rastreamento; o `Info.plist` já tem
+`NSUserTrackingUsageDescription` e os `SKAdNetworkItems` do Google). Sem a
+mensagem de IDFA, o app nunca recebe o IDFA: responda que **não** rastreia.
+O `ios/Runner/PrivacyInfo.xcprivacy` declara o histórico de compras; os
+dados de anúncio vêm no manifesto do próprio SDK do Google.
 
 ### Classificação etária (Age Rating)
 
@@ -114,13 +112,15 @@ cada envio.
 ### Informações para a revisão
 
 - Login: **não é necessário**.
-- Notas sugeridas (em inglês): "CapiFind! is an offline logic puzzle. No
-  account is needed. Ads and purchases in this build are placeholders for
-  future versions and do not charge anything."
+- Notas sugeridas (em inglês): "CapiFind! is a logic puzzle. No account
+  is needed. Ads (Google AdMob) appear only as optional rewarded videos
+  (for a hint or to continue) and occasionally between levels after level
+  6. In-app purchases: No ads (non-consumable), hint packs (consumable) and
+  the CapiFind Club subscription (monthly/yearly). Restore purchases is
+  in the shop and in Settings."
 - Contato: Carlos, `contato@chstech.dev.br`.
 
-> Atenção: a Apple recusa apps com compras **simuladas** que pareçam reais
-> (diretriz 3.1.1) e às vezes telas de anúncio falsas. Antes de mandar a
-> primeira versão **para a revisão da App Store** (o TestFlight interno não
-> passa por revisão), esconda a loja e os anúncios simulados ou troque pelos
-> de verdade.
+> A loja simulada só existe em compilações de depuração; as versões
+> enviadas às lojas usam as compras de verdade. Antes da primeira revisão
+> da App Store, crie as compras e o grupo de assinaturas no App Store
+> Connect e envie-os junto com a versão (`docs/compras.md`).

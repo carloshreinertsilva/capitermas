@@ -48,7 +48,11 @@ int estrelasPor({required int erros, required int dicas}) {
 
 /// Progresso do jogador, guardado com shared_preferences.
 class Progresso extends ChangeNotifier {
-  Progresso._(this._prefs, {this.totalDeFases = 60}) {
+  Progresso._(
+    this._prefs, {
+    this.totalDeFases = 60,
+    DateTime Function()? relogio,
+  }) : relogio = relogio ?? DateTime.now {
     _ler();
   }
 
@@ -60,6 +64,9 @@ class Progresso extends ChangeNotifier {
   static const _kSom = 'som';
   static const _kSemAnuncios = 'sem_anuncios';
   static const _kClube = 'clube';
+  static const _kClubeAte = 'clube_ate';
+  static const _kEntregues = 'compras_entregues';
+  static const _kVersaoCompras = 'versao_compras';
   static const _kTutoriais = 'tutoriais';
   static const _kIdioma = 'idioma';
 
@@ -69,13 +76,19 @@ class Progresso extends ChangeNotifier {
   /// Laranjas por estrela conquistada pela primeira vez.
   static const laranjasPorEstrela = 10;
 
-  static Future<Progresso> carregar({int totalDeFases = 60}) async {
+  static Future<Progresso> carregar({
+    int totalDeFases = 60,
+    DateTime Function()? relogio,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
-    return Progresso._(prefs, totalDeFases: totalDeFases);
+    return Progresso._(prefs, totalDeFases: totalDeFases, relogio: relogio);
   }
 
   final SharedPreferences _prefs;
   final int totalDeFases;
+
+  /// Hora atual (trocável nos testes): a validade do clube depende dela.
+  final DateTime Function() relogio;
 
   /// Fases concluídas (1 a 60) com o melhor resultado.
   final Map<int, Recorde> fases = {};
@@ -88,7 +101,21 @@ class Progresso extends ChangeNotifier {
   bool marcarAutomatico = false;
   bool som = true;
   bool semAnuncios = false;
-  bool clube = false;
+
+  /// Até quando o Clube CapiFind vale sem conferir de novo com a loja
+  /// (null = não é do clube). A loja renova este prazo sempre que confirma
+  /// a assinatura ativa (veja docs/compras.md).
+  DateTime? clubeAte;
+
+  /// Compras de consumíveis já entregues (identificador da transação), para
+  /// a mesma compra nunca dar dicas duas vezes.
+  final List<String> comprasEntregues = [];
+
+  /// Membro do Clube CapiFind agora.
+  bool get clube {
+    final ate = clubeAte;
+    return ate != null && relogio().isBefore(ate);
+  }
 
   /// Idioma escolhido nas configurações: 'auto' (o do aparelho), 'pt',
   /// 'en' ou 'es'.
@@ -115,7 +142,19 @@ class Progresso extends ChangeNotifier {
     marcarAutomatico = _prefs.getBool(_kAuto) ?? false;
     som = _prefs.getBool(_kSom) ?? true;
     semAnuncios = _prefs.getBool(_kSemAnuncios) ?? false;
-    clube = _prefs.getBool(_kClube) ?? false;
+    final ate = _prefs.getInt(_kClubeAte);
+    clubeAte = ate == null ? null : DateTime.fromMillisecondsSinceEpoch(ate);
+    comprasEntregues.addAll(_prefs.getStringList(_kEntregues) ?? const []);
+    if ((_prefs.getInt(_kVersaoCompras) ?? 1) < 2) {
+      // Até a 0.1.x a loja era simulada: o que ela "vendeu" não vale. As
+      // compras de verdade voltam pela loja (Restaurar compras).
+      semAnuncios = false;
+      clubeAte = null;
+      _prefs.remove(_kClube);
+      _prefs.setInt(_kVersaoCompras, 2);
+      _prefs.setBool(_kSemAnuncios, false);
+      _prefs.remove(_kClubeAte);
+    }
     tutoriais.addAll(_prefs.getStringList(_kTutoriais) ?? const []);
     idioma = _prefs.getString(_kIdioma) ?? 'auto';
   }
@@ -132,7 +171,11 @@ class Progresso extends ChangeNotifier {
       _prefs.setBool(_kAuto, marcarAutomatico),
       _prefs.setBool(_kSom, som),
       _prefs.setBool(_kSemAnuncios, semAnuncios),
-      _prefs.setBool(_kClube, clube),
+      if (clubeAte case final ate?)
+        _prefs.setInt(_kClubeAte, ate.millisecondsSinceEpoch)
+      else
+        _prefs.remove(_kClubeAte),
+      _prefs.setStringList(_kEntregues, comprasEntregues),
       _prefs.setStringList(_kTutoriais, tutoriais.toList()),
       _prefs.setString(_kIdioma, idioma),
     ]);
@@ -266,9 +309,36 @@ class Progresso extends ChangeNotifier {
     _mudou();
   }
 
+  /// Liga o clube sem prazo de loja (só a loja simulada e os testes) ou
+  /// desliga.
   void definirClube(bool v) {
-    clube = v;
+    clubeAte = v ? relogio().add(const Duration(days: 3650)) : null;
     _mudou();
+  }
+
+  /// A loja confirmou a assinatura: o clube vale até [ate] (nunca encurta).
+  void renovarClube(DateTime ate) {
+    final atual = clubeAte;
+    if (atual != null && !ate.isAfter(atual)) return;
+    clubeAte = ate;
+    _mudou();
+  }
+
+  /// A loja respondeu e não há assinatura ativa.
+  void encerrarClube() {
+    if (clubeAte == null) return;
+    clubeAte = null;
+    _mudou();
+  }
+
+  bool compraEntregue(String id) => comprasEntregues.contains(id);
+
+  /// Entrega as dicas de uma compra uma vez só (pelo [id] da transação).
+  void entregarDicas(String id, int qtd) {
+    if (compraEntregue(id)) return;
+    comprasEntregues.add(id);
+    if (comprasEntregues.length > 100) comprasEntregues.removeAt(0);
+    ganharDicas(qtd);
   }
 
   /// Sem anúncios por compra ou por ser do clube.

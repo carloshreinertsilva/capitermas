@@ -9,6 +9,10 @@ import 'services/anuncios.dart';
 import 'services/loja.dart';
 import 'services/progresso.dart';
 
+/// Versão do jogo mostrada nas configurações (a mesma do `pubspec.yaml`;
+/// um teste confere).
+const versaoDoJogo = '0.2.0';
+
 /// As fases do jogo, lidas de `assets/fases.json`.
 class Fases {
   const Fases(this.campanha, this.diarias);

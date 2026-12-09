@@ -25,6 +25,27 @@
 	     a cada envio ao TestFlight. -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- ID do app no AdMob (sem um, o SDK fecha o app ao abrir). Por
+	     enquanto é o ID de app de TESTE do Google: troque pelo do CapiFind!
+	     (docs/admob.md). `dart run tool/verificar_ids.dart` falha enquanto
+	     ele estiver aqui. Os blocos de anúncio ficam em
+	     lib/services/config_anuncios.dart. -->
+	<key>GADApplicationIdentifier</key>
+	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<!-- Pedido de rastreamento (ATT). Quem o mostra é a mensagem de IDFA do
+	     AdMob (Privacidade e mensagens), junto com o consentimento. O
+	     projeto iOS não tem InfoPlist.strings: o texto vai em português e
+	     inglês. -->
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Isso deixa os anúncios mais relevantes para você e ajuda a manter o CapiFind! gratuito. / This makes ads more relevant to you and helps keep CapiFind! free.</string>
+	<!-- Rede de anúncios do Google (SKAdNetwork), como no CapiBlocks. -->
+	<key>SKAdNetworkItems</key>
+	<array>
+		<dict>
+			<key>SKAdNetworkIdentifier</key>
+			<string>cstr6suwn9.skadnetwork</string>
+		</dict>
+	</array>
 	<key>CFBundleName</key>
 	<string>CapiFind!</string>
 	<key>CFBundlePackageType</key>

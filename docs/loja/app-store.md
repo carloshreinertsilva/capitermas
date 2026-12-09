@@ -195,7 +195,7 @@ Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progre
 ¡La primera versión de CapiFind! 60 niveles de lógica en el tablero, el nivel del día y pistas que explican el razonamiento.
 ```
 
-## Quando entrarem as compras e o Clube CapiFind
+## Compras e o Clube CapiFind (desde a 0.2.0)
 
 A Apple exige, na descrição ou nos metadados de um app com assinatura, o
 nome e a duração de cada plano, o preço e os links da política de

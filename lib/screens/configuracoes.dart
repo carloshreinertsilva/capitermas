@@ -139,7 +139,8 @@ class TelaConfiguracoes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final prog = Escopo.of(context).progresso;
+    final servicos = Escopo.of(context);
+    final prog = servicos.progresso;
     return Scaffold(
       body: FundoDoJogo(
         animado: false,
@@ -209,8 +210,27 @@ class TelaConfiguracoes extends StatelessWidget {
                           largura: double.infinity,
                           altura: 60,
                           tamanhoTexto: 22,
-                          aoTocar: () => restaurarCompras(context),
+                          // O site de demonstração não tem loja.
+                          aoTocar: servicos.loja.existe
+                              ? () => restaurarCompras(context)
+                              : null,
                         ),
+                        // Onde a lei exige (consentimento do Google).
+                        if (servicos.anuncios.opcoesDePrivacidade) ...[
+                          const SizedBox(height: 14),
+                          BotaoGrande(
+                            rotulo: tr('Opções de privacidade'),
+                            texto: tr('Opções de privacidade'),
+                            icone: Icons.privacy_tip_rounded,
+                            cor: Tema.madeira,
+                            corBorda: Tema.madeiraEscura,
+                            largura: double.infinity,
+                            altura: 60,
+                            tamanhoTexto: 22,
+                            aoTocar: () =>
+                                servicos.anuncios.mostrarOpcoesDePrivacidade(),
+                          ),
+                        ],
                         const SizedBox(height: 16),
                         Wrap(
                           alignment: WrapAlignment.center,
@@ -230,7 +250,9 @@ class TelaConfiguracoes extends StatelessWidget {
                         const SizedBox(height: 16),
                         Center(
                           child: Text(
-                            tr('CapiFind! · protótipo 0.1'),
+                            tr('CapiFind! · versão {versao}', {
+                              'versao': versaoDoJogo,
+                            }),
                             style: Tema.texto(13, cor: Tema.madeira),
                           ),
                         ),

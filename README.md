@@ -27,10 +27,11 @@ duas se encostem (nem na diagonal).
 - **60 fases de campanha** e uma **fase do dia**. Toda fase tem solução
   única e sai só com lógica (conferido pelo gerador).
 - Idiomas: português, inglês e espanhol.
-- Anúncios e compras ainda são **simulados** (`lib/services/anuncios.dart`
-  e `lib/services/loja.dart`): não há SDK de anúncios, Firebase nem loja
-  de verdade. A política de quando um anúncio pode aparecer está em
-  `PoliticaDeAnuncios` (`lib/services/anuncios.dart`).
+- Anúncios do Google AdMob (premiado e intersticial, com consentimento
+  UMP) e compras das lojas (`in_app_purchase`) desde a 0.2.0: veja
+  `docs/admob.md` e `docs/compras.md`. A política de quando um anúncio pode
+  aparecer está em `PoliticaDeAnuncios` (`lib/services/anuncios.dart`). No
+  site (web) não há anúncios nem loja. Sem Firebase.
 
 ## Rodar
 
