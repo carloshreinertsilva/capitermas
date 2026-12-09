@@ -168,5 +168,18 @@ def revogar(pasta):
     _apagar_perfis()
 
 
+def registrar(_pasta=None):
+    """Registers the App ID and says whether the app exists in App Store Connect."""
+    _bundle()
+    print(f"identificador {BUNDLE} pronto")
+    apps = _api("GET", f"/apps?filter[bundleId]={BUNDLE}")["data"]
+    if apps:
+        print(f"app no App Store Connect: {apps[0]['attributes']['name']} (id {apps[0]['id']})")
+    else:
+        print("::warning::o app ainda NAO existe no App Store Connect: crie-o antes do TestFlight")
+
+
 if __name__ == "__main__":
-    {"criar": criar, "revogar": revogar}[sys.argv[1]](sys.argv[2])
+    {"criar": criar, "revogar": revogar, "registrar": registrar}[sys.argv[1]](
+        sys.argv[2] if len(sys.argv) > 2 else None
+    )
