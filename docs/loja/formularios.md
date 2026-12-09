@@ -21,7 +21,8 @@ aparelho (`shared_preferences`). Veja `docs/admob.md` e `docs/compras.md`.
 |---|---|
 | Coleta ou compartilha algum dos tipos de dados exigidos? | **Sim** |
 | Todos os dados são criptografados em trânsito? | **Sim** |
-| Oferece um jeito de pedir a exclusão dos dados? | **Sim**: desinstalar apaga os dados do jogo; os dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) e em Configurações → Opções de privacidade, no jogo |
+| O app permite criar conta? | **Não** (sem conta e sem login com contas externas) |
+| Oferece um jeito de pedir a exclusão dos dados? (opcional) | **Não**: o jogo não tem conta nem servidor próprio; desinstalar apaga os dados do jogo, e os dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) e em Configurações → Opções de privacidade, no jogo |
 | Localização aproximada | Coletada e compartilhada · Publicidade ou marketing, Prevenção de fraudes · obrigatória (não opcional) · processada temporariamente: não |
 | ID do dispositivo ou outros IDs (ID de publicidade) | Coletado e compartilhado · Publicidade ou marketing, Análise, Prevenção de fraudes · obrigatório |
 | Interações no app (atividade no app) | Coletadas e compartilhadas · Publicidade ou marketing, Análise · obrigatórias |
@@ -60,7 +61,12 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 
 ### Acesso ao app
 
-- **Todas as funcionalidades estão disponíveis sem restrições** (sem login).
+- **Sim, parte do app é restrita**: o jogo não tem login, mas o conteúdo pago
+  (Sem anúncios, Clube, dicas) depende de compra. Na Play Console, uma
+  entrada "No login - in-app purchases only", sem usuário nem senha, com a
+  explicação (em inglês) de que não há conta e de que o conteúdo pago é
+  liberado pelo Google Play Billing, que os revisores podem testar com uma
+  conta de teste de licença.
 
 ### Outros
 
