@@ -22,7 +22,7 @@
 | Termos de uso (EULA) | Padrão da Apple, ou `https://capitermas.vercel.app/termos` (obrigatório citar na descrição quando houver assinatura) |
 | Direitos autorais | `2026 CHS CONSULTORIA LTDA` |
 | Ícone | vai dentro do app (`ios/Runner/Assets.xcassets/AppIcon.appiconset`); cópia em `docs/loja/icone-1024.png` |
-| Capturas de tela | ainda não feitas: iPhone 6,9" (1320 × 2868) ou 6,5" (1284 × 2778), retrato, 3 a 10 |
+| Capturas de tela | `docs/loja/capturas/app-store/<idioma>/` (1290 × 2796, retrato, 6 por idioma); confira na hora do envio se o App Store Connect aceita esse tamanho no grupo de 6,9" |
 | iPad | o app é só para iPhone (não pede capturas de iPad) |
 
 ## Português (Brasil)

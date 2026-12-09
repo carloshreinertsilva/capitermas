@@ -17,8 +17,29 @@
 | Site | `https://www.chstech.dev.br` |
 | Política de privacidade | `https://capitermas.vercel.app/privacidade` |
 | Ícone (512 × 512) | `docs/loja/icone-512.png` |
-| Recurso gráfico (1024 × 500) | ainda não feito (obrigatório para publicar em produção; o teste interno não exige) |
-| Capturas de tela | ainda não feitas (mín. 2 por tipo de aparelho; 1080 × 1920 em retrato serve) |
+| Recurso gráfico (1024 × 500) | `docs/loja/banner-1024x500.png` (um só para os três idiomas; sem texto além da marca) |
+| Capturas de tela (celular) | `docs/loja/capturas/play/<idioma>/01…06-*.png` (1080 × 1920, retrato, 6 por idioma) |
+
+### Capturas e recurso gráfico
+
+As capturas são o jogo de verdade (build web com `--dart-define=TESTE=true`,
+dirigido pelo Playwright), montadas com o Pillow: fundo da paleta do jogo,
+uma frase curta no topo e a tela com cantos arredondados. Ordem: partida
+(fase 39, 8×8 com pedras e laranjas), dica, lista de fases, vitória, fase
+do dia e início; a loja fica de fora. Em cada idioma (`pt-BR`, `en-US`,
+`es-419`) suba as da pasta correspondente. As mesmas telas em 1290 × 2796,
+para a App Store (iPhone 6,7"/6,9"), ficam em
+`docs/loja/capturas/app-store/<idioma>/`. Para refazer (precisa do
+Playwright instalado numa pasta fora do repositório; veja o topo do
+script):
+
+```text
+python tool/gerar_capturas.py --playwright C:\caminho\da\pasta-do-playwright
+python tool/gerar_banner.py
+```
+
+As frases de cada tela estão em `FRASES`, no `tool/gerar_capturas.py`; a
+data da fase do dia é a do dia em que o script roda.
 
 > O endereço `capitermas.vercel.app` supõe que o projeto da Vercel se chame
 > `capitermas`. Se o endereço for outro, troque aqui, em `docs/loja/app-store.md`
