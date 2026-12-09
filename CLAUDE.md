@@ -1,8 +1,10 @@
-# CapiTermas — instruções para o Claude Code
+# CapiFind! — instruções para o Claude Code
 
-Quebra-cabeça de lógica com capivaras nas termas, em Flutter (iPhone,
-Android e web). Regras do jogo, comandos e publicação do site: veja o
-`README.md`.
+CapiFind! ("Encontre o capi"): puzzle de lógica no tabuleiro com capivaras
+escondidas, em Flutter (iPhone, Android e web). O jogo se chamava
+CapiTermas: o repositório, o pacote Dart (`capi_termas`) e o site
+(capitermas.vercel.app) mantêm o nome antigo. Regras do jogo, comandos e
+publicação do site: veja o `README.md`.
 
 ## Fluxo de trabalho
 
@@ -40,7 +42,7 @@ Android e web). Regras do jogo, comandos e publicação do site: veja o
 - Mudou o gerador ou a curva de fases? `dart run tool/gerar_fases.dart`
   regenera `assets/fases.json` (toda fase com solução única, só lógica).
 - Ícone e abertura saem de `tool/gerar_icone.py`; não edite os PNGs à mão.
-- **Nunca mude `com.capitermas.app`** (Android e iOS) nem gere outra chave
+- **Nunca mude `com.capifind.app`** (Android e iOS) nem gere outra chave
   de envio do Android. Chaves e senhas nunca entram no repositório.
 
 ## Titular

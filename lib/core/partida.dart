@@ -54,7 +54,7 @@ const janelaDoToqueDuplo = Duration(milliseconds: 350);
 /// [capivara] e [vazia] (marca de "aqui não tem capivara"). Casas com
 /// pedra ou laranja ficam sempre como [desconhecida] e não aceitam marca.
 ///
-/// Erro acusado na hora: pôr capivara fora da solução custa uma gota, a
+/// Erro acusado na hora: pôr capivara fora da solução custa uma lupa, a
 /// capivara não fica e a casa ganha a marca de vazia (fixa). Sem gotas, a
 /// partida trava até [continuar] ou [recomecar]. Como capivara errada nunca
 /// fica no tabuleiro, os conflitos pelas regras ficam sempre vazios na
@@ -273,7 +273,7 @@ class Partida extends ChangeNotifier {
     _depoisDeMudar();
   }
 
-  /// Volta um passo. Não devolve gota nem tira as vazias de erro.
+  /// Volta um passo. Não devolve lupa nem tira as vazias de erro.
   void desfazer() {
     if (_historico.isEmpty || _venceu || travada) return;
     _esquecerToque();
@@ -359,7 +359,7 @@ class Partida extends ChangeNotifier {
   // ---------- interno ----------
 
   /// Capivara em casa errada: não fica, a casa vira vazia fixa, perde-se
-  /// uma gota. Não entra no histórico do desfazer.
+  /// uma lupa. Não entra no histórico do desfazer.
   void _errar(int c) {
     erros++;
     _gotas--;

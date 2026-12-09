@@ -4,8 +4,8 @@
 
 const Map<String, String> enLoja = {
   // Catálogo (services/loja.dart).
-  'Clube das Termas · mensal': 'Hot Springs Club · monthly',
-  'Clube das Termas · anual': 'Hot Springs Club · yearly',
+  'Clube CapiFind · mensal': 'CapiFind Club · monthly',
+  'Clube CapiFind · anual': 'CapiFind Club · yearly',
   'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
       'No ads, unlimited hints and every past Daily Puzzle.',
   'Sem anúncios': 'No ads',
@@ -23,11 +23,12 @@ const Map<String, String> enLoja = {
   'Nenhuma compra para restaurar.': 'No purchases to restore.',
   'Compras restauradas: {n}.': 'Purchases restored: {n}.',
   'Pronto: {produto}!': 'All set: {produto}!',
-  'Clube das Termas': 'Hot Springs Club',
+  'Clube CapiFind': 'CapiFind Club',
   'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
       'No ads · unlimited hints · every past Daily Puzzle',
-  'Você já é do Clube das Termas': 'You’re already in the Hot Springs Club',
-  'Você já é do clube. Bom banho!': 'You’re already in the club. Enjoy!',
+  'Você já é do Clube CapiFind': 'You’re already in the CapiFind Club',
+  'Você já é do clube. Boa procura!':
+      'You’re already in the club. Happy hunting!',
   'Assinar {produto}, {preco}': 'Subscribe to {produto}, {preco}',
   'Plano anual': 'Yearly plan',
   'Plano mensal': 'Monthly plan',
@@ -58,8 +59,8 @@ const Map<String, String> enLoja = {
 
 const Map<String, String> esLoja = {
   // Catálogo (services/loja.dart).
-  'Clube das Termas · mensal': 'Club de Aguas Termales · mensual',
-  'Clube das Termas · anual': 'Club de Aguas Termales · anual',
+  'Clube CapiFind · mensal': 'Club CapiFind · mensual',
+  'Clube CapiFind · anual': 'Club CapiFind · anual',
   'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
       'Sin anuncios, pistas ilimitadas y todos los niveles del día '
       'anteriores.',
@@ -78,12 +79,12 @@ const Map<String, String> esLoja = {
   'Nenhuma compra para restaurar.': 'No hay compras para restaurar.',
   'Compras restauradas: {n}.': 'Compras restauradas: {n}.',
   'Pronto: {produto}!': '¡Listo: {produto}!',
-  'Clube das Termas': 'Club de Aguas Termales',
+  'Clube CapiFind': 'Club CapiFind',
   'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
       'Sin anuncios · pistas ilimitadas · todos los niveles del día '
       'anteriores',
-  'Você já é do Clube das Termas': 'Ya eres del Club de Aguas Termales',
-  'Você já é do clube. Bom banho!': 'Ya eres del club. ¡Buen baño!',
+  'Você já é do Clube CapiFind': 'Ya eres del Club CapiFind',
+  'Você já é do clube. Boa procura!': 'Ya eres del club. ¡Buena búsqueda!',
   'Assinar {produto}, {preco}': 'Suscribirse a {produto}, {preco}',
   'Plano anual': 'Plan anual',
   'Plano mensal': 'Plan mensual',

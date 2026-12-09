@@ -1,10 +1,29 @@
-/// Um puzzle do CapiTermas.
+/// Nome de cada cor do tabuleiro, em português (é a chave da tradução), na
+/// mesma ordem de `Tema.piscinas`: a região `r` é pintada com a cor
+/// `r % 9`. Como uma grade tem no máximo 9 regiões, cada região de uma fase
+/// tem uma cor só dela, e as dicas podem chamá-la pelo nome.
+const nomesDasCores = <String>[
+  'azul',
+  'amarela',
+  'rosa',
+  'verde',
+  'lilás',
+  'pêssego',
+  'verde-água',
+  'limão',
+  'bege',
+];
+
+/// Nome da cor da região [regiao] (veja [nomesDasCores]).
+String nomeDaCor(int regiao) => nomesDasCores[regiao % nomesDasCores.length];
+
+/// Um puzzle do CapiFind!.
 ///
-/// A grade n×n é dividida em [n] piscinas (regiões). A solução põe uma
-/// capivara por linha, por coluna e por piscina, sem duas capivaras
+/// A grade n×n é dividida em [n] regiões, cada uma de uma cor. A solução
+/// põe uma capivara por linha, por coluna e por cor, sem duas capivaras
 /// encostadas (nem na diagonal).
 ///
-/// Elementos próprios do CapiTermas:
+/// Elementos próprios do CapiFind!:
 /// * **Pedras** – casas onde nenhuma capivara pode ficar.
 /// * **Laranjas** – casas com um número: quantas capivaras estão nas 8
 ///   casas em volta. A laranja ocupa a casa (ali não cabe capivara).
@@ -32,7 +51,7 @@ class Puzzle {
   final Set<int> pedras;
   final Map<int, int> laranjas;
 
-  /// Dificuldade lógica: 1 morna, 2 quente, 3 fervendo.
+  /// Dificuldade lógica: 1 fácil, 2 média, 3 difícil.
   final int nivel;
 
   int get casas => n * n;

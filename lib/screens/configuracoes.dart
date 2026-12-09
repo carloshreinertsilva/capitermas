@@ -3,8 +3,15 @@ import 'package:flutter/material.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
 import '../services/links.dart';
+import '../ui/desenhos.dart';
 import '../ui/tema.dart';
 import 'loja.dart';
+
+/// Marcador das regras em "Como jogar".
+const _marcador = Padding(
+  padding: EdgeInsets.only(top: 3),
+  child: Icon(Icons.spa_rounded, size: 18, color: Tema.turquesa),
+);
 
 class TelaConfiguracoes extends StatelessWidget {
   const TelaConfiguracoes({super.key});
@@ -35,25 +42,63 @@ class TelaConfiguracoes extends StatelessWidget {
                         ),
                         Text(tr('Como jogar'), style: Tema.titulo(26)),
                         const SizedBox(height: 8),
-                        for (final regra in [
-                          tr(
-                            'Ponha uma capivara em cada linha, em cada coluna e em cada piscina colorida.',
+                        for (final (icone, regra) in <(Widget, String)>[
+                          (
+                            _marcador,
+                            tr(
+                              'As capivaras estão escondidas nos blocos coloridos. Cada cor esconde uma capivara só, e tem também uma em cada linha e em cada coluna.',
+                            ),
                           ),
-                          tr(
-                            'Capivaras não podem encostar uma na outra, nem na diagonal.',
+                          (
+                            _marcador,
+                            tr(
+                              'Capivaras não podem encostar uma na outra, nem na diagonal.',
+                            ),
                           ),
-                          tr('Pedra: ali não cabe capivara.'),
-                          tr(
-                            'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja ocupa a casa.',
+                          // Os dois toques, com o desenho do que aparece
+                          // na casa.
+                          (
+                            const IconeDoToque(duplo: false, tamanho: 26),
+                            tr(
+                              'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo para tirar.',
+                            ),
                           ),
-                          tr(
-                            'Um toque numa casa marca uma ondinha (sem capivara); outro toque tira. Dois toques rápidos põem a capivara. Arraste o dedo para marcar várias ondinhas.',
+                          (
+                            const IconeDoToque(duplo: true, tamanho: 26),
+                            tr(
+                              'Dois toques rápidos: achei o capi! A capivara aparece na casa.',
+                            ),
                           ),
-                          tr(
-                            'Você tem 3 gotas de água quente: capivara na casa errada não fica, a casa ganha ondinha e você perde uma gota. Sem gotas, dá para continuar com um anúncio ou recomeçar.',
+                          (
+                            _marcador,
+                            tr(
+                              'Arraste o dedo para deixar folhinhas em várias casas.',
+                            ),
                           ),
-                          tr(
-                            'Estrelas: 3 sem erros nem dicas, 2 com um só erro ou dica, 1 com mais que isso.',
+                          (_marcador, tr('Pedra: ali não cabe capivara.')),
+                          (
+                            _marcador,
+                            tr(
+                              'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja ocupa a casa.',
+                            ),
+                          ),
+                          (
+                            _marcador,
+                            tr(
+                              'Você tem 3 lupas: capivara na casa errada não fica, a casa ganha folhinha e você perde uma lupa. Sem lupas, dá para continuar com um anúncio ou recomeçar.',
+                            ),
+                          ),
+                          (
+                            _marcador,
+                            tr(
+                              'Estrelas: 3 sem erros nem dicas, 2 com um só erro ou dica, 1 com mais que isso.',
+                            ),
+                          ),
+                          (
+                            _marcador,
+                            tr(
+                              'Com leitor de tela: ativar a casa deixa ou tira a folhinha, e a ação de toque longo põe a capivara.',
+                            ),
                           ),
                         ])
                           Padding(
@@ -61,13 +106,9 @@ class TelaConfiguracoes extends StatelessWidget {
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Padding(
-                                  padding: EdgeInsets.only(top: 3),
-                                  child: Icon(
-                                    Icons.spa_rounded,
-                                    size: 18,
-                                    color: Tema.agua,
-                                  ),
+                                SizedBox(
+                                  width: 26,
+                                  child: Center(child: icone),
                                 ),
                                 const SizedBox(width: 8),
                                 Expanded(
@@ -100,8 +141,8 @@ class TelaConfiguracoes extends StatelessWidget {
   Widget build(BuildContext context) {
     final prog = Escopo.of(context).progresso;
     return Scaffold(
-      body: FundoTermas(
-        vapor: false,
+      body: FundoDoJogo(
+        animado: false,
         child: SafeArea(
           child: Centralizado(
             child: Column(
@@ -123,7 +164,7 @@ class TelaConfiguracoes extends StatelessWidget {
                               _Interruptor(
                                 titulo: tr('Marcar automático'),
                                 subtitulo: tr(
-                                  'Ao pôr uma capivara, as casas que ela descarta ganham ondinha.',
+                                  'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.',
                                 ),
                                 valor: prog.marcarAutomatico,
                                 aoMudar: prog.definirMarcarAutomatico,
@@ -151,8 +192,8 @@ class TelaConfiguracoes extends StatelessWidget {
                           rotulo: tr('Como jogar'),
                           texto: tr('Como jogar'),
                           icone: Icons.help_rounded,
-                          cor: Tema.agua,
-                          corBorda: Tema.aguaEscura,
+                          cor: Tema.turquesa,
+                          corBorda: Tema.turquesaEscura,
                           largura: double.infinity,
                           altura: 60,
                           tamanhoTexto: 22,
@@ -189,7 +230,7 @@ class TelaConfiguracoes extends StatelessWidget {
                         const SizedBox(height: 16),
                         Center(
                           child: Text(
-                            tr('CapiTermas · protótipo 0.1'),
+                            tr('CapiFind! · protótipo 0.1'),
                             style: Tema.texto(13, cor: Tema.madeira),
                           ),
                         ),
@@ -263,7 +304,7 @@ class _SeletorDeIdioma extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.language_rounded, color: Tema.agua),
+              const Icon(Icons.language_rounded, color: Tema.turquesa),
               const SizedBox(width: 8),
               Expanded(child: Text(tr('Idioma'), style: Tema.titulo(20))),
             ],
@@ -315,10 +356,10 @@ class _OpcaoDeIdioma extends StatelessWidget {
           duration: const Duration(milliseconds: 150),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
           decoration: BoxDecoration(
-            color: escolhida ? Tema.agua : Tema.creme,
+            color: escolhida ? Tema.turquesa : Tema.creme,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: escolhida ? Tema.aguaEscura : Tema.madeiraClara,
+              color: escolhida ? Tema.turquesaEscura : Tema.madeiraClara,
               width: 2,
             ),
           ),

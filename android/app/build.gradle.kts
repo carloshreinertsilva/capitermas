@@ -19,7 +19,7 @@ fun signingValue(name: String, env: String): String? =
 val uploadStoreFile = signingValue("storeFile", "CAPI_KEYSTORE_PATH")
 
 android {
-    namespace = "com.capitermas.app"
+    namespace = "com.capifind.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -30,7 +30,7 @@ android {
 
     defaultConfig {
         // Nunca mude depois do primeiro envio à Google Play.
-        applicationId = "com.capitermas.app"
+        applicationId = "com.capifind.app"
         // Como o CapiBlocks: os valores padrão do Flutter.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion

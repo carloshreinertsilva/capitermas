@@ -136,8 +136,8 @@ List<int>? _solucaoAleatoria(int n, Random rnd) {
   return rec(0, 0) ? cols : null;
 }
 
-/// Cada piscina nasce na casa da sua capivara e cresce para os lados.
-/// Os pesos diferentes deixam umas piscinas grandes e outras pequenas,
+/// Cada cor (região) nasce na casa da sua capivara e cresce para os lados.
+/// Os pesos diferentes deixam umas regiões grandes e outras pequenas,
 /// o que dá formatos mais interessantes.
 List<int> _crescerPiscinas(int n, List<int> sol, Random rnd) {
   final reg = List<int>.filled(n * n, -1);
@@ -147,7 +147,7 @@ List<int> _crescerPiscinas(int n, List<int> sol, Random rnd) {
   }
   var faltam = n * n - n;
   while (faltam > 0) {
-    // Fronteira: casas sem piscina encostadas (pelos lados) numa piscina.
+    // Fronteira: casas sem região encostadas (pelos lados) numa região.
     final opcoes = <List<int>>[];
     for (var c = 0; c < n * n; c++) {
       if (reg[c] != -1) continue;

@@ -15,8 +15,8 @@ class TelaFases extends StatelessWidget {
     final prog = s.progresso;
     final total = s.fases.campanha.length;
     return Scaffold(
-      body: FundoTermas(
-        vapor: false,
+      body: FundoDoJogo(
+        animado: false,
         child: SafeArea(
           child: Centralizado(
             maximo: 640,

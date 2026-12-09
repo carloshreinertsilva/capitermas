@@ -18,7 +18,7 @@ import requests
 from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 
-PACOTE = "com.capitermas.app"
+PACOTE = "com.capifind.app"
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACOTE}"
 
 

@@ -1,4 +1,4 @@
-# Formulários das lojas — CapiTermas
+# Formulários das lojas — CapiFind!
 
 Respostas sugeridas para os questionários da Play Console e do App Store
 Connect, baseadas no que o app faz **hoje** (versão 0.1.0): sem SDK de
@@ -114,7 +114,7 @@ cada envio.
 ### Informações para a revisão
 
 - Login: **não é necessário**.
-- Notas sugeridas (em inglês): "CapiTermas is an offline logic puzzle. No
+- Notas sugeridas (em inglês): "CapiFind! is an offline logic puzzle. No
   account is needed. Ads and purchases in this build are placeholders for
   future versions and do not charge anything."
 - Contato: Carlos, `contato@chstech.dev.br`.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Abertura até o Android 11: o degradê do jogo com a piscina da
+    <!-- Abertura até o Android 11: o degradê do jogo com a lupa da
          capivara no meio (drawable/launch_background), igual com o tema
          claro ou escuro do celular. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">

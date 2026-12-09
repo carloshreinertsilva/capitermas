@@ -2,7 +2,7 @@
 
     python3 tool/play_verificar.py
 
-Opens an edit of com.capitermas.app with the service account in
+Opens an edit of com.capifind.app with the service account in
 PLAY_SERVICE_ACCOUNT_JSON (the secret's contents), reads the tracks and
 deletes the edit. Fails if the key or its Play Console permissions are wrong.
 Needs the google-auth and requests packages.
@@ -15,7 +15,7 @@ import requests
 from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 
-PACOTE = "com.capitermas.app"
+PACOTE = "com.capifind.app"
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACOTE}"
 
 
