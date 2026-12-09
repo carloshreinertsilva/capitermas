@@ -44,6 +44,10 @@ class _Foto {
 /// Gotas de água quente (vidas) com que cada partida começa.
 const gotasIniciais = 3;
 
+/// Dois toques na mesma casa dentro deste intervalo põem a capivara: o
+/// primeiro marca a onda, o segundo troca a onda pela capivara.
+const janelaDoToqueDuplo = Duration(milliseconds: 350);
+
 /// Estado de uma partida. Não depende de nada da interface.
 ///
 /// As marcas usam as constantes do solver: [desconhecida] (casa livre),
@@ -176,36 +180,91 @@ class Partida extends ChangeNotifier {
 
   // ---------- ações do jogador ----------
 
-  /// Toque numa casa: livre → vazia → capivara → livre.
+  // Último toque que transformou uma casa livre em onda (para o toque duplo).
+  int? _ondaDoToque;
+  DateTime? _ondaEm;
+
+  /// Esquece o último toque: o próximo não conta como toque duplo.
+  void _esquecerToque() {
+    _ondaDoToque = null;
+    _ondaEm = null;
+  }
+
+  /// Toque numa casa: livre → vazia (onda); vazia → livre; capivara → livre.
   ///
-  /// Capivara fora da solução não fica: vira erro (ver [_errar]).
+  /// Toque duplo: se o toque chega até [janelaDoToqueDuplo] depois do toque
+  /// que pôs a onda nesta mesma casa, a onda vira capivara. O par custa um
+  /// só passo de desfazer (volta a casa a livre). Capivara fora da solução
+  /// não fica: vira erro (ver [_errar]).
   void tocar(int c) {
     if (_venceu || travada || p.bloqueada(c) || vaziasDeErro.contains(c)) {
       return;
     }
-    final proxima = switch (marcas[c]) {
-      desconhecida => vazia,
-      vazia => capivara,
-      _ => desconhecida,
-    };
-    if (proxima == capivara && !p.ehCapivaraDaSolucao(c)) {
+    final agora = _relogio();
+    final ondaEm = _ondaEm;
+    final duplo =
+        _ondaDoToque == c &&
+        ondaEm != null &&
+        marcas[c] == vazia &&
+        agora.difference(ondaEm) <= janelaDoToqueDuplo;
+    _esquecerToque();
+    if (duplo) {
+      if (!p.ehCapivaraDaSolucao(c)) {
+        // A foto do primeiro toque voltaria a uma casa que agora é vazia
+        // fixa: um passo de desfazer que não muda nada.
+        if (_historico.isNotEmpty) _historico.removeLast();
+        _errar(c);
+        return;
+      }
+      // Reaproveita a foto do primeiro toque: desfazer volta a livre.
+      _definir(c, capivara);
+      _depoisDeMudar();
+      return;
+    }
+    _fotografar();
+    if (marcas[c] == desconhecida) {
+      _definir(c, vazia);
+      _ondaDoToque = c;
+      _ondaEm = agora;
+    } else {
+      _definir(c, desconhecida);
+    }
+    _depoisDeMudar();
+  }
+
+  /// Põe a capivara direto, sem depender do tempo entre toques. É o caminho
+  /// de quem usa leitor de tela (ação de toque longo da casa).
+  void porCapivara(int c) {
+    if (_venceu ||
+        travada ||
+        p.bloqueada(c) ||
+        vaziasDeErro.contains(c) ||
+        marcas[c] == capivara) {
+      return;
+    }
+    _esquecerToque();
+    if (!p.ehCapivaraDaSolucao(c)) {
       _errar(c);
       return;
     }
     _fotografar();
-    _definir(c, proxima);
+    _definir(c, capivara);
     _depoisDeMudar();
   }
 
   /// Começo de um arrasto: guarda uma foto só para o arrasto inteiro.
   bool _arrastoComFoto = false;
-  void comecarArrasto() => _arrastoComFoto = false;
+  void comecarArrasto() {
+    _arrastoComFoto = false;
+    _esquecerToque();
+  }
 
   /// Arrastar o dedo pinta marcas de vazia nas casas livres.
   void pintarVazia(int c) {
     if (_venceu || travada || p.bloqueada(c) || marcas[c] != desconhecida) {
       return;
     }
+    _esquecerToque();
     if (!_arrastoComFoto) {
       _fotografar();
       _arrastoComFoto = true;
@@ -217,6 +276,7 @@ class Partida extends ChangeNotifier {
   /// Volta um passo. Não devolve gota nem tira as vazias de erro.
   void desfazer() {
     if (_historico.isEmpty || _venceu || travada) return;
+    _esquecerToque();
     final f = _historico.removeLast();
     marcas.setAll(0, f.marcas);
     automaticas
@@ -230,6 +290,7 @@ class Partida extends ChangeNotifier {
   /// gotas e as dicas usadas continuam como estão.
   void reiniciar() {
     if (_venceu || travada || limpo) return;
+    _esquecerToque();
     _fotografar();
     marcas.fillRange(0, marcas.length, desconhecida);
     automaticas.clear();
@@ -248,6 +309,7 @@ class Partida extends ChangeNotifier {
   /// Recomeça a fase do zero: tabuleiro limpo, gotas cheias, tempo, erros e
   /// dicas da partida zerados, sem histórico.
   void recomecar() {
+    _esquecerToque();
     marcas.fillRange(0, marcas.length, desconhecida);
     automaticas.clear();
     vaziasDeErro.clear();
@@ -270,6 +332,7 @@ class Partida extends ChangeNotifier {
   /// Devolve null se não há nada a dizer (partida resolvida ou travada).
   Dica? pedirDica() {
     if (_venceu || travada) return null;
+    _esquecerToque();
     final doJogador = [
       for (var c = 0; c < p.casas; c++) p.bloqueada(c) ? vazia : marcas[c],
     ];
@@ -282,6 +345,7 @@ class Partida extends ChangeNotifier {
   /// Executa o que a dica sugere.
   void aplicarDica(Dica d) {
     if (_venceu || travada || !d.temAcao) return;
+    _esquecerToque();
     _fotografar();
     for (final c in d.colocar) {
       _definir(c, capivara);

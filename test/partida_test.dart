@@ -77,10 +77,13 @@ void main() {
     test('desfazer não devolve a gota nem tira a vazia do erro', () {
       final pt = Partida(f1);
       final c = erradas(f1).first;
+      marcar(pt, certa(f1, 0), capivara);
       pt.tocar(c);
-      pt.tocar(c); // erro
-      expect(pt.podeDesfazer, isTrue); // só o "livre → vazia"
+      pt.tocar(c); // toque duplo: erro
+      // O "livre → vazia" do primeiro toque sai do histórico (não mudaria
+      // nada); sobra só a capivara certa.
       pt.desfazer();
+      expect(pt.marcas[certa(f1, 0)], desconhecida);
       expect(pt.marcas[c], vazia);
       expect(pt.gotas, 2);
       expect(pt.erros, 1);
@@ -241,17 +244,143 @@ void main() {
     }
   });
 
-  test('toque alterna livre → vazia → capivara → livre', () {
+  test('porCapivara põe direto e desfaz em um passo', () {
     final pt = Partida(f1);
     final c = certa(f1, 0);
-    expect(pt.marcas[c], desconhecida);
-    pt.tocar(c);
-    expect(pt.marcas[c], vazia);
-    pt.tocar(c);
+    pt.porCapivara(c);
     expect(pt.marcas[c], capivara);
-    pt.tocar(c);
+    pt.desfazer();
     expect(pt.marcas[c], desconhecida);
-    expect(pt.gotas, gotasIniciais);
+  });
+
+  group('toque', () {
+    late DateTime agora;
+    Partida nova({bool auto = false}) {
+      agora = DateTime(2026, 1, 1, 10);
+      return Partida(f1, marcarAutomatico: auto, relogio: () => agora);
+    }
+
+    void esperar(int ms) => agora = agora.add(Duration(milliseconds: ms));
+
+    test('um toque põe a onda; outro, depois da janela, tira', () {
+      final pt = nova();
+      final c = certa(f1, 0);
+      pt.tocar(c);
+      expect(pt.marcas[c], vazia);
+      esperar(janelaDoToqueDuplo.inMilliseconds + 1);
+      pt.tocar(c);
+      expect(pt.marcas[c], desconhecida);
+      expect(pt.gotas, gotasIniciais);
+      // Desmarcar é um passo próprio do desfazer.
+      pt.desfazer();
+      expect(pt.marcas[c], vazia);
+      pt.desfazer();
+      expect(pt.marcas[c], desconhecida);
+      expect(pt.podeDesfazer, isFalse);
+    });
+
+    test('toque duplo dentro da janela põe a capivara', () {
+      final pt = nova();
+      final c = certa(f1, 0);
+      pt.tocar(c);
+      esperar(janelaDoToqueDuplo.inMilliseconds); // no limite ainda vale
+      pt.tocar(c);
+      expect(pt.marcas[c], capivara);
+      expect(pt.gotas, gotasIniciais);
+      // Tocar na capivara tira (mesmo logo em seguida).
+      pt.tocar(c);
+      expect(pt.marcas[c], desconhecida);
+    });
+
+    test('toque duplo em casa errada perde uma gota', () {
+      final pt = nova();
+      final c = erradas(f1).first;
+      pt.tocar(c);
+      esperar(100);
+      pt.tocar(c);
+      expect(pt.marcas[c], vazia);
+      expect(pt.vaziasDeErro, {c});
+      expect(pt.gotas, gotasIniciais - 1);
+      expect(pt.erros, 1);
+      expect(pt.podeDesfazer, isFalse);
+      // A casa do erro segue fixa.
+      esperar(1000);
+      pt.tocar(c);
+      expect(pt.marcas[c], vazia);
+    });
+
+    test('desfazer depois do toque duplo volta a livre em um passo', () {
+      final pt = nova(auto: true);
+      final c = certa(f1, 0);
+      pt.tocar(c);
+      pt.tocar(c);
+      expect(pt.marcas[c], capivara);
+      expect(pt.automaticas, isNotEmpty);
+      pt.desfazer();
+      expect(pt.marcas.every((m) => m == desconhecida), isTrue);
+      expect(pt.automaticas, isEmpty);
+      expect(pt.podeDesfazer, isFalse);
+    });
+
+    test('tocar em outra casa no meio quebra o toque duplo', () {
+      final pt = nova();
+      final a = certa(f1, 0), b = certa(f1, 1);
+      pt.tocar(a);
+      pt.tocar(b);
+      pt.tocar(a); // não é toque duplo: tira a onda
+      expect(pt.marcas[a], desconhecida);
+      expect(pt.marcas[b], vazia);
+    });
+
+    test('desfazer, arrasto e dica também quebram o toque duplo', () {
+      final pt = nova();
+      final a = certa(f1, 0), b = certa(f1, 1);
+      pt.tocar(a);
+      pt.tocar(b);
+      pt.desfazer(); // tira a onda de b
+      pt.tocar(a);
+      expect(pt.marcas[a], desconhecida);
+
+      pt.tocar(a);
+      pt.comecarArrasto();
+      pt.tocar(a);
+      expect(pt.marcas[a], desconhecida);
+
+      pt.tocar(a);
+      pt.pedirDica();
+      pt.tocar(a);
+      expect(pt.marcas[a], desconhecida);
+    });
+
+    test('onda que já existia: dois toques rápidos tiram e põem de novo', () {
+      final pt = nova();
+      final c = certa(f1, 0);
+      pt.tocar(c);
+      esperar(1000);
+      pt.tocar(c); // tira
+      pt.tocar(c); // põe de novo (não é capivara)
+      expect(pt.marcas[c], vazia);
+      esperar(1000);
+      // Já a onda pintada por arrasto sai com um toque.
+      final d = certa(f1, 1);
+      pt.comecarArrasto();
+      pt.pintarVazia(d);
+      pt.tocar(d);
+      expect(pt.marcas[d], desconhecida);
+    });
+
+    test('onda automática sai com um toque', () {
+      final pt = nova(auto: true);
+      final c = certa(f1, 0);
+      pt.tocar(c);
+      pt.tocar(c);
+      final auto = pt.automaticas.first;
+      esperar(1000);
+      pt.tocar(auto);
+      expect(pt.marcas[auto], desconhecida);
+      expect(pt.automaticas.contains(auto), isFalse);
+      expect(pt.gotas, gotasIniciais);
+    });
   });
 
   test('pedra e laranja não aceitam marca', () {
@@ -318,14 +447,12 @@ void main() {
     final pt = Partida(f1, marcarAutomatico: true);
     final c = certa(f1, 0);
     pt.tocar(c);
-    pt.tocar(c); // capivara com marcas automáticas
+    pt.tocar(c); // toque duplo: capivara com marcas automáticas
     final comCapi = List.of(pt.marcas);
     pt.tocar(pt.marcas.indexOf(desconhecida));
     pt.desfazer();
     expect(pt.marcas, comCapi);
-    pt.desfazer();
-    expect(pt.marcas[c], vazia);
-    expect(pt.marcas.where((m) => m == vazia).length, 1);
+    // O toque duplo é um passo só.
     pt.desfazer();
     expect(pt.marcas.every((m) => m == desconhecida), isTrue);
     expect(pt.podeDesfazer, isFalse);

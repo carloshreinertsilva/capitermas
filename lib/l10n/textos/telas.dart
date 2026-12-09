@@ -109,10 +109,12 @@ const Map<String, String> enTelas = {
           'ocupa a casa.':
       'Orange: the number counts the capybaras in the 8 squares around it. '
       'The orange takes up its square.',
-  'Toque numa casa: ondinha (sem capivara) → capivara → livre. Arraste o '
-          'dedo para marcar várias ondinhas.':
-      'Tap a square: ripple (no capybara) → capybara → clear. Drag your '
-      'finger to mark lots of ripples.',
+  'Um toque numa casa marca uma ondinha (sem capivara); outro toque tira. '
+          'Dois toques rápidos põem a capivara. Arraste o dedo para marcar '
+          'várias ondinhas.':
+      'Tap a square once to mark a ripple (no capybara); tap again to '
+      'remove it. Double-tap quickly to place a capybara. Drag your finger '
+      'to mark lots of ripples.',
   'Você tem 3 gotas de água quente: capivara na casa errada não fica, a '
           'casa ganha ondinha e você perde uma gota. Sem gotas, dá para '
           'continuar com um anúncio ou recomeçar.':
@@ -248,10 +250,12 @@ const Map<String, String> esTelas = {
           'ocupa a casa.':
       'Naranja: el número cuenta las capibaras en las 8 casillas a su '
       'alrededor. La naranja ocupa su casilla.',
-  'Toque numa casa: ondinha (sem capivara) → capivara → livre. Arraste o '
-          'dedo para marcar várias ondinhas.':
-      'Toca una casilla: ondita (sin capibara) → capibara → libre. Arrastra '
-      'el dedo para marcar varias onditas.',
+  'Um toque numa casa marca uma ondinha (sem capivara); outro toque tira. '
+          'Dois toques rápidos põem a capivara. Arraste o dedo para marcar '
+          'várias ondinhas.':
+      'Un toque en una casilla marca una ondita (sin capibara); otro toque '
+      'la quita. Dos toques rápidos ponen la capibara. Arrastra el dedo '
+      'para marcar varias onditas.',
   'Você tem 3 gotas de água quente: capivara na casa errada não fica, a '
           'casa ganha ondinha e você perde uma gota. Sem gotas, dá para '
           'continuar com um anúncio ou recomeçar.':

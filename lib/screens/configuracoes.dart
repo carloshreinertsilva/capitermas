@@ -47,7 +47,7 @@ class TelaConfiguracoes extends StatelessWidget {
                             'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja ocupa a casa.',
                           ),
                           tr(
-                            'Toque numa casa: ondinha (sem capivara) → capivara → livre. Arraste o dedo para marcar várias ondinhas.',
+                            'Um toque numa casa marca uma ondinha (sem capivara); outro toque tira. Dois toques rápidos põem a capivara. Arraste o dedo para marcar várias ondinhas.',
                           ),
                           tr(
                             'Você tem 3 gotas de água quente: capivara na casa errada não fica, a casa ganha ondinha e você perde uma gota. Sem gotas, dá para continuar com um anúncio ou recomeçar.',
