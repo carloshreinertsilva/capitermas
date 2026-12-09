@@ -471,4 +471,36 @@ void main() {
       );
     }
   }
+
+  // O cartão do Automático (fase 6, fora do Clube) em todos os idiomas.
+  for (final idioma in Idioma.values) {
+    testWidgets('cartão do Automático em ${idioma.name} cabe em 360×640', (
+      tester,
+    ) async {
+      final s = await montar(tester, const Size(360, 640));
+      for (final t in ['regras', 'pedra', 'laranja']) {
+        s.progresso.marcarTutorial(t);
+      }
+      for (var f = 1; f < 6; f++) {
+        s.progresso.registrarFase(f, const Duration(seconds: 30), 0, erros: 0);
+      }
+      Lingua.atual.value = idioma;
+      await tester.pump();
+      await tocar(tester, tr('Fases'));
+      await tocar(
+        tester,
+        RegExp('^${RegExp.escape(tr('Fase {n}', {'n': 6}))},'),
+      );
+      await tocar(tester, tr('Marcar automático, recurso do Clube'));
+      expect(find.text(tr('Marcar automático')), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          tr('Ver anúncio e liberar o Automático nesta fase'),
+        ),
+        findsOneWidget,
+      );
+      expect(textosCortados(tester), isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
 }

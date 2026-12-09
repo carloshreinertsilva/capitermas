@@ -219,6 +219,20 @@ const Map<String, String> it = {
   'Marcar automático ligado': 'Segna in automatico attivato',
   'Marcar automático desligado': 'Segna in automatico disattivato',
   'Automático': 'Auto',
+  // Automático do Clube (screens/jogo.dart).
+  'Marcar automático, recurso do Clube':
+      'Segna in automatico, funzione del Club',
+  'o Automático nesta fase': 'il segna in automatico per questo livello',
+  'Automático liberado nesta fase!':
+      'Segna in automatico sbloccato per questo livello!',
+  'Ver anúncio e liberar o Automático nesta fase': 'Guarda una pubblicità per sbloccare il segna in automatico in questo livello',
+  'Liberar o Automático nesta fase':
+      'Sblocca il segna in automatico in questo livello',
+  'É do Clube CapiFind. Veja um anúncio para usar nesta fase.': 'È una funzione del Club CapiFind. Guarda una pubblicità per usarla in questo livello.',
+  'É do Clube CapiFind.': 'È una funzione del Club CapiFind.',
+  'Ver anúncio': 'Guarda la pubblicità',
+  'Liberar nesta fase': 'Sblocca in questo livello',
+  'Conhecer o Clube': 'Scopri il Club',
   'Recomeçar a fase?': 'Ricominciare il livello?',
   'O tabuleiro fica limpo. O tempo, os erros e as lupas continuam como '
           'estão.':
@@ -346,9 +360,7 @@ const Map<String, String> it = {
   'Compras restauradas: {n}.': 'Acquisti ripristinati: {n}.',
   'Pronto: {produto}!': 'Fatto: {produto}!',
   'Clube CapiFind': 'Club CapiFind',
-  'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
-      'Niente pubblicità · indizi illimitati · tutte le sfide del giorno '
-      'passate',
+  'Sem anúncios · dicas ilimitadas · marcar automático · todas as fases do dia anteriores': 'Niente pubblicità · indizi illimitati · segna in automatico · tutte le sfide del giorno passate',
   'Você já é do Clube CapiFind': 'Fai già parte del Club CapiFind',
   'Você já é do clube. Boa procura!': 'Fai già parte del club. Buona caccia!',
   'Assinar {produto}, {preco}': 'Abbonati a {produto}, {preco}',

@@ -177,6 +177,7 @@ class _TelaLojaState extends State<TelaLoja> {
                         Text(
                           tr(
                             'Sem anúncios · dicas ilimitadas · '
+                            'marcar automático · '
                             'todas as fases do dia anteriores',
                           ),
                           style: Tema.texto(14),
