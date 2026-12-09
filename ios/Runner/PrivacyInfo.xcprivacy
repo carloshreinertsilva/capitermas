@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Manifesto de privacidade do app (exigido pela App Store desde 2024).
-     O CapiTermas não rastreia, não coleta dados e só usa uma API "com
-     motivo declarado": o UserDefaults, onde shared_preferences guarda o
-     progresso no próprio aparelho (motivo CA92.1). Os plugins
-     (shared_preferences, url_launcher) e o Flutter trazem os seus
-     próprios manifestos. Quando entrarem anúncios (AdMob) ou compras,
-     revise este arquivo e as respostas de privacidade da App Store. -->
+     Desde a 0.2.0 o CapiTermas tem anúncios (Google Mobile Ads, com a
+     mensagem de consentimento UMP) e compras pela App Store.
+     * O código do próprio jogo não rastreia: o rastreamento (IDFA, só se o
+       jogador permitir no pedido da Apple) é do SDK do Google, que traz o
+       seu próprio manifesto com os dados de anúncio que coleta e os
+       domínios de rastreamento. O Xcode junta tudo no relatório de
+       privacidade.
+     * O app recebe da App Store o histórico de compras, só para entregar e
+       restaurar o que foi comprado (funcionalidade do app), sem vincular a
+       uma identidade e sem rastrear.
+     * API "com motivo declarado": o UserDefaults, onde shared_preferences
+       guarda o progresso no próprio aparelho (motivo CA92.1).
+     As respostas da "Privacidade do app" no App Store Connect estão em
+     docs/loja/formularios.md. -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>
@@ -14,7 +22,20 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>

@@ -1,11 +1,16 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import 'l10n/idioma.dart';
 import 'screens/inicio.dart';
 import 'servicos.dart';
+import 'services/admob.dart';
 import 'services/anuncios.dart';
 import 'services/loja.dart';
+import 'services/loja_plataforma.dart';
 import 'services/progresso.dart';
 import 'ui/tema.dart';
 
@@ -29,16 +34,8 @@ Future<void> main() async {
   Lingua.atual.value = escolherIdioma(progresso.idioma);
   final navegador = GlobalKey<NavigatorState>();
 
-  // Protótipo: anúncios e loja simulados. Na versão real, inicialize aqui
-  // o google_mobile_ads (MobileAds.instance.initialize()) e a loja, e troque
-  // AnunciosSimulados / LojaSimulada pelas implementações de verdade.
-  final anuncios = AnunciosSimulados(
-    navegador: navegador,
-    politica: PoliticaDeAnuncios(inicioDaSessao: DateTime.now()),
-    livreDeAnuncios: () =>
-        (semAnuncios: progresso.semAnuncios, clube: progresso.clube),
-  );
-  final loja = LojaSimulada(navegador: navegador, progresso: progresso);
+  final anuncios = criarAnuncios(navegador: navegador, progresso: progresso);
+  final loja = criarLoja(navegador: navegador, progresso: progresso);
 
   runApp(
     CapiTermasApp(
@@ -51,6 +48,53 @@ Future<void> main() async {
       ),
     ),
   );
+  // Depois do primeiro quadro: o consentimento (UMP) aparece por cima do
+  // jogo, e só depois dele algum anúncio é pedido.
+  unawaited(anuncios.iniciar());
+  unawaited(loja.iniciar());
+}
+
+/// AdMob no Android e no iPhone. Na web não há AdMob: anúncios
+/// desligados, ou o simulado em depuração e nos testes do navegador.
+ServicoDeAnuncios criarAnuncios({
+  required GlobalKey<NavigatorState> navegador,
+  required Progresso progresso,
+}) {
+  final politica = PoliticaDeAnuncios(inicioDaSessao: DateTime.now());
+  ({bool semAnuncios, bool clube}) livre() =>
+      (semAnuncios: progresso.semAnuncios, clube: progresso.clube);
+  final entrega = criarEntregaAdMob();
+  if (entrega != null) {
+    return AnunciosReais(
+      entrega: entrega,
+      navegador: navegador,
+      politica: politica,
+      livreDeAnuncios: livre,
+    );
+  }
+  if (kDebugMode || modoTeste) {
+    return AnunciosSimulados(
+      navegador: navegador,
+      politica: politica,
+      livreDeAnuncios: livre,
+    );
+  }
+  return AnunciosDesligados();
+}
+
+/// Google Play / App Store nos celulares. Na web não há loja: os produtos
+/// aparecem desabilitados (a loja simulada só em depuração e nos testes do
+/// navegador; numa compilação de lançamento nada é entregue sem loja).
+ServicoDeLoja criarLoja({
+  required GlobalKey<NavigatorState> navegador,
+  required Progresso progresso,
+}) {
+  final loja = criarLojaDasLojas(progresso);
+  if (loja != null) return loja;
+  if (kDebugMode || modoTeste) {
+    return LojaSimulada(navegador: navegador, progresso: progresso);
+  }
+  return SemLoja();
 }
 
 class CapiTermasApp extends StatefulWidget {

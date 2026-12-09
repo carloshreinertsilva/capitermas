@@ -1,7 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Sem permissões: o jogo é offline e guarda o progresso só no aparelho.
-         (O build de release não pede nem INTERNET; os manifestos de debug e
-         profile pedem, só para o Flutter conversar com o computador.) -->
+    <!-- O jogo não declara permissões próprias. As que o app final pede
+         vêm dos SDKs, pela fusão de manifestos: INTERNET,
+         ACCESS_NETWORK_STATE, AD_ID, ACCESS_ADSERVICES_* (Privacy Sandbox),
+         WAKE_LOCK e FOREGROUND_SERVICE (Google Mobile Ads e Play Services)
+         e com.android.vending.BILLING (Google Play Billing). Nenhuma é
+         perigosa (nada é pedido ao jogador). -->
     <application
         android:label="CapiTermas"
         android:name="${applicationName}"
@@ -29,6 +32,13 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- ID do app no AdMob (um ID inválido fecha o app ao abrir). Por
+             enquanto é o ID de app de TESTE do Google: troque pelo do
+             CapiTermas (docs/admob.md). `dart run tool/verificar_ids.dart`
+             falha enquanto ele estiver aqui. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713"/>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

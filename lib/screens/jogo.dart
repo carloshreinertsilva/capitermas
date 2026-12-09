@@ -172,7 +172,8 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     while (_partida.travada) {
       if (!mounted) return;
       final s = Escopo.of(context);
-      final clube = s.progresso.clube;
+      // Clube (ou o site, que não tem anúncios) continua sem anúncio.
+      final clube = s.progresso.clube || !s.anuncios.temVideos;
       final escolha = await showDialog<String>(
         context: context,
         barrierDismissible: false,
@@ -180,7 +181,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       );
       if (!mounted) return;
       if (escolha == 'continuar') {
-        if (!clube) {
+        if (!s.progresso.clube) {
           final ok = await s.anuncios.mostrarPremiado(premio: tr('1 gota'));
           if (!mounted) return;
           if (!ok) continue;
@@ -263,9 +264,15 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BotaoGrande(
-                rotulo: tr('Ver anúncio para ganhar 1 dica'),
-                texto: tr('Ver anúncio: +1 dica'),
-                icone: Icons.ondemand_video_rounded,
+                rotulo: s.anuncios.temVideos
+                    ? tr('Ver anúncio para ganhar 1 dica')
+                    : tr('Ganhar 1 dica'),
+                texto: s.anuncios.temVideos
+                    ? tr('Ver anúncio: +1 dica')
+                    : tr('Ganhar 1 dica'),
+                icone: s.anuncios.temVideos
+                    ? Icons.ondemand_video_rounded
+                    : Icons.lightbulb_rounded,
                 cor: Tema.agua,
                 corBorda: Tema.aguaEscura,
                 altura: 56,

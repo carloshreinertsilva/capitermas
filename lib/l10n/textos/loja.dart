@@ -34,8 +34,6 @@ const Map<String, String> enLoja = {
   'Renova automaticamente. Cancele quando quiser.':
       'Renews automatically. Cancel anytime.',
   'Dicas': 'Hints',
-  'Protótipo: nenhuma compra é cobrada de verdade.':
-      'Prototype: no purchase is actually charged.',
   '{produto}, já comprado': '{produto}, already purchased',
   'Comprar {produto}, {preco}': 'Buy {produto}, {preco}',
   'Comprado': 'Purchased',
@@ -54,6 +52,38 @@ const Map<String, String> enLoja = {
       'An ad between levels would show here.',
   'Pronto!': 'Done!',
   'Fechar anúncio': 'Close ad',
+  // Compras de verdade (screens/loja.dart).
+  'Não deu para falar com a loja. Tente de novo mais tarde.':
+      'Couldn’t reach the store. Please try again later.',
+  'As compras só podem ser feitas no app para Android e iPhone.':
+      'Purchases are only available in the Android and iPhone app.',
+  'O valor é cobrado na sua conta Apple ao confirmar. A assinatura renova automaticamente pelo mesmo preço e período, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele em Ajustes › seu nome › Assinaturas.':
+      'Payment is charged to your Apple Account at confirmation. The '
+      'subscription renews automatically at the same price and period '
+      'unless cancelled at least 24 hours before the end of the current '
+      'period. Manage or cancel in Settings › your name › Subscriptions.',
+  'O valor é cobrado na sua conta do Google Play ao confirmar. A assinatura renova automaticamente pelo mesmo preço e período até você cancelar. Gerencie ou cancele no Google Play › Perfil › Pagamentos e assinaturas › Assinaturas.':
+      'Payment is charged to your Google Play account at confirmation. The '
+      'subscription renews automatically at the same price and period until '
+      'you cancel. Manage or cancel in Google Play › Profile › Payments & '
+      'subscriptions › Subscriptions.',
+  'Pagamento pendente: o item chega assim que a loja aprovar.':
+      'Payment pending: you’ll get the item as soon as the store approves it.',
+  'Não deu para concluir a compra. Tente de novo.':
+      'The purchase couldn’t be completed. Please try again.',
+  'Este item não está disponível agora. Tente mais tarde.':
+      'This item isn’t available right now. Please try later.',
+  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
+      'The store didn’t answer. Unavailable items come back once you’re '
+      'online.',
+  '{produto}, indisponível agora': '{produto}, unavailable right now',
+  'Aguarde…': 'Please wait…',
+
+  // Anúncios de verdade (services/anuncios.dart).
+  'Carregando vídeo': 'Loading video',
+  'Nenhum vídeo disponível agora. Tente de novo daqui a pouco.':
+      'No video available right now. Please try again in a moment.',
+  'Ganhar 1 dica': 'Get 1 hint',
 };
 
 const Map<String, String> esLoja = {
@@ -90,8 +120,6 @@ const Map<String, String> esLoja = {
   'Renova automaticamente. Cancele quando quiser.':
       'Se renueva automáticamente. Cancela cuando quieras.',
   'Dicas': 'Pistas',
-  'Protótipo: nenhuma compra é cobrada de verdade.':
-      'Prototipo: ninguna compra se cobra de verdad.',
   '{produto}, já comprado': '{produto}, ya comprado',
   'Comprar {produto}, {preco}': 'Comprar {produto}, {preco}',
   'Comprado': 'Comprado',
@@ -110,4 +138,36 @@ const Map<String, String> esLoja = {
       'Aquí aparecería un anuncio entre niveles.',
   'Pronto!': '¡Listo!',
   'Fechar anúncio': 'Cerrar anuncio',
+  // Compras de verdade (screens/loja.dart).
+  'Não deu para falar com a loja. Tente de novo mais tarde.':
+      'No se pudo contactar con la tienda. Inténtalo más tarde.',
+  'As compras só podem ser feitas no app para Android e iPhone.':
+      'Las compras solo están disponibles en la app para Android y iPhone.',
+  'O valor é cobrado na sua conta Apple ao confirmar. A assinatura renova automaticamente pelo mesmo preço e período, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele em Ajustes › seu nome › Assinaturas.':
+      'El pago se carga a tu cuenta de Apple al confirmar. La suscripción '
+      'se renueva automáticamente con el mismo precio y período, salvo que '
+      'la canceles al menos 24 horas antes del fin del período actual. '
+      'Gestiónala o cancélala en Ajustes › tu nombre › Suscripciones.',
+  'O valor é cobrado na sua conta do Google Play ao confirmar. A assinatura renova automaticamente pelo mesmo preço e período até você cancelar. Gerencie ou cancele no Google Play › Perfil › Pagamentos e assinaturas › Assinaturas.':
+      'El pago se carga a tu cuenta de Google Play al confirmar. La '
+      'suscripción se renueva automáticamente con el mismo precio y período '
+      'hasta que la canceles. Gestiónala o cancélala en Google Play › Perfil '
+      '› Pagos y suscripciones › Suscripciones.',
+  'Pagamento pendente: o item chega assim que a loja aprovar.':
+      'Pago pendiente: recibirás el artículo en cuanto la tienda lo apruebe.',
+  'Não deu para concluir a compra. Tente de novo.':
+      'No se pudo completar la compra. Inténtalo de nuevo.',
+  'Este item não está disponível agora. Tente mais tarde.':
+      'Este artículo no está disponible ahora. Inténtalo más tarde.',
+  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
+      'La tienda no respondió. Los artículos no disponibles vuelven cuando '
+      'haya conexión.',
+  '{produto}, indisponível agora': '{produto}, no disponible ahora',
+  'Aguarde…': 'Espera…',
+
+  // Anúncios de verdade (services/anuncios.dart).
+  'Carregando vídeo': 'Cargando video',
+  'Nenhum vídeo disponível agora. Tente de novo daqui a pouco.':
+      'No hay ningún video disponible ahora. Inténtalo en un momento.',
+  'Ganhar 1 dica': 'Conseguir 1 pista',
 };

@@ -21,7 +21,9 @@ class Produto {
   final String nome;
   final String descricao;
 
-  /// Preço exibido. Na versão real vem da loja (App Store / Google Play).
+  /// Preço de reserva, em reais. O que o jogador vê é o que a loja
+  /// devolve ([ServicoDeLoja.preco]); este só aparece na web, nos testes e
+  /// enquanto a loja não respondeu.
   final String preco;
   final TipoDeProduto tipo;
 
@@ -36,16 +38,27 @@ class Produto {
   String get nomeLocal => tr(nome);
   String get descricaoLocal => tr(descricao);
 
-  /// "R$ 9,90 por mês" (assinaturas) ou só o preço.
-  String get precoComPeriodo => switch (periodo) {
-    'mês' => tr('{preco} por mês', {'preco': preco}),
-    'ano' => tr('{preco} por ano', {'preco': preco}),
-    _ => preco,
-  };
+  bool get assinatura => tipo == TipoDeProduto.assinatura;
+  bool get consumivel => tipo == TipoDeProduto.consumivel;
+
+  /// Duração de um período da assinatura.
+  Duration get duracao =>
+      periodo == 'ano' ? const Duration(days: 365) : const Duration(days: 31);
+
+  /// "R$ 9,90 por mês" (assinaturas) ou só o preço, com o [valor] dado
+  /// (o da loja) ou o de reserva.
+  String precoComPeriodo([String? valor]) {
+    final v = valor ?? preco;
+    return switch (periodo) {
+      'mês' => tr('{preco} por mês', {'preco': v}),
+      'ano' => tr('{preco} por ano', {'preco': v}),
+      _ => v,
+    };
+  }
 }
 
-/// Catálogo único do jogo.
-// preços a definir pelo Carlos
+/// Catálogo único do jogo. Os ids são os das lojas (Play Console e App
+/// Store Connect): veja docs/compras.md.
 const List<Produto> catalogo = [
   Produto(
     id: 'clube_mensal',
@@ -92,44 +105,123 @@ const List<Produto> catalogo = [
 
 Produto produtoPorId(String id) => catalogo.firstWhere((p) => p.id == id);
 
-/// Serviço de compras usado pelas telas.
-abstract class ServicoDeLoja {
-  List<Produto> get produtos;
-
-  /// Compra o produto. true = comprado e já entregue ao jogador.
-  Future<bool> comprar(String id);
-
-  /// Restaura compras não consumíveis (exigência da Apple).
-  /// Devolve quantas foram restauradas.
-  Future<int> restaurarCompras();
+Produto? produtoOuNulo(String id) {
+  for (final p in catalogo) {
+    if (p.id == id) return p;
+  }
+  return null;
 }
 
-/// Implementação do protótipo: um diálogo de confirmação no lugar da loja.
-///
-/// Na versão real, troque por uma que use `in_app_purchase` (ou RevenueCat):
-/// os preços vêm da loja, as assinaturas são validadas pelo recibo e
-/// [restaurarCompras] chama `InAppPurchase.instance.restorePurchases()`.
-class LojaSimulada implements ServicoDeLoja {
+/// Quanto o clube vale sem a loja confirmar de novo (sem internet, por
+/// exemplo). Com a loja respondendo, a assinatura é conferida a cada
+/// abertura do jogo e o clube acaba junto com ela.
+const toleranciaDoClube = Duration(days: 7);
+
+/// Entrega ao jogador o que a loja confirmou. [compraId] identifica a
+/// transação: um consumível nunca é entregue duas vezes.
+void entregarProduto(
+  Progresso progresso,
+  Produto produto, {
+  required String compraId,
+}) {
+  switch (produto.tipo) {
+    case TipoDeProduto.unico:
+      if (!progresso.semAnuncios) progresso.definirSemAnuncios(true);
+    case TipoDeProduto.assinatura:
+      progresso.renovarClube(progresso.relogio().add(toleranciaDoClube));
+    case TipoDeProduto.consumivel:
+      progresso.entregarDicas(compraId, produto.dicas);
+  }
+}
+
+enum ResultadoCompra {
+  /// Paga e já entregue.
+  ok,
+
+  /// O jogador desistiu.
+  cancelada,
+
+  /// Pagamento ainda não aprovado (boleto, Pix, aprovação dos pais): chega
+  /// quando a loja aprovar.
+  pendente,
+
+  /// A loja recusou ou falhou.
+  erro,
+
+  /// Sem loja, ou o produto não veio dela.
+  indisponivel,
+}
+
+/// Serviço de compras usado pelas telas.
+abstract class ServicoDeLoja extends ChangeNotifier {
+  List<Produto> get produtos => catalogo;
+
+  /// Este aparelho tem loja (false no site de demonstração).
+  bool get existe => true;
+
+  /// Perguntando à loja pelos produtos agora.
+  bool get carregando => false;
+
+  /// O produto veio da loja e pode ser comprado.
+  bool temProduto(String id);
+
+  /// Começa a ouvir as compras (também as que terminaram com o jogo
+  /// fechado) e confere as assinaturas. Chamado de novo, pergunta outra
+  /// vez pelos produtos que não vieram.
+  Future<void> iniciar() async {}
+
+  /// O preço que a loja devolve, já na moeda do jogador; o de reserva
+  /// enquanto ela não respondeu.
+  String preco(Produto produto) => produto.preco;
+
+  Future<ResultadoCompra> comprar(String id);
+
+  /// Restaura compras não consumíveis e assinaturas (exigência da Apple).
+  /// Devolve quantas voltaram, ou null se não deu para falar com a loja.
+  Future<int?> restaurarCompras();
+}
+
+/// Site de demonstração (web, lançamento): não há loja. Os produtos
+/// aparecem desabilitados, com um aviso; nada é entregue.
+class SemLoja extends ServicoDeLoja {
+  @override
+  bool get existe => false;
+
+  @override
+  bool temProduto(String id) => false;
+
+  @override
+  Future<ResultadoCompra> comprar(String id) async =>
+      ResultadoCompra.indisponivel;
+
+  @override
+  Future<int?> restaurarCompras() async => null;
+}
+
+/// Loja de mentira: um diálogo de confirmação no lugar da loja. Só nos
+/// testes e na web em depuração (nunca numa compilação de lançamento).
+class LojaSimulada extends ServicoDeLoja {
   LojaSimulada({required this.navegador, required this.progresso});
 
   final GlobalKey<NavigatorState> navegador;
   final Progresso progresso;
+  var _compras = 0;
 
   @override
-  List<Produto> get produtos => catalogo;
+  bool temProduto(String id) => true;
 
   @override
-  Future<bool> comprar(String id) async {
+  Future<ResultadoCompra> comprar(String id) async {
     final produto = produtoPorId(id);
     final ctx = navegador.currentContext;
-    if (ctx == null) return false;
+    if (ctx == null) return ResultadoCompra.erro;
     final ok = await showDialog<bool>(
       context: ctx,
       builder: (c) => AlertDialog(
         backgroundColor: Tema.creme,
         title: Text(tr('Compra simulada — confirmar?'), style: Tema.titulo(22)),
         content: Text(
-          '${produto.nomeLocal}\n${produto.precoComPeriodo}\n\n'
+          '${produto.nomeLocal}\n${produto.precoComPeriodo()}\n\n'
           '${tr('Nenhum valor será cobrado: isto é só um protótipo.')}',
           style: Tema.texto(16),
         ),
@@ -159,26 +251,16 @@ class LojaSimulada implements ServicoDeLoja {
         ],
       ),
     );
-    if (ok != true) return false;
-    _entregar(produto);
-    return true;
-  }
-
-  void _entregar(Produto produto) {
-    switch (produto.id) {
-      case 'sem_anuncios':
-        progresso.definirSemAnuncios(true);
-      case 'clube_mensal' || 'clube_anual':
-        progresso.definirClube(true);
-      default:
-        if (produto.dicas > 0) progresso.ganharDicas(produto.dicas);
-    }
+    if (ok != true) return ResultadoCompra.cancelada;
+    entregarProduto(progresso, produto, compraId: 'simulada-${_compras++}');
+    notifyListeners();
+    return ResultadoCompra.ok;
   }
 
   @override
-  Future<int> restaurarCompras() async {
-    // No protótipo as compras já ficam salvas no aparelho; aqui só
-    // contamos o que haveria para restaurar.
+  Future<int?> restaurarCompras() async {
+    // As compras simuladas ficam salvas no aparelho; aqui só contamos o que
+    // haveria para restaurar.
     await Future<void>.delayed(const Duration(milliseconds: 300));
     return (progresso.semAnuncios ? 1 : 0) + (progresso.clube ? 1 : 0);
   }

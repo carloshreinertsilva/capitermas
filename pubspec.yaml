@@ -1,7 +1,7 @@
 name: capi_termas
 description: "CapiTermas: puzzle de lógica com capivaras nas termas."
 publish_to: 'none'
-version: 0.1.1+2
+version: 0.2.0+3
 
 environment:
   sdk: ^3.13.5
@@ -12,11 +12,20 @@ dependencies:
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.6
   url_launcher: ^6.3.3
+  # Anúncios (AdMob, com a mensagem de consentimento do Google) e compras
+  # das lojas (Google Play Billing e StoreKit). Veja docs/admob.md e
+  # docs/compras.md.
+  google_mobile_ads: ^9.2.0
+  in_app_purchase: ^3.3.1
+  in_app_purchase_android: ^0.5.5
+  in_app_purchase_storekit: ^0.4.16
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  # Para os testes trocarem a loja de verdade por uma falsa.
+  in_app_purchase_platform_interface: ^1.4.1
 
 flutter:
   uses-material-design: true

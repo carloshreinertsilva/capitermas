@@ -32,9 +32,13 @@ Android e web). Regras do jogo, comandos e publicação do site: veja o
   banner, nada durante a partida, intersticial só entre fases, nunca antes
   da fase 6 nem nos primeiros 5 minutos, 6 minutos entre anúncios, nunca
   para quem comprou "Sem anúncios" ou é do Clube.
-- Anúncios e compras ainda são **simulados**. Ao trocar pelos de verdade
-  (AdMob, compras das lojas), atualize junto `web/privacidade/`,
-  `web/termos/`, `ios/Runner/PrivacyInfo.xcprivacy` e
+- Anúncios (AdMob) e compras (`in_app_purchase`) são de verdade desde a
+  0.2.0 (`docs/admob.md`, `docs/compras.md`); a versão simulada fica só
+  para os testes e a web em depuração. IDs do AdMob num lugar só
+  (`lib/services/config_anuncios.dart`, o manifesto e o `Info.plist`):
+  **antes de enviar à produção, `dart run tool/verificar_ids.dart` tem de
+  passar**. Mudou o que os anúncios ou as compras coletam? Atualize junto
+  `web/privacidade/`, `web/termos/`, `ios/Runner/PrivacyInfo.xcprivacy` e
   `docs/loja/formularios.md`. Não acrescente SDKs nem permissões que o
   jogo não usa.
 - Mudou o gerador ou a curva de fases? `dart run tool/gerar_fases.dart`
