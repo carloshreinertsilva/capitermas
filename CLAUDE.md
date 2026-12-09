@@ -1,0 +1,49 @@
+# CapiTermas — instruções para o Claude Code
+
+Quebra-cabeça de lógica com capivaras nas termas, em Flutter (iPhone,
+Android e web). Regras do jogo, comandos e publicação do site: veja o
+`README.md`.
+
+## Fluxo de trabalho
+
+- **Nada vai direto para `main`.** Toda mudança vai numa branch
+  (`claude/<assunto>`) e entra por pull request, com o **CI verde**.
+- Antes de abrir o PR: `dart format lib test tool`, `flutter analyze` e
+  `flutter test`.
+- Textos para o jogador, documentação e mensagens de commit/PR em
+  português.
+- **Lojas:** o envio é pelos workflows `iOS: TestFlight` e `Android: Play
+  Store` (Actions → Run workflow). **Teste interno e TestFlight podem ser
+  enviados sem perguntar.** **Produção (Play Store ou App Store) só depois
+  de o Carlos confirmar no chat, a cada versão** (e com as notas de
+  `distribution/whatsnew/` revisadas). Para produção na Play, promova a
+  versão já testada (`promover-para-producao`), sem compilar de novo.
+- Cada envio à Play precisa de um número novo depois do `+` no
+  `pubspec.yaml`; o build do TestFlight é o número da execução do
+  workflow. Passo a passo e secrets: `docs/publicacao.md`.
+
+## Pontos de atenção
+
+- O jogo fala português, inglês e espanhol. **Todo texto que o jogador vê
+  passa por `tr('texto em português')`** (ou `trN` para plural), com a
+  tradução em `lib/l10n/`. O teste `test/traducoes_test.dart` falha se
+  faltar inglês ou espanhol: rode-o ao criar ou mudar texto.
+- Anúncios seguem `PoliticaDeAnuncios` em `lib/services/anuncios.dart`: sem
+  banner, nada durante a partida, intersticial só entre fases, nunca antes
+  da fase 6 nem nos primeiros 5 minutos, 6 minutos entre anúncios, nunca
+  para quem comprou "Sem anúncios" ou é do Clube.
+- Anúncios e compras ainda são **simulados**. Ao trocar pelos de verdade
+  (AdMob, compras das lojas), atualize junto `web/privacidade/`,
+  `web/termos/`, `ios/Runner/PrivacyInfo.xcprivacy` e
+  `docs/loja/formularios.md`. Não acrescente SDKs nem permissões que o
+  jogo não usa.
+- Mudou o gerador ou a curva de fases? `dart run tool/gerar_fases.dart`
+  regenera `assets/fases.json` (toda fase com solução única, só lógica).
+- Ícone e abertura saem de `tool/gerar_icone.py`; não edite os PNGs à mão.
+- **Nunca mude `com.capitermas.app`** (Android e iOS) nem gere outra chave
+  de envio do Android. Chaves e senhas nunca entram no repositório.
+
+## Titular
+
+CHS CONSULTORIA LTDA (marca CHS TECH), contato@chstech.dev.br,
+https://www.chstech.dev.br. Time da Apple: `AJJKP7NQYU`.

@@ -1,0 +1,291 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../core/calendario.dart';
+import '../l10n/idioma.dart';
+import '../servicos.dart';
+import '../services/progresso.dart';
+import '../ui/desenhos.dart';
+import '../ui/tema.dart';
+import 'fases.dart';
+import 'jogo.dart';
+
+class TelaVitoria extends StatefulWidget {
+  const TelaVitoria({
+    super.key,
+    required this.jogo,
+    required this.resultado,
+    required this.tempo,
+  });
+
+  final Jogo jogo;
+  final ResultadoDaVitoria resultado;
+  final Duration tempo;
+
+  @override
+  State<TelaVitoria> createState() => _TelaVitoriaState();
+}
+
+class _TelaVitoriaState extends State<TelaVitoria>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _festa = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  )..forward();
+  bool _indo = false;
+
+  @override
+  void dispose() {
+    _festa.dispose();
+    super.dispose();
+  }
+
+  Future<void> _proxima() async {
+    if (_indo) return;
+    _indo = true;
+    final s = Escopo.of(context);
+    final fase = widget.jogo.fase!;
+    // O intersticial, se a política deixar, aparece só aqui: entre fases.
+    await s.anuncios.talvezMostrarIntersticial(fase);
+    if (!mounted) return;
+    await abrirFase(context, fase + 1, trocar: true);
+  }
+
+  Future<void> _compartilhar() async {
+    final r = widget.resultado;
+    final dia = widget.jogo.dia!;
+    final estrelas = '★' * r.estrelas + '☆' * (3 - r.estrelas);
+    final texto = [
+      tr('CapiTermas · Fase do dia {data}', {'data': dataNoIdioma(dia)}),
+      tr('{estrelas} em {tempo}', {
+        'estrelas': estrelas,
+        'tempo': formatarTempo(widget.tempo),
+      }),
+      trN(
+        r.sequencia,
+        '{n} dia seguido nas termas!',
+        '{n} dias seguidos nas termas!',
+      ),
+    ].join('\n');
+    await Clipboard.setData(ClipboardData(text: texto));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          tr('Texto copiado! É só colar onde quiser.'),
+          style: Tema.texto(16, cor: Colors.white),
+        ),
+        backgroundColor: Tema.madeiraEscura,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = widget.resultado;
+    final jogo = widget.jogo;
+    final total = Escopo.of(context).fases.campanha.length;
+    final temProxima = !jogo.ehDiaria && jogo.fase! < total;
+    return Scaffold(
+      body: FundoTermas(
+        child: SafeArea(
+          child: Centralizado(
+            child: LayoutBuilder(
+              builder: (context, c) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: c.maxHeight),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          jogo.ehDiaria
+                              ? tr('Fase do dia concluída!')
+                              : tr('Que banho!'),
+                          textAlign: TextAlign.center,
+                          style: Tema.titulo(38, cor: Tema.laranja).copyWith(
+                            shadows: const [
+                              Shadow(
+                                color: Tema.madeiraEscura,
+                                offset: Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Text(
+                          jogo.ehDiaria
+                              ? dataNoIdioma(jogo.dia!)
+                              : tr('Fase {n} concluída', {'n': jogo.fase}),
+                          style: Tema.texto(18, cor: Tema.madeira),
+                        ),
+                        const SizedBox(height: 8),
+                        AnimatedBuilder(
+                          animation: _festa,
+                          builder: (_, child) {
+                            final t = Curves.elasticOut.transform(_festa.value);
+                            return Transform.scale(
+                              scale: .4 + .6 * t,
+                              child: Transform.rotate(
+                                angle: sin(_festa.value * pi * 4) * .05,
+                                child: child,
+                              ),
+                            );
+                          },
+                          child: Semantics(
+                            label: tr('Capivara comemorando'),
+                            image: true,
+                            child: Image.asset(
+                              'assets/capi/comemora_caramelo.webp',
+                              height: min(200, c.maxHeight * .26),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Semantics(
+                          label: trN(r.estrelas, '{n} estrela', '{n} estrelas'),
+                          excludeSemantics: true,
+                          child: Estrelas(qtd: r.estrelas, tamanho: 54),
+                        ),
+                        const SizedBox(height: 12),
+                        Painel(
+                          child: Column(
+                            children: [
+                              _Linha(
+                                icone: const Icon(
+                                  Icons.timer_outlined,
+                                  color: Tema.madeira,
+                                ),
+                                texto: tr('Tempo'),
+                                valor: formatarTempo(widget.tempo),
+                              ),
+                              _Linha(
+                                icone: const Icon(
+                                  Icons.water_drop_rounded,
+                                  color: Tema.conflito,
+                                ),
+                                texto: tr('Erros'),
+                                valor: '${r.erros}',
+                              ),
+                              _Linha(
+                                icone: const IconeDica(),
+                                texto: tr('Dicas usadas'),
+                                valor: '${r.dicas}',
+                              ),
+                              if (r.novoRecorde)
+                                _Linha(
+                                  icone: const Icon(
+                                    Icons.emoji_events_rounded,
+                                    color: Tema.ouro,
+                                  ),
+                                  texto: tr('Novo recorde!'),
+                                  valor: '',
+                                ),
+                              _Linha(
+                                icone: const IconeLaranja(),
+                                texto: tr('Laranjas ganhas'),
+                                valor: '+${r.laranjasGanhas}',
+                              ),
+                              if (jogo.ehDiaria)
+                                _Linha(
+                                  icone: const Icon(
+                                    Icons.local_fire_department_rounded,
+                                    color: Tema.laranja,
+                                  ),
+                                  texto: tr('Dias seguidos'),
+                                  valor: '${r.sequencia}',
+                                ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        if (temProxima)
+                          BotaoGrande(
+                            rotulo: tr('Próxima fase'),
+                            texto: tr('Próxima fase'),
+                            icone: Icons.arrow_forward_rounded,
+                            largura: double.infinity,
+                            altura: 70,
+                            tamanhoTexto: 28,
+                            aoTocar: _proxima,
+                          ),
+                        if (!jogo.ehDiaria && !temProxima)
+                          BotaoGrande(
+                            rotulo: tr('Ver fases'),
+                            texto: tr('Ver fases'),
+                            icone: Icons.grid_view_rounded,
+                            largura: double.infinity,
+                            altura: 70,
+                            aoTocar: () => Navigator.of(context)
+                                .pushReplacement(
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => const TelaFases(),
+                                  ),
+                                ),
+                          ),
+                        if (jogo.ehDiaria)
+                          BotaoGrande(
+                            rotulo: tr('Compartilhar'),
+                            texto: tr('Compartilhar'),
+                            icone: Icons.ios_share_rounded,
+                            cor: Tema.agua,
+                            corBorda: Tema.aguaEscura,
+                            largura: double.infinity,
+                            altura: 64,
+                            aoTocar: _compartilhar,
+                          ),
+                        const SizedBox(height: 14),
+                        BotaoGrande(
+                          rotulo: tr('Início'),
+                          texto: tr('Início'),
+                          icone: Icons.home_rounded,
+                          cor: Tema.madeira,
+                          corBorda: Tema.madeiraEscura,
+                          largura: double.infinity,
+                          altura: 56,
+                          tamanhoTexto: 22,
+                          aoTocar: () =>
+                              Navigator.of(context)
+                                  .popUntil((rota) => rota.isFirst),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Linha extends StatelessWidget {
+  const _Linha({required this.icone, required this.texto, required this.valor});
+  final Widget icone;
+  final String texto;
+  final String valor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: '$texto $valor'.trim(),
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            SizedBox(width: 28, height: 28, child: Center(child: icone)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(texto, style: Tema.texto(18))),
+            Text(valor, style: Tema.titulo(22)),
+          ],
+        ),
+      ),
+    );
+  }
+}

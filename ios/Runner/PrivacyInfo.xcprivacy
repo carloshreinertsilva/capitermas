@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Manifesto de privacidade do app (exigido pela App Store desde 2024).
+     O CapiTermas não rastreia, não coleta dados e só usa uma API "com
+     motivo declarado": o UserDefaults, onde shared_preferences guarda o
+     progresso no próprio aparelho (motivo CA92.1). Os plugins
+     (shared_preferences, url_launcher) e o Flutter trazem os seus
+     próprios manifestos. Quando entrarem anúncios (AdMob) ou compras,
+     revise este arquivo e as respostas de privacidade da App Store. -->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

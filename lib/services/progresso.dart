@@ -1,0 +1,282 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../core/calendario.dart';
+
+/// Resultado de uma fase concluída.
+class Recorde {
+  const Recorde({required this.tempoMs, required this.estrelas});
+  final int tempoMs;
+  final int estrelas;
+
+  Map<String, dynamic> toJson() => {'t': tempoMs, 'e': estrelas};
+  factory Recorde.fromJson(Map<String, dynamic> j) =>
+      Recorde(tempoMs: j['t'] as int, estrelas: j['e'] as int);
+}
+
+/// O que a tela de vitória precisa saber depois de registrar.
+class ResultadoDaVitoria {
+  const ResultadoDaVitoria({
+    required this.estrelas,
+    required this.laranjasGanhas,
+    required this.melhorTempo,
+    required this.novoRecorde,
+    this.erros = 0,
+    this.dicas = 0,
+    this.sequencia = 0,
+  });
+  final int estrelas;
+
+  /// Erros e dicas usadas na partida vencida.
+  final int erros;
+  final int dicas;
+  final int laranjasGanhas;
+  final Duration melhorTempo;
+  final bool novoRecorde;
+
+  /// Dias seguidos (só na fase do dia).
+  final int sequencia;
+}
+
+/// Estrelas por erros e dicas somados: 3 sem nenhum, 2 com um só, 1 com mais.
+int estrelasPor({required int erros, required int dicas}) {
+  final deslizes = erros + dicas;
+  return deslizes == 0 ? 3 : (deslizes == 1 ? 2 : 1);
+}
+
+/// Progresso do jogador, guardado com shared_preferences.
+class Progresso extends ChangeNotifier {
+  Progresso._(this._prefs, {this.totalDeFases = 60}) {
+    _ler();
+  }
+
+  static const _kFases = 'fases';
+  static const _kDiarias = 'diarias';
+  static const _kLaranjas = 'laranjas';
+  static const _kDicas = 'dicas';
+  static const _kAuto = 'marcar_automatico';
+  static const _kSom = 'som';
+  static const _kSemAnuncios = 'sem_anuncios';
+  static const _kClube = 'clube';
+  static const _kTutoriais = 'tutoriais';
+  static const _kIdioma = 'idioma';
+
+  /// Dicas com que o jogador começa.
+  static const dicasIniciais = 3;
+
+  /// Laranjas por estrela conquistada pela primeira vez.
+  static const laranjasPorEstrela = 10;
+
+  static Future<Progresso> carregar({int totalDeFases = 60}) async {
+    final prefs = await SharedPreferences.getInstance();
+    return Progresso._(prefs, totalDeFases: totalDeFases);
+  }
+
+  final SharedPreferences _prefs;
+  final int totalDeFases;
+
+  /// Fases concluídas (1 a 60) com o melhor resultado.
+  final Map<int, Recorde> fases = {};
+
+  /// Dias da fase do dia já concluídos ("2026-12-08") e o resultado.
+  final Map<String, Recorde> diarias = {};
+
+  int laranjas = 0;
+  int dicas = dicasIniciais;
+  bool marcarAutomatico = false;
+  bool som = true;
+  bool semAnuncios = false;
+  bool clube = false;
+
+  /// Idioma escolhido nas configurações: 'auto' (o do aparelho), 'pt',
+  /// 'en' ou 'es'.
+  String idioma = 'auto';
+
+  /// Cartões de explicação já vistos ('regras', 'pedra', 'laranja').
+  final Set<String> tutoriais = {};
+
+  void _ler() {
+    final f = _prefs.getString(_kFases);
+    if (f != null) {
+      (jsonDecode(f) as Map<String, dynamic>).forEach((k, v) {
+        fases[int.parse(k)] = Recorde.fromJson(v as Map<String, dynamic>);
+      });
+    }
+    final d = _prefs.getString(_kDiarias);
+    if (d != null) {
+      (jsonDecode(d) as Map<String, dynamic>).forEach((k, v) {
+        diarias[k] = Recorde.fromJson(v as Map<String, dynamic>);
+      });
+    }
+    laranjas = _prefs.getInt(_kLaranjas) ?? 0;
+    dicas = _prefs.getInt(_kDicas) ?? dicasIniciais;
+    marcarAutomatico = _prefs.getBool(_kAuto) ?? false;
+    som = _prefs.getBool(_kSom) ?? true;
+    semAnuncios = _prefs.getBool(_kSemAnuncios) ?? false;
+    clube = _prefs.getBool(_kClube) ?? false;
+    tutoriais.addAll(_prefs.getStringList(_kTutoriais) ?? const []);
+    idioma = _prefs.getString(_kIdioma) ?? 'auto';
+  }
+
+  Future<void> _salvar() async {
+    await Future.wait([
+      _prefs.setString(
+        _kFases,
+        jsonEncode({for (final e in fases.entries) '${e.key}': e.value}),
+      ),
+      _prefs.setString(_kDiarias, jsonEncode(diarias)),
+      _prefs.setInt(_kLaranjas, laranjas),
+      _prefs.setInt(_kDicas, dicas),
+      _prefs.setBool(_kAuto, marcarAutomatico),
+      _prefs.setBool(_kSom, som),
+      _prefs.setBool(_kSemAnuncios, semAnuncios),
+      _prefs.setBool(_kClube, clube),
+      _prefs.setStringList(_kTutoriais, tutoriais.toList()),
+      _prefs.setString(_kIdioma, idioma),
+    ]);
+  }
+
+  void _mudou() {
+    notifyListeners();
+    _salvar();
+  }
+
+  // ---------- campanha ----------
+
+  /// Próxima fase a jogar: a primeira ainda não concluída (as fases
+  /// liberam uma por vez). Depois da última, fica na última.
+  int get faseAtual {
+    for (var i = 1; i <= totalDeFases; i++) {
+      if (!fases.containsKey(i)) return i;
+    }
+    return totalDeFases;
+  }
+
+  bool get campanhaCompleta => fases.length >= totalDeFases;
+
+  bool liberada(int fase) => fase <= faseAtual;
+
+  /// Maior número de fase concluída (0 se nenhuma).
+  int get maiorFaseConcluida => fases.keys.fold(0, (a, b) => a > b ? a : b);
+
+  ResultadoDaVitoria registrarFase(
+    int fase,
+    Duration tempo,
+    int dicasUsadas, {
+    int erros = 0,
+  }) {
+    final estrelas = estrelasPor(erros: erros, dicas: dicasUsadas);
+    final antes = fases[fase];
+    // Laranjas: 10 por estrela conquistada pela primeira vez nesta fase.
+    final ganhas =
+        (estrelas - (antes?.estrelas ?? 0)).clamp(0, 3) * laranjasPorEstrela;
+    final novoRecorde = antes == null || tempo.inMilliseconds < antes.tempoMs;
+    final novo = Recorde(
+      tempoMs: novoRecorde ? tempo.inMilliseconds : antes.tempoMs,
+      estrelas: estrelas > (antes?.estrelas ?? 0) ? estrelas : antes!.estrelas,
+    );
+    fases[fase] = novo;
+    laranjas += ganhas;
+    _mudou();
+    return ResultadoDaVitoria(
+      estrelas: estrelas,
+      laranjasGanhas: ganhas,
+      melhorTempo: Duration(milliseconds: novo.tempoMs),
+      novoRecorde: novoRecorde && antes != null,
+      erros: erros,
+      dicas: dicasUsadas,
+    );
+  }
+
+  // ---------- fase do dia ----------
+
+  int sequencia(DateTime hoje) => sequenciaDeDias(diarias.keys.toSet(), hoje);
+
+  bool diariaFeita(DateTime dia) => diarias.containsKey(chaveDoDia(dia));
+
+  ResultadoDaVitoria registrarDiaria(
+    DateTime dia,
+    Duration tempo,
+    int dicasUsadas, {
+    int erros = 0,
+    DateTime? hoje,
+  }) {
+    final chave = chaveDoDia(dia);
+    final estrelas = estrelasPor(erros: erros, dicas: dicasUsadas);
+    final antes = diarias[chave];
+    final ganhas =
+        (estrelas - (antes?.estrelas ?? 0)).clamp(0, 3) * laranjasPorEstrela;
+    final novoRecorde = antes == null || tempo.inMilliseconds < antes.tempoMs;
+    final novo = Recorde(
+      tempoMs: novoRecorde ? tempo.inMilliseconds : antes.tempoMs,
+      estrelas: estrelas > (antes?.estrelas ?? 0) ? estrelas : antes!.estrelas,
+    );
+    diarias[chave] = novo;
+    laranjas += ganhas;
+    _mudou();
+    return ResultadoDaVitoria(
+      estrelas: estrelas,
+      laranjasGanhas: ganhas,
+      melhorTempo: Duration(milliseconds: novo.tempoMs),
+      novoRecorde: novoRecorde && antes != null,
+      erros: erros,
+      dicas: dicasUsadas,
+      sequencia: sequencia(hoje ?? DateTime.now()),
+    );
+  }
+
+  // ---------- dicas e moedas ----------
+
+  /// Membro do clube tem dica ilimitada.
+  bool get temDica => clube || dicas > 0;
+
+  /// Gasta uma dica do estoque (o clube não gasta).
+  void gastarDica() {
+    if (clube) return;
+    if (dicas > 0) dicas--;
+    _mudou();
+  }
+
+  void ganharDicas(int qtd) {
+    dicas += qtd;
+    _mudou();
+  }
+
+  // ---------- configurações e compras ----------
+
+  void definirMarcarAutomatico(bool v) {
+    marcarAutomatico = v;
+    _mudou();
+  }
+
+  void definirSom(bool v) {
+    som = v;
+    _mudou();
+  }
+
+  void definirSemAnuncios(bool v) {
+    semAnuncios = v;
+    _mudou();
+  }
+
+  void definirIdioma(String v) {
+    idioma = v;
+    _mudou();
+  }
+
+  void definirClube(bool v) {
+    clube = v;
+    _mudou();
+  }
+
+  /// Sem anúncios por compra ou por ser do clube.
+  bool get livreDeAnuncios => semAnuncios || clube;
+
+  bool viuTutorial(String t) => tutoriais.contains(t);
+
+  void marcarTutorial(String t) {
+    if (tutoriais.add(t)) _mudou();
+  }
+}

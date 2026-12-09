@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: a tela de abertura do sistema, no pêssego do jogo (sem
+         o círculo branco), com a piscina da capivara no meio. Some quando o
+         Flutter desenha a primeira tela. As imagens vêm de
+         tool/gerar_icone.py. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/capi_pessego</item>
+        <item name="android:windowSplashScreenBackground">@color/capi_pessego</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_piscina</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/capi_creme</item>
+    </style>
+</resources>

@@ -1,0 +1,156 @@
+# Verifica o jogo a cada envio à main e a cada pull request:
+# 1. formatação, análise do código e testes (Flutter), e a versão web;
+# 2. Android: o pacote da Play Store (.aab). Não roda em PRs de rascunho
+#    (os minutos do GitHub Actions contam num repositório privado);
+# 3. iOS: o app compila (sem assinatura). A máquina macOS conta 10x os
+#    minutos, então só roda quando muda algo do iOS ou das dependências.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', '.claude/**']
+  # Pull requests sempre rodam, para um check obrigatório nunca ficar
+  # esperando num PR que só mexe em documentação.
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.47.7
+
+jobs:
+  flutter:
+    name: Flutter (análise e testes)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      - name: Formatação
+        run: dart format --output=none --set-exit-if-changed lib test tool
+      - name: Análise
+        run: flutter analyze
+      - name: Testes
+        run: flutter test
+      - name: Versão web
+        run: flutter build web --release --no-web-resources-cdn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capitermas-web
+          path: build/web
+          retention-days: 7
+
+  android:
+    # Gera o pacote da Play Store (.aab). Com a chave de envio nos secrets
+    # do repositório ele sai assinado e pronto para subir; sem ela, sai
+    # assinado com a chave de debug (só prova que compila).
+    name: Android (.aab)
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      KEYSTORE_BASE64: ${{ secrets.CAPI_KEYSTORE_BASE64 }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get
+      # android/gradle.properties pede 8 GB para o Gradle; a máquina do CI tem
+      # menos. O gradle.properties do usuário vale mais que o do projeto.
+      - name: Memória do Gradle
+        run: |
+          mkdir -p ~/.gradle
+          cat >> ~/.gradle/gradle.properties <<'PROPS'
+          org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -XX:+HeapDumpOnOutOfMemoryError
+          kotlin.daemon.jvmargs=-Xmx1g
+          PROPS
+      - name: Chave de envio (se configurada)
+        if: ${{ env.KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          echo "CAPI_KEYSTORE_PATH=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+      - name: Pacote da Play Store
+        env:
+          CAPI_KEYSTORE_PASSWORD: ${{ secrets.CAPI_KEYSTORE_PASSWORD }}
+          CAPI_KEY_ALIAS: ${{ secrets.CAPI_KEY_ALIAS }}
+          CAPI_KEY_PASSWORD: ${{ secrets.CAPI_KEY_PASSWORD }}
+        run: flutter build appbundle --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capitermas-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          retention-days: 30
+      - name: Apaga a chave de envio
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+  # Decide se o iOS precisa compilar de novo: o código Dart já é checado no
+  # job do Flutter; o que só o Xcode pega são o projeto nativo e os plugins.
+  mudancas:
+    name: Mudanças
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      ios: ${{ steps.filtro.outputs.ios }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filtro
+        with:
+          filters: |
+            ios:
+              - 'ios/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - '.github/workflows/ci.yml'
+
+  ios:
+    name: iOS (compila)
+    needs: mudancas
+    if: >-
+      ${{ (github.event_name == 'workflow_dispatch' || needs.mudancas.outputs.ios == 'true')
+      && (github.event_name != 'pull_request' || !github.event.pull_request.draft) }}
+    # A App Store só aceita apps feitos com o SDK do iOS 26 (Xcode 26); a
+    # macos-15 traz o Xcode 26 instalado (escolhido abaixo).
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - run: flutter pub get
+      - name: App iOS (sem assinatura)
+        run: flutter build ios --release --no-codesign
+      - name: Tamanho do app
+        run: du -sh build/ios/iphoneos/Runner.app

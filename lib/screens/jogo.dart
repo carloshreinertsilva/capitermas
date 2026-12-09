@@ -1,0 +1,928 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../core/calendario.dart';
+import '../core/partida.dart';
+import '../core/puzzle.dart';
+import '../l10n/idioma.dart';
+import '../servicos.dart';
+import '../ui/desenhos.dart';
+import '../ui/tabuleiro.dart';
+import '../ui/tema.dart';
+import 'loja.dart';
+import 'vitoria.dart';
+
+/// O que está sendo jogado: uma fase da campanha ou a fase de um dia.
+class Jogo {
+  const Jogo.fase(this.puzzle, int this.fase) : dia = null;
+  const Jogo.diaria(this.puzzle, DateTime this.dia) : fase = null;
+
+  final Puzzle puzzle;
+  final int? fase;
+  final DateTime? dia;
+
+  bool get ehDiaria => dia != null;
+  String get titulo =>
+      fase != null ? tr('Fase {n}', {'n': fase}) : tr('Fase do dia');
+}
+
+/// Abre a fase [fase] da campanha (1 a 60).
+Future<void> abrirFase(BuildContext context, int fase, {bool trocar = false}) {
+  final s = Escopo.of(context);
+  final rota = MaterialPageRoute<void>(
+    builder: (_) => TelaJogo(jogo: Jogo.fase(s.fases.campanha[fase - 1], fase)),
+  );
+  final nav = Navigator.of(context);
+  return trocar ? nav.pushReplacement(rota) : nav.push(rota);
+}
+
+/// Abre a fase do dia [dia].
+Future<void> abrirDiaria(BuildContext context, DateTime dia) {
+  final s = Escopo.of(context);
+  return Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => TelaJogo(jogo: Jogo.diaria(s.fases.diariaDe(dia), dia)),
+    ),
+  );
+}
+
+class TelaJogo extends StatefulWidget {
+  const TelaJogo({super.key, required this.jogo});
+  final Jogo jogo;
+
+  @override
+  State<TelaJogo> createState() => _TelaJogoState();
+}
+
+class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
+  late final Partida _partida;
+  Timer? _relogio;
+  Dica? _dica;
+  bool _terminou = false;
+  bool _iniciado = false;
+  bool _cartaoSemGotas = false;
+
+  Puzzle get p => widget.jogo.puzzle;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_iniciado) return;
+    _iniciado = true;
+    final prog = Escopo.of(context).progresso;
+    _partida = Partida(p, marcarAutomatico: prog.marcarAutomatico)
+      ..addListener(_aoMudar);
+    _relogio = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _tutorial());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _relogio?.cancel();
+    _partida.removeListener(_aoMudar);
+    _partida.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _partida.retomar();
+    } else {
+      _partida.pausar();
+    }
+  }
+
+  // ---------- tutoriais ----------
+
+  Future<void> _tutorial() async {
+    final prog = Escopo.of(context).progresso;
+    final cartoes = <(String, String, String)>[
+      if (!prog.viuTutorial('regras'))
+        (
+          'regras',
+          tr('Bem-vindo às termas!'),
+          tr(
+            'Ponha uma capivara em cada linha, em cada coluna e em cada '
+            'piscina colorida. Capivaras não podem encostar uma na outra, '
+            'nem na diagonal.\n\nToque numa casa para marcar uma ondinha '
+            '(aqui não tem capivara) e toque de novo para pôr a capivara. '
+            'Arraste o dedo para marcar várias ondinhas.\n\n'
+            'Você tem 3 gotas de água quente: capivara na casa errada '
+            'custa uma gota.',
+          ),
+        ),
+      if (p.pedras.isNotEmpty && !prog.viuTutorial('pedra'))
+        (
+          'pedra',
+          tr('Pedras no caminho'),
+          tr(
+            'Numa casa com pedra não cabe capivara. Ela continua contando '
+            'como parte da linha, da coluna e da piscina.',
+          ),
+        ),
+      if (p.laranjas.isNotEmpty && !prog.viuTutorial('laranja'))
+        (
+          'laranja',
+          tr('Laranjas flutuantes'),
+          tr(
+            'O número da laranja diz quantas capivaras há nas 8 casas em '
+            'volta dela. A laranja ocupa a casa: ali não cabe capivara.',
+          ),
+        ),
+    ];
+    for (final (id, titulo, texto) in cartoes) {
+      if (!mounted) return;
+      _partida.pausar();
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (c) => _CartaoTutorial(titulo: titulo, texto: texto),
+      );
+      prog.marcarTutorial(id);
+      _partida.retomar();
+    }
+  }
+
+  // ---------- eventos da partida ----------
+
+  void _aoMudar() {
+    if (_dica != null) setState(() => _dica = null);
+    if (_partida.venceu && !_terminou) {
+      _terminou = true;
+      _relogio?.cancel();
+      _vitoria();
+    }
+    if (_partida.travada && !_cartaoSemGotas) {
+      _cartaoSemGotas = true;
+      _semGotas();
+    }
+    setState(() {});
+  }
+
+  /// Acabaram as gotas: anúncio (ou clube) para continuar, ou recomeçar.
+  Future<void> _semGotas() async {
+    // Deixa a casa piscar e a gota sumir antes do cartão.
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    while (_partida.travada) {
+      if (!mounted) return;
+      final s = Escopo.of(context);
+      final clube = s.progresso.clube;
+      final escolha = await showDialog<String>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => _CartaoSemGotas(clube: clube),
+      );
+      if (!mounted) return;
+      if (escolha == 'continuar') {
+        if (!clube) {
+          final ok = await s.anuncios.mostrarPremiado(premio: tr('1 gota'));
+          if (!mounted) return;
+          if (!ok) continue;
+        }
+        _partida.continuar();
+      } else if (escolha == 'recomecar') {
+        _partida.recomecar();
+      }
+    }
+    _cartaoSemGotas = false;
+  }
+
+  Future<void> _vitoria() async {
+    final s = Escopo.of(context);
+    final tempo = _partida.tempo;
+    final jogo = widget.jogo;
+    final resultado = jogo.ehDiaria
+        ? s.progresso.registrarDiaria(
+            jogo.dia!,
+            tempo,
+            _partida.dicasUsadas,
+            erros: _partida.erros,
+            hoje: s.hoje,
+          )
+        : s.progresso.registrarFase(
+            jogo.fase!,
+            tempo,
+            _partida.dicasUsadas,
+            erros: _partida.erros,
+          );
+    // Um instante para ver o tabuleiro completo antes da comemoração.
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 450),
+        pageBuilder: (_, _, _) =>
+            TelaVitoria(jogo: jogo, resultado: resultado, tempo: tempo),
+        transitionsBuilder: (_, a, _, child) =>
+            FadeTransition(opacity: a, child: child),
+      ),
+    );
+  }
+
+  // ---------- dicas ----------
+
+  Future<void> _pedirDica() async {
+    if (_terminou || _partida.travada) return;
+    if (_dica != null) {
+      setState(() => _dica = null);
+      return;
+    }
+    final s = Escopo.of(context);
+    final prog = s.progresso;
+    if (!prog.temDica) {
+      final ganhou = await _semDicas();
+      if (!ganhou || !mounted) return;
+    }
+    final d = _partida.pedirDica();
+    if (d == null) {
+      _aviso(tr('Tudo certo por aqui! Continue assim.'));
+      return;
+    }
+    prog.gastarDica();
+    setState(() => _dica = d);
+  }
+
+  /// Sem dicas no estoque: anúncio premiado ou loja. true = ganhou dica.
+  Future<bool> _semDicas() async {
+    final s = Escopo.of(context);
+    final escolha = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: Tema.creme,
+        title: Text(tr('Acabaram as dicas'), style: Tema.titulo(24)),
+        content: Text(tr('Quer ganhar mais uma dica?'), style: Tema.texto(16)),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              BotaoGrande(
+                rotulo: tr('Ver anúncio para ganhar 1 dica'),
+                texto: tr('Ver anúncio: +1 dica'),
+                icone: Icons.ondemand_video_rounded,
+                cor: Tema.agua,
+                corBorda: Tema.aguaEscura,
+                altura: 56,
+                tamanhoTexto: 19,
+                aoTocar: () => Navigator.of(c).pop('anuncio'),
+              ),
+              const SizedBox(height: 12),
+              BotaoGrande(
+                rotulo: tr('Ir à loja'),
+                texto: tr('Ir à loja'),
+                icone: Icons.storefront_rounded,
+                altura: 56,
+                tamanhoTexto: 19,
+                aoTocar: () => Navigator.of(c).pop('loja'),
+              ),
+              const SizedBox(height: 8),
+              Semantics(
+                label: tr('Agora não'),
+                button: true,
+                excludeSemantics: true,
+                child: TextButton(
+                  onPressed: () => Navigator.of(c).pop(),
+                  child: Text(tr('Agora não'), style: Tema.texto(16)),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return false;
+    if (escolha == 'anuncio') {
+      _partida.pausar();
+      final ok = await s.anuncios.mostrarPremiado();
+      _partida.retomar();
+      if (ok) s.progresso.ganharDicas(1);
+      return ok;
+    }
+    if (escolha == 'loja') {
+      _partida.pausar();
+      await Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const TelaLoja()));
+      _partida.retomar();
+      return false;
+    }
+    return false;
+  }
+
+  void _aviso(String texto) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(texto, style: Tema.texto(16, cor: Colors.white)),
+          backgroundColor: Tema.madeiraEscura,
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+        ),
+      );
+  }
+
+  // ---------- tela ----------
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Escopo.of(context);
+    final prog = s.progresso;
+    final jogo = widget.jogo;
+    final nivel = switch (p.nivel) {
+      1 => tr('água morna'),
+      2 => tr('água quente'),
+      _ => tr('água fervendo'),
+    };
+    return Scaffold(
+      body: FundoTermas(
+        vapor: false,
+        child: SafeArea(
+          child: Centralizado(
+            maximo: 620,
+            child: Column(
+              children: [
+                // Barra superior: voltar, fase e tempo.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 6, 10, 4),
+                  child: Row(
+                    children: [
+                      BotaoRedondo(
+                        rotulo: tr('Voltar'),
+                        icone: Icons.arrow_back_rounded,
+                        aoTocar: () => Navigator.of(context).maybePop(),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Semantics(
+                              header: true,
+                              child: Text(
+                                jogo.titulo,
+                                style: Tema.titulo(24),
+                                maxLines: 1,
+                              ),
+                            ),
+                            Text(
+                              jogo.ehDiaria
+                                  ? '${dataNoIdioma(jogo.dia!)} · $nivel'
+                                  : '${p.n}×${p.n} · $nivel',
+                              style: Tema.texto(13, cor: Tema.madeira),
+                              maxLines: 1,
+                            ),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Semantics(
+                            label: tr('Tempo {t}', {
+                              't': formatarTempo(_partida.tempo),
+                            }),
+                            excludeSemantics: true,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Tema.creme,
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(
+                                  color: Tema.madeiraClara,
+                                  width: 2,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  const Icon(
+                                    Icons.timer_outlined,
+                                    size: 18,
+                                    color: Tema.madeira,
+                                  ),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    formatarTempo(_partida.tempo),
+                                    style: Tema.titulo(18),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Gotas(qtd: _partida.gotas, total: gotasIniciais),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                // Tabuleiro: ocupa o espaço que sobrar, sempre quadrado.
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    child: Tabuleiro(partida: _partida, dica: _dica),
+                  ),
+                ),
+                // Área de mensagem com altura fixa (a dica aparece aqui).
+                SizedBox(
+                  height: 112,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 6, 10, 6),
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: _dica != null
+                          ? _CartaoDica(
+                              key: const ValueKey('dica'),
+                              dica: _dica!,
+                              aoAplicar: () => _partida.aplicarDica(_dica!),
+                              aoFechar: () => setState(() => _dica = null),
+                            )
+                          : _Situacao(
+                              key: const ValueKey('situacao'),
+                              partida: _partida,
+                            ),
+                    ),
+                  ),
+                ),
+                // Barra inferior: botões grandes, sempre no mesmo lugar.
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+                  child: ListenableBuilder(
+                    listenable: prog,
+                    builder: (context, _) => Row(
+                      children: [
+                        _BotaoDaBarra(
+                          rotulo: tr('Desfazer'),
+                          texto: tr('Desfazer'),
+                          icone: Icons.undo_rounded,
+                          aoTocar: _partida.podeDesfazer && !_terminou
+                              ? _partida.desfazer
+                              : null,
+                        ),
+                        _BotaoDaBarra(
+                          rotulo: prog.clube
+                              ? tr('Dica, ilimitadas')
+                              : tr('Dica, {n} em estoque', {'n': prog.dicas}),
+                          texto: tr('Dica'),
+                          icone: Icons.lightbulb_rounded,
+                          selo: prog.clube ? '∞' : '${prog.dicas}',
+                          ligado: _dica != null,
+                          aoTocar: _terminou ? null : _pedirDica,
+                        ),
+                        _BotaoDaBarra(
+                          rotulo: tr('Reiniciar'),
+                          texto: tr('Reiniciar'),
+                          icone: Icons.restart_alt_rounded,
+                          aoTocar: _terminou || _partida.travada
+                              ? null
+                              : _confirmarReinicio,
+                        ),
+                        _BotaoDaBarra(
+                          rotulo: _partida.marcarAutomatico
+                              ? tr('Marcar automático ligado')
+                              : tr('Marcar automático desligado'),
+                          texto: tr('Automático'),
+                          icone: Icons.auto_awesome_rounded,
+                          ligado: _partida.marcarAutomatico,
+                          alternavel: true,
+                          aoTocar: () {
+                            final v = !_partida.marcarAutomatico;
+                            _partida.marcarAutomatico = v;
+                            prog.definirMarcarAutomatico(v);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmarReinicio() async {
+    // Tabuleiro já limpo: nada a fazer.
+    if (_partida.limpo) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: Tema.creme,
+        title: Text(tr('Recomeçar a fase?'), style: Tema.titulo(22)),
+        content: Text(
+          tr(
+            'O tabuleiro fica limpo. O tempo, os erros e as gotas '
+            'continuam como estão.',
+          ),
+          style: Tema.texto(16),
+        ),
+        actions: [
+          Semantics(
+            label: tr('Cancelar'),
+            button: true,
+            excludeSemantics: true,
+            child: TextButton(
+              onPressed: () => Navigator.of(c).pop(false),
+              child: Text(tr('Cancelar'), style: Tema.texto(16)),
+            ),
+          ),
+          Semantics(
+            label: tr('Recomeçar'),
+            button: true,
+            excludeSemantics: true,
+            child: FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: Tema.laranja),
+              onPressed: () => Navigator.of(c).pop(true),
+              child: Text(
+                tr('Recomeçar'),
+                style: Tema.texto(16, cor: Colors.white),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) _partida.reiniciar();
+  }
+}
+
+/// Botão da barra inferior: ícone grande com legenda e selo opcional.
+class _BotaoDaBarra extends StatelessWidget {
+  const _BotaoDaBarra({
+    required this.rotulo,
+    required this.texto,
+    required this.icone,
+    required this.aoTocar,
+    this.selo,
+    this.ligado = false,
+    this.alternavel = false,
+  });
+
+  final String rotulo;
+  final String texto;
+  final IconData icone;
+  final VoidCallback? aoTocar;
+  final String? selo;
+  final bool ligado;
+
+  /// Botão de liga/desliga (anuncia o estado para a acessibilidade).
+  final bool alternavel;
+
+  @override
+  Widget build(BuildContext context) {
+    final ativo = aoTocar != null;
+    final fundo = ligado ? Tema.agua : Tema.madeira;
+    final borda = ligado ? Tema.aguaEscura : Tema.madeiraEscura;
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Semantics(
+          label: rotulo,
+          button: true,
+          toggled: alternavel ? ligado : null,
+          enabled: ativo,
+          excludeSemantics: true,
+          onTap: aoTocar,
+          child: GestureDetector(
+            onTap: aoTocar,
+            child: Opacity(
+              opacity: ativo ? 1 : .5,
+              child: Container(
+                height: 72,
+                decoration: BoxDecoration(
+                  color: fundo,
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: borda, width: 2.5),
+                  boxShadow: [
+                    BoxShadow(color: borda, offset: const Offset(0, 4)),
+                  ],
+                ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(icone, color: Tema.creme, size: 30),
+                          const SizedBox(height: 2),
+                          FittedBox(
+                            child: Text(
+                              texto,
+                              style: Tema.texto(
+                                13,
+                                cor: Tema.creme,
+                                peso: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (selo != null)
+                      Positioned(
+                        top: -8,
+                        right: -6,
+                        child: Container(
+                          constraints: const BoxConstraints(minWidth: 26),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Tema.laranja,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: Tema.creme, width: 2),
+                          ),
+                          child: Text(
+                            selo!,
+                            textAlign: TextAlign.center,
+                            style: Tema.titulo(15, cor: Colors.white),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Situação da partida quando não há dica: capivaras colocadas e lembrete.
+class _Situacao extends StatelessWidget {
+  const _Situacao({super.key, required this.partida});
+  final Partida partida;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = partida.p;
+    final String texto;
+    if (partida.venceu) {
+      texto = tr('Todas as capivaras no seu banho!');
+    } else if (partida.travada) {
+      texto = tr('Sem gotas: escolha como continuar.');
+    } else {
+      texto = p.laranjas.isNotEmpty
+          ? tr(
+              'Uma por linha, coluna e piscina. A laranja conta as capivaras em volta.',
+            )
+          : tr('Uma capivara por linha, coluna e piscina, sem encostar.');
+    }
+    return Painel(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+      child: Row(
+        children: [
+          Image.asset('assets/capi/filhote.webp', width: 52, height: 52),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Semantics(
+                  label: tr('Capivaras {a} de {b}', {
+                    'a': partida.capivaras,
+                    'b': p.n,
+                  }),
+                  excludeSemantics: true,
+                  child: Text(
+                    tr('Capivaras: {a} / {b}', {
+                      'a': partida.capivaras,
+                      'b': p.n,
+                    }),
+                    style: Tema.titulo(18),
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  texto,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Tema.texto(13.5, cor: Tema.madeiraEscura),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Cartão com a dica: texto, "Aplicar" e "Fechar".
+class _CartaoDica extends StatelessWidget {
+  const _CartaoDica({
+    super.key,
+    required this.dica,
+    required this.aoAplicar,
+    required this.aoFechar,
+  });
+
+  final Dica dica;
+  final VoidCallback aoAplicar;
+  final VoidCallback aoFechar;
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = tr(dica.texto, dica.args);
+    return Painel(
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
+      child: Row(
+        children: [
+          Image.asset('assets/capi/aponta_caramelo.webp', width: 54),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Semantics(
+              label: tr('Dica: {texto}', {'texto': texto}),
+              excludeSemantics: true,
+              child: SingleChildScrollView(
+                child: Text(texto, style: Tema.texto(14)),
+              ),
+            ),
+          ),
+          const SizedBox(width: 6),
+          Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              if (dica.temAcao)
+                BotaoGrande(
+                  rotulo: tr('Aplicar'),
+                  texto: tr('Aplicar'),
+                  altura: 38,
+                  tamanhoTexto: 16,
+                  aoTocar: aoAplicar,
+                ),
+              const SizedBox(height: 4),
+              BotaoGrande(
+                rotulo: tr('Fechar dica'),
+                texto: tr('Fechar'),
+                altura: 32,
+                tamanhoTexto: 15,
+                cor: Tema.madeiraClara,
+                corBorda: Tema.madeira,
+                aoTocar: aoFechar,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Cartão curto que explica um elemento novo.
+class _CartaoTutorial extends StatelessWidget {
+  const _CartaoTutorial({required this.titulo, required this.texto});
+  final String titulo;
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.all(20),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Painel(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // O texto rola se a tela for baixa; o botão fica sempre visível.
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'assets/capi/aponta_caramelo.webp',
+                        height: 100,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        titulo,
+                        textAlign: TextAlign.center,
+                        style: Tema.titulo(26, cor: Tema.laranja),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(texto, style: Tema.texto(16)),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              BotaoGrande(
+                rotulo: tr('Entendi'),
+                texto: tr('Entendi!'),
+                largura: double.infinity,
+                altura: 56,
+                aoTocar: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cartão de quando as gotas acabam. Devolve 'continuar' ou 'recomecar'.
+class _CartaoSemGotas extends StatelessWidget {
+  const _CartaoSemGotas({required this.clube});
+
+  /// Membro do clube continua sem anúncio.
+  final bool clube;
+
+  @override
+  Widget build(BuildContext context) {
+    final rotuloContinuar = clube
+        ? tr('Continuar (+1 gota)')
+        : tr('Ver anúncio e continuar (+1 gota)');
+    return PopScope(
+      canPop: false,
+      child: Dialog(
+        backgroundColor: Colors.transparent,
+        insetPadding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 440),
+          child: Painel(
+            padding: const EdgeInsets.all(18),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Image.asset('assets/capi/filhote.webp', height: 96),
+                        const SizedBox(height: 6),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            tr('A água esfriou!'),
+                            textAlign: TextAlign.center,
+                            style: Tema.titulo(28, cor: Tema.laranja),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          tr('Acabaram as gotas de água quente.'),
+                          textAlign: TextAlign.center,
+                          style: Tema.texto(16),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                BotaoGrande(
+                  rotulo: rotuloContinuar,
+                  texto: clube
+                      ? tr('Continuar')
+                      : tr('Ver anúncio e continuar'),
+                  subtitulo: tr('+1 gota'),
+                  icone: clube
+                      ? Icons.water_drop_rounded
+                      : Icons.ondemand_video_rounded,
+                  cor: Tema.agua,
+                  corBorda: Tema.aguaEscura,
+                  largura: double.infinity,
+                  altura: 66,
+                  tamanhoTexto: 20,
+                  aoTocar: () => Navigator.of(context).pop('continuar'),
+                ),
+                const SizedBox(height: 12),
+                BotaoGrande(
+                  rotulo: tr('Recomeçar a fase'),
+                  texto: tr('Recomeçar a fase'),
+                  icone: Icons.restart_alt_rounded,
+                  largura: double.infinity,
+                  altura: 60,
+                  tamanhoTexto: 20,
+                  aoTocar: () => Navigator.of(context).pop('recomecar'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- As cores do jogo (lib/ui/tema.dart). -->
+    <color name="capi_creme">#FFF4E2</color>
+    <color name="capi_pessego">#FFC7A1</color>
+    <color name="capi_fundo_baixo">#F7B08C</color>
+    <color name="capi_laranja">#EE7B30</color>
+</resources>
