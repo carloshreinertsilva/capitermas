@@ -154,8 +154,9 @@ de `docs/loja/formularios.md`: política de privacidade
 (**Sim**, desde a 0.2.0), ID de publicidade, classificação de conteúdo, público-alvo,
 segurança dos dados, apps governamentais, recursos financeiros, saúde. E a
 **Página principal da loja** com os textos de `docs/loja/play.md` e o ícone
-`docs/loja/icone-512.png`. (Recurso gráfico 1024×500 e capturas de tela
-ainda precisam ser feitos; são obrigatórios para produção.)
+`docs/loja/icone-512.png`, o recurso gráfico `docs/loja/banner-1024x500.png`
+e as capturas de `docs/loja/capturas/play/<idioma>/` (como refazê-los: veja
+o `README.md`).
 
 ### 2.3 Primeiro envio: à mão
 
@@ -243,7 +244,8 @@ versão (`0.1.0`), idiomas da ficha.
 
 ## 5. Antes de ir além do teste interno
 
-- Capturas de tela (iPhone e Android) e o recurso gráfico 1024×500.
+- Capturas de tela (iPhone e Android) e o recurso gráfico 1024×500: já
+  estão em `docs/loja/` (nos seis idiomas); suba-os nas fichas.
 - Anúncios e compras de verdade (0.2.0): criar os apps e blocos no AdMob
   e trocar os IDs (`docs/admob.md`; `dart run tool/verificar_ids.dart`
   tem de passar), criar os produtos e assinaturas nas lojas

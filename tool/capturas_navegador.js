@@ -4,7 +4,8 @@
 // sobe o servidor local, chama este script e depois monta as imagens finais.
 //
 // Uso: node tool/capturas_navegador.js <endereço> <pasta de saída>
-//        <fases.json> <passos.json>
+//        <fases.json> <pasta dos passos> <idiomas>
+// <idiomas> é a lista de pastas separada por vírgula (pt-BR,en-US,...).
 // O Playwright NÃO é dependência do projeto: fica numa pasta à parte, e o
 // gerar_capturas.py passa o caminho em NODE_PATH.
 
@@ -12,10 +13,9 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const [endereco, saida, arquivoDeFases, arquivoDePassos] = process.argv.slice(2);
+const [endereco, saida, arquivoDeFases, pastaDosPassos, listaDeIdiomas] =
+  process.argv.slice(2);
 const fases = JSON.parse(fs.readFileSync(arquivoDeFases, 'utf8'));
-// Passos lógicos da fase (saída de tool/passos_da_fase.dart).
-const passos = JSON.parse(fs.readFileSync(arquivoDePassos, 'utf8'));
 
 // Tamanhos de tela (em pontos) e fator 3: Play = 1080×1920, App Store
 // 6,7"/6,9" = 1290×2796.
@@ -23,11 +23,43 @@ const APARELHOS = {
   play: { width: 360, height: 640 },
   'app-store': { width: 430, height: 932 },
 };
-const IDIOMAS = { 'pt-BR': 'pt', 'en-US': 'en', 'es-419': 'es' };
 
-// Fase da campanha usada na partida, na dica e na vitória: 8×8 com pedras e
-// laranjas. As anteriores aparecem como concluídas.
+// Pasta das capturas (como as lojas chamam o idioma) → código do jogo
+// (lib/l10n/idioma.dart).
+const CODIGOS = {
+  'pt-BR': 'pt',
+  'en-US': 'en',
+  'es-419': 'es',
+  'fr-FR': 'fr',
+  'de-DE': 'de',
+  'it-IT': 'it',
+};
+const IDIOMAS = (listaDeIdiomas || Object.keys(CODIGOS).join(','))
+  .split(',')
+  .map((x) => x.trim())
+  .filter(Boolean);
+for (const i of IDIOMAS) {
+  if (!CODIGOS[i]) throw new Error(`Idioma desconhecido: ${i}`);
+}
+
+// Rótulos dos botões nos seis idiomas (lib/l10n/), para achá-los pela
+// árvore de acessibilidade.
+const JOGAR = /^(Jogar|Play|Jugar|Jouer|Spielen|Gioca)/;
+const FASES = /^(Fases|Levels|Niveles|Niveaux|Level|Livelli)$/;
+const DIARIA =
+  /^(Fase do dia|Daily Puzzle|Nivel del día|Défi du jour|Tagesrätsel|Sfida del giorno)/;
+const PROXIMA =
+  /^(Próxima fase|Next level|Siguiente nivel|Niveau suivant|Nächstes Level|Livello successivo)/;
+
+// Fase da campanha usada na vitória e no progresso das outras telas: 8×8
+// com pedras e laranjas. As anteriores aparecem como concluídas.
 const FASE = 39;
+// Fase da partida em andamento: 7×7 com pedras. Sem laranjas porque, no
+// celular de 360 pontos, o lembrete da regra das laranjas não cabe em
+// francês e alemão e termina em reticências.
+const FASE_PARTIDA = 26;
+// Fase da legenda dos toques (ela só aparece nas fases 1 a 3).
+const FASE_TOQUES = 3;
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -36,10 +68,11 @@ function dataISO(d) {
   return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
 }
 
-/** Progresso salvo (shared_preferences na web = localStorage "flutter.*"). */
-function progresso(idioma) {
+/** Progresso salvo (shared_preferences na web = localStorage "flutter.*"):
+ * fases 1 a [ate]-1 concluídas. */
+function progresso(idioma, ate) {
   const concluidas = {};
-  for (let i = 1; i < FASE; i++) {
+  for (let i = 1; i < ate; i++) {
     // Estrelas variadas, para a lista parecer de alguém jogando de verdade.
     const e = i % 7 === 3 ? 2 : i % 11 === 6 ? 1 : 3;
     concluidas[i] = { t: 50000 + ((i * 7919) % 120000), e };
@@ -65,14 +98,14 @@ function progresso(idioma) {
   };
 }
 
-async function novaPagina(navegador, aparelho, idioma) {
+async function novaPagina(navegador, aparelho, idioma, ate) {
   const ctx = await navegador.newContext({
     viewport: APARELHOS[aparelho],
     deviceScaleFactor: 3,
     isMobile: true,
     hasTouch: false,
   });
-  const dados = progresso(idioma);
+  const dados = progresso(idioma, ate);
   await ctx.addInitScript((dados) => {
     // Progresso pré-carregado só na primeira abertura.
     if (!localStorage.getItem('flutter.idioma')) {
@@ -86,7 +119,7 @@ async function novaPagina(navegador, aparelho, idioma) {
   }, dados);
   const page = await ctx.newPage();
   await page.goto(endereco);
-  await botao(page, /^(Jogar|Play|Jugar)/).waitFor({ timeout: 30000 });
+  await botao(page, JOGAR).waitFor({ timeout: 30000 });
   await espera(800);
   return { ctx, page };
 }
@@ -106,7 +139,8 @@ async function centro(loc) {
   return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
 }
 
-/** Dois toques rápidos: põe a capivara. */
+/** Dois toques rápidos: acha a capivara (só em casa certa: casa errada
+ * custa uma lupa). */
 async function porCapivara(page, l, c) {
   const { x, y } = await centro(casa(page, l, c));
   await page.mouse.click(x, y);
@@ -115,34 +149,33 @@ async function porCapivara(page, l, c) {
   await espera(450);
 }
 
-/** Um toque: põe a onda (marca de vazia). */
-async function porOnda(page, l, c) {
+/** Um toque: deixa a folhinha ("aqui não tem capi"). */
+async function porFolhinha(page, l, c) {
   const { x, y } = await centro(casa(page, l, c));
   await page.mouse.click(x, y);
   await espera(420);
 }
 
 async function abrirFase(page) {
-  await botao(page, /^(Jogar|Play|Jugar)/).click();
+  await botao(page, JOGAR).click();
   await casa(page, 0, 0).waitFor({ timeout: 15000 });
   await espera(700);
 }
 
 /**
- * Tabuleiro "no meio da partida": as capivaras e ondas dos [k] primeiros
- * passos lógicos (a ordem da dica do jogo) mais as ondas em volta de cada
- * capivara, como um jogador costuma marcar. Assim a próxima dica pedida é
- * exatamente o passo k.
+ * Tabuleiro "no meio da partida": as capivaras e folhinhas dos [k]
+ * primeiros passos lógicos (a ordem da dica do jogo) mais as folhinhas em
+ * volta de cada capivara, como um jogador costuma marcar.
  */
 function jogadaParcial(p, passos, k) {
   const n = p.n;
   const bloqueada = (x) =>
     (p.p || []).includes(x) || (p.l || []).some((l) => l[0] === x);
   const capis = new Set();
-  const ondas = new Set();
+  const folhas = new Set();
   for (const passo of passos.slice(0, k)) {
     for (const x of passo.colocar) capis.add(x);
-    for (const x of passo.eliminar) ondas.add(x);
+    for (const x of passo.eliminar) folhas.add(x);
   }
   for (const x of capis) {
     const l = Math.floor(x / n);
@@ -152,7 +185,7 @@ function jogadaParcial(p, passos, k) {
         const ll = l + dl;
         const cc = c + dc;
         if ((dl || dc) && ll >= 0 && cc >= 0 && ll < n && cc < n) {
-          ondas.add(ll * n + cc);
+          folhas.add(ll * n + cc);
         }
       }
     }
@@ -160,27 +193,28 @@ function jogadaParcial(p, passos, k) {
   const lc = (x) => [Math.floor(x / n), x % n];
   return {
     capis: [...capis].map(lc),
-    ondas: [...ondas]
+    folhas: [...folhas]
       .filter((x) => !capis.has(x) && !bloqueada(x))
       .sort((a, b) => a - b)
       .map(lc),
   };
 }
 
-/** Passo que a dica vai mostrar: o primeiro com laranja (o mais próprio do
- * CapiTermas) ou, se não houver, o primeiro de cruzamento. */
-function passoDaDica(passos) {
-  const i = passos.findIndex((x) => /laranja/.test(x.texto));
-  if (i >= 0) return i;
-  const j = passos.findIndex((x) => x.nivel >= 2);
-  return j >= 0 ? j : Math.min(3, passos.length - 1);
+/** Quantos passos lógicos até a partida ter [capis] capivaras achadas. */
+function passosAte(passos, capis) {
+  let total = 0;
+  for (let i = 0; i < passos.length; i++) {
+    total += passos[i].colocar.length;
+    if (total >= capis) return i + 1;
+  }
+  return passos.length;
 }
 
 async function cenaPartida(page, p, passos, k) {
   await abrirFase(page);
-  const { capis, ondas } = jogadaParcial(p, passos, k);
+  const { capis, folhas } = jogadaParcial(p, passos, k);
   for (const [l, c] of capis) await porCapivara(page, l, c);
-  for (const [l, c] of ondas) await porOnda(page, l, c);
+  for (const [l, c] of folhas) await porFolhinha(page, l, c);
 }
 
 async function capturar(page, arquivo) {
@@ -191,104 +225,107 @@ async function capturar(page, arquivo) {
   console.log('  ' + path.relative(process.cwd(), arquivo));
 }
 
-const CENAS = {
-  // 1. Partida em andamento.
-  async partida(page, p, passos) {
-    await cenaPartida(page, p, passos, passoDaDica(passos) + 2);
-    await page.evaluate(() => (window.__adiantar = 157000));
-    await espera(1200);
-  },
-  // 2. Dica explicando o raciocínio.
-  async dica(page, p, passos) {
-    await cenaPartida(page, p, passos, passoDaDica(passos));
-    await page.evaluate(() => (window.__adiantar = 203000));
-    await botao(page, /^(Dica|Hint|Pista)/).click();
-    await espera(900);
-  },
-  // 3. Lista de fases com estrelas.
-  async fases(page) {
-    await botao(page, /^(Fases|Levels|Niveles)$/).click();
-    await espera(1500);
-    // Rola até a fase atual ficar no meio da tela, com as concluídas
-    // (e suas estrelas) acima e as ainda fechadas abaixo.
-    const alto = page.viewportSize().height;
-    const meio = page.viewportSize().width / 2;
-    const posicao = () =>
-      page.$$eval(
-        'flt-semantics',
-        (els, fase) => {
-          const re = new RegExp(`^(Fase|Level|Nivel) ${fase},`);
-          const e = els.find((x) => re.test(x.textContent));
-          return e ? e.getBoundingClientRect().top : null;
-        },
-        FASE,
-      );
-    for (let i = 0; i < 400; i++) {
-      const y = await posicao();
-      if (y !== null && y < alto * 0.5) break;
-      await page.mouse.move(meio, alto / 2);
-      await page.mouse.wheel(0, 40);
-      await espera(60);
-    }
-    await espera(600);
-  },
-  // 4. Vitória.
-  async vitoria(page, p) {
-    await abrirFase(page);
-    await page.evaluate(() => (window.__adiantar = 0));
-    for (let l = 0; l < p.n; l++) {
-      if (l === p.n - 1) {
-        await page.evaluate(() => (window.__adiantar = 192000));
-      }
-      await porCapivara(page, l, p.s[l]);
-    }
-    await page
-      .getByRole('button', { name: /^(Próxima fase|Next level|Siguiente nivel)/ })
-      .first()
-      .waitFor({ timeout: 15000 })
-      .catch(() => {});
-    await espera(2500);
-  },
-  // 5. Fase do dia.
-  async diaria(page) {
-    await botao(page, /^(Fase do dia|Daily Puzzle|Nivel del día)/).click();
-    await espera(1800);
-  },
-  // 6. Início.
-  async inicio() {
-    await espera(800);
-  },
-};
+const passosDe = (fase) =>
+  JSON.parse(
+    fs.readFileSync(path.join(pastaDosPassos, `passos-${fase}.json`), 'utf8'),
+  );
 
-const ORDEM = [
-  ['01-partida', 'partida'],
-  ['02-dica', 'dica'],
-  ['03-fases', 'fases'],
-  ['04-vitoria', 'vitoria'],
-  ['05-fase-do-dia', 'diaria'],
-  ['06-inicio', 'inicio'],
+// Cada cena: [arquivo, até que fase o progresso vai, o que fazer].
+const CENAS = [
+  // 1. Partida em andamento: capivaras achadas e folhinhas.
+  [
+    '01-partida',
+    FASE_PARTIDA,
+    async (page) => {
+      const p = fases.fases[FASE_PARTIDA - 1];
+      const passos = passosDe(FASE_PARTIDA);
+      await cenaPartida(page, p, passos, passosAte(passos, 4));
+      await page.evaluate(() => (window.__adiantar = 157000));
+      await espera(1200);
+    },
+  ],
+  // 2. Legenda "1 toque / 2 toques" (fase 3, com duas capivaras achadas).
+  [
+    '02-toques',
+    FASE_TOQUES,
+    async (page) => {
+      const p = fases.fases[FASE_TOQUES - 1];
+      const passos = passosDe(FASE_TOQUES);
+      await cenaPartida(page, p, passos, passosAte(passos, 2));
+      await page.evaluate(() => (window.__adiantar = 48000));
+      await espera(1200);
+    },
+  ],
+  // 3. Vitória ("Achou todos!").
+  [
+    '03-vitoria',
+    FASE,
+    async (page) => {
+      const p = fases.fases[FASE - 1];
+      await abrirFase(page);
+      await page.evaluate(() => (window.__adiantar = 0));
+      for (let l = 0; l < p.n; l++) {
+        if (l === p.n - 1) {
+          await page.evaluate(() => (window.__adiantar = 192000));
+        }
+        await porCapivara(page, l, p.s[l]);
+      }
+      await botao(page, PROXIMA)
+        .waitFor({ timeout: 15000 })
+        .catch(() => {});
+      await espera(2500);
+    },
+  ],
+  // 4. Lista de fases, do começo: os grupos Quintal, Jardim...
+  [
+    '04-fases',
+    FASE,
+    async (page) => {
+      await botao(page, FASES).click();
+      await espera(1800);
+    },
+  ],
+  // 5. Fase do dia.
+  [
+    '05-fase-do-dia',
+    FASE,
+    async (page) => {
+      await botao(page, DIARIA).click();
+      await espera(1800);
+    },
+  ],
+  // 6. Início.
+  [
+    '06-inicio',
+    FASE,
+    async () => {
+      await espera(800);
+    },
+  ],
 ];
 
 (async () => {
-  const p = fases.fases[FASE - 1];
   const navegador = await chromium.launch();
-  // Para refazer só uma parte: CENA=dica APARELHO=play IDIOMA=pt-BR.
+  // Para refazer só uma parte: CENA=02-toques APARELHO=play.
   const soCena = process.env.CENA;
   const soAparelho = process.env.APARELHO;
-  const soIdioma = process.env.IDIOMA;
   try {
     for (const aparelho of Object.keys(APARELHOS)) {
       if (soAparelho && soAparelho !== aparelho) continue;
-      for (const [pasta, idioma] of Object.entries(IDIOMAS)) {
-        if (soIdioma && soIdioma !== pasta) continue;
+      for (const pasta of IDIOMAS) {
         const dir = path.join(saida, aparelho, pasta);
         fs.mkdirSync(dir, { recursive: true });
         console.log(`${aparelho} ${pasta}`);
-        for (const [nome, cena] of ORDEM) {
-          if (soCena && soCena !== cena) continue;
-          const { ctx, page } = await novaPagina(navegador, aparelho, idioma);
+        for (const [nome, ate, cena] of CENAS) {
+          if (soCena && soCena !== nome) continue;
+          const { ctx, page } = await novaPagina(
+            navegador,
+            aparelho,
+            CODIGOS[pasta],
+            ate,
+          );
           try {
-            await CENAS[cena](page, p, passos);
+            await cena(page);
             await capturar(page, path.join(dir, `${nome}.png`));
           } finally {
             await ctx.close();

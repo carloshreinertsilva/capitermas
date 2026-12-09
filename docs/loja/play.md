@@ -20,26 +20,37 @@
 | Política de privacidade | `https://capitermas.vercel.app/privacidade` |
 | Ícone (512 × 512) | `docs/loja/icone-512.png` |
 | Recurso gráfico (1024 × 500) | `docs/loja/banner-1024x500.png` (um só para todos os idiomas; sem texto além da marca) |
-| Capturas de tela (celular) | `docs/loja/capturas/play/<idioma>/01…06-*.png` (1080 × 1920, retrato, 6 por idioma) |
+| Capturas de tela (celular) | `docs/loja/capturas/play/<idioma>/01…06-*.png` (1080 × 1920, retrato, 6 por idioma, nos seis idiomas) |
 
 ### Capturas e recurso gráfico
 
 As capturas são o jogo de verdade (build web com `--dart-define=TESTE=true`,
 dirigido pelo Playwright), montadas com o Pillow: fundo da paleta do jogo,
-uma frase curta no topo e a tela com cantos arredondados. Ordem: partida
-(fase 39, 8×8 com pedras e laranjas), dica, lista de fases, vitória, fase
-do dia e início; a loja fica de fora. Em cada idioma (`pt-BR`, `en-US`,
-`es-419`) suba as da pasta correspondente. Ainda não há capturas em
-francês, alemão e italiano: até gerá-las, essas fichas usam as de
-`en-US`. As mesmas telas em 1290 × 2796, para a App Store (iPhone 6,7"/6,9"), ficam em
-`docs/loja/capturas/app-store/<idioma>/`. Para refazer (precisa do
-Playwright instalado numa pasta fora do repositório; veja o topo do
-script):
+uma frase curta no topo e a tela com cantos arredondados. Ordem:
+
+| Arquivo | Tela | Frase (pt-BR) |
+|---|---|---|
+| `01-partida` | fase 26 (7×7, com pedras) no meio, com capivaras achadas e folhinhas | Uma capivara por linha, coluna e cor |
+| `02-toques` | fase 3 com a legenda "1 toque / 2 toques" | Toque, deduza, ache o capi! |
+| `03-vitoria` | "Achou todos!" na fase 39, três estrelas | Sem erros, três estrelas |
+| `04-fases` | lista de fases (Quintal, Jardim...) | 60 fases, do Quintal ao Labirinto |
+| `05-fase-do-dia` | fase do dia e últimos 7 dias | Uma fase nova todo dia |
+| `06-inicio` | tela inicial | Puzzle de lógica no tabuleiro |
+
+A loja fica de fora. Há capturas nos seis idiomas: em cada ficha suba as
+da pasta correspondente (`pt-BR`, `en-US`, `es-419`, `fr-FR`, `de-DE`,
+`it-IT`). As mesmas telas em 1290 × 2796, para a App Store (iPhone
+6,7"/6,9"), ficam em `docs/loja/capturas/app-store/<idioma>/`. Para
+refazer (precisa do Playwright instalado numa pasta fora do repositório;
+veja o topo do script):
 
 ```text
 python tool/gerar_capturas.py --playwright C:\caminho\da\pasta-do-playwright
 python tool/gerar_banner.py
 ```
+
+`--idiomas pt-BR,de-DE` refaz só esses idiomas; `--so-compor` só remonta
+as imagens a partir das telas cruas de `build/capturas/`.
 
 As frases de cada tela estão em `FRASES`, no `tool/gerar_capturas.py`; a
 data da fase do dia é a do dia em que o script roda.

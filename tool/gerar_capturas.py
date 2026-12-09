@@ -5,8 +5,9 @@ Uso (na raiz do projeto):
     python tool/gerar_capturas.py --playwright <pasta com node_modules/playwright>
 
 Passos:
-1. `dart run tool/passos_da_fase.dart 39`: os passos lógicos da fase usada
-   na partida e na dica (para montar um tabuleiro no meio do caminho);
+1. `dart run tool/passos_da_fase.dart 26` (e 3): os passos lógicos das
+   fases usadas na partida e na legenda dos toques (para montar um
+   tabuleiro no meio do caminho);
 2. `flutter build web --dart-define=TESTE=true` (liga a árvore de
    acessibilidade, que o script usa para achar as casas e os botões);
 3. sobe um servidor local em build/web e roda tool/capturas_navegador.js
@@ -23,14 +24,21 @@ Saída:
 - docs/loja/capturas/play/<idioma>/NN-*.png       (1080 x 1920, Google Play)
 - docs/loja/capturas/app-store/<idioma>/NN-*.png  (1290 x 2796, App Store 6,7"/6,9")
 
-Opções: --sem-build (usa o build/web que já existe), --so-compor (só refaz a
-montagem a partir das telas cruas de build/capturas/).
+Telas (nos seis idiomas do jogo): 01-partida, 02-toques (legenda "1 toque /
+2 toques"), 03-vitoria, 04-fases, 05-fase-do-dia e 06-inicio. A loja fica de
+fora.
+
+Opções: --idiomas pt-BR,de-DE (só esses; padrão: os seis), --sem-build (usa
+o build/web que já existe), --so-compor (só refaz a montagem a partir das
+telas cruas de build/capturas/).
 """
 
 import argparse
 import functools
 import http.server
+import math
 import os
+import random
 import subprocess
 import sys
 import threading
@@ -41,7 +49,10 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 RAIZ = Path(__file__).resolve().parent.parent
 BRUTAS = RAIZ / 'build' / 'capturas'
 DESTINO = RAIZ / 'docs' / 'loja' / 'capturas'
-FASE = 39
+# Fases cujos passos lógicos montam o tabuleiro no meio do caminho
+# (tool/capturas_navegador.js): a 26 na partida e a 3 na legenda dos
+# toques. A vitória (fase 39) é jogada pela solução.
+FASES = (26, 3)
 PORTA = 8765
 
 FONTE_TITULO = RAIZ / 'assets' / 'fonts' / 'LilitaOne-Regular.ttf'
@@ -53,6 +64,17 @@ ENTARDECER = (247, 176, 140)
 TINTA = (74, 44, 29)
 MADEIRA = (154, 98, 64)
 MADEIRA_ESCURA = (110, 64, 41)
+FOLHA = (94, 158, 60)
+# Tema.piscinas (as cores dos blocos).
+BLOCOS = [
+    (159, 211, 242),
+    (255, 217, 142),
+    (244, 167, 190),
+    (180, 223, 154),
+    (199, 179, 242),
+    (255, 180, 138),
+    (134, 217, 201),
+]
 
 # Tamanho final de cada loja.
 TAMANHOS = {
@@ -60,38 +82,61 @@ TAMANHOS = {
     'app-store': (1290, 2796),
 }
 
-# Frase do topo de cada tela (curtas: até ~30 caracteres). Só descrevem o
-# que o jogo já tem.
+# Idiomas das capturas: o nome da pasta é o código que as lojas usam (o
+# espanhol é um só, es-419, para a Play e para a App Store).
+IDIOMAS = ['pt-BR', 'en-US', 'es-419', 'fr-FR', 'de-DE', 'it-IT']
+
+# Frase do topo de cada tela (curtas; as longas quebram em duas linhas).
+# Só descrevem o que o jogo já tem. Francês: espaço comum antes de "!" (a
+# Lilita One não tem o espaço inseparável).
 FRASES = {
     '01-partida': {
-        'pt-BR': 'Só lógica, sem chute',
-        'en-US': 'Pure logic, no guessing',
-        'es-419': 'Solo lógica, sin azar',
+        'pt-BR': 'Uma capivara por linha, coluna e cor',
+        'en-US': 'One capybara per row, column and color',
+        'es-419': 'Una capibara por fila, columna y color',
+        'fr-FR': 'Un capybara par ligne, colonne et couleur',
+        'de-DE': 'Ein Capybara pro Zeile, Spalte und Farbe',
+        'it-IT': 'Un capibara per riga, colonna e colore',
     },
-    '02-dica': {
-        'pt-BR': 'Dicas que explicam o porquê',
-        'en-US': 'Hints that explain why',
-        'es-419': 'Pistas que explican el porqué',
+    '02-toques': {
+        'pt-BR': 'Toque, deduza, ache o capi!',
+        'en-US': 'Tap, deduce, find the capy!',
+        'es-419': 'Toca, deduce, ¡encuentra al capi!',
+        'fr-FR': 'Touche, déduis, trouve le capi !',
+        'de-DE': 'Tippen, folgern, das Capi finden!',
+        'it-IT': 'Tocca, deduci, trova il capi!',
     },
-    '03-fases': {
-        'pt-BR': '60 fases nas termas',
-        'en-US': '60 levels at the hot springs',
-        'es-419': '60 niveles en las termas',
-    },
-    '04-vitoria': {
+    '03-vitoria': {
         'pt-BR': 'Sem erros, três estrelas',
         'en-US': 'No mistakes, three stars',
         'es-419': 'Sin errores, tres estrellas',
+        'fr-FR': 'Sans erreur, trois étoiles',
+        'de-DE': 'Ohne Fehler zu drei Sternen',
+        'it-IT': 'Senza errori, tre stelle',
+    },
+    '04-fases': {
+        'pt-BR': '60 fases, do Quintal ao Labirinto',
+        'en-US': '60 levels, from Backyard to Maze',
+        'es-419': '60 niveles, del Patio al Laberinto',
+        'fr-FR': '60 niveaux, de la Cour au Labyrinthe',
+        'de-DE': '60 Level, vom Hinterhof ins Labyrinth',
+        'it-IT': '60 livelli, dal Cortile al Labirinto',
     },
     '05-fase-do-dia': {
         'pt-BR': 'Uma fase nova todo dia',
         'en-US': 'A new puzzle every day',
         'es-419': 'Un nivel nuevo cada día',
+        'fr-FR': 'Un nouveau défi chaque jour',
+        'de-DE': 'Jeden Tag ein neues Rätsel',
+        'it-IT': 'Una nuova sfida ogni giorno',
     },
     '06-inicio': {
-        'pt-BR': 'Capivaras, termas e lógica',
-        'en-US': 'Capybaras, hot springs, logic',
-        'es-419': 'Capibaras, termas y lógica',
+        'pt-BR': 'Puzzle de lógica no tabuleiro',
+        'en-US': 'Logic puzzle on the board',
+        'es-419': 'Puzzle de lógica en el tablero',
+        'fr-FR': 'Puzzle de logique en grille',
+        'de-DE': 'Logikrätsel auf dem Spielfeld',
+        'it-IT': 'Puzzle di logica su griglia',
     },
 }
 
@@ -104,11 +149,11 @@ def rodar(cmd, **kw):
     subprocess.run(cmd, check=True, cwd=RAIZ, shell=os.name == 'nt', **kw)
 
 
-def capturar(playwright, sem_build):
+def capturar(playwright, sem_build, idiomas):
     BRUTAS.mkdir(parents=True, exist_ok=True)
-    passos = BRUTAS / f'passos-{FASE}.json'
-    with open(passos, 'w', encoding='utf-8') as f:
-        rodar(['dart', 'run', 'tool/passos_da_fase.dart', str(FASE)], stdout=f)
+    for fase in FASES:
+        with open(BRUTAS / f'passos-{fase}.json', 'w', encoding='utf-8') as f:
+            rodar(['dart', 'run', 'tool/passos_da_fase.dart', str(fase)], stdout=f)
     if not sem_build:
         rodar(['flutter', 'build', 'web', '--dart-define=TESTE=true'])
 
@@ -128,7 +173,8 @@ def capturar(playwright, sem_build):
                 f'http://127.0.0.1:{PORTA}/',
                 str(BRUTAS),
                 str(RAIZ / 'assets' / 'fases.json'),
-                str(passos),
+                str(BRUTAS),
+                ','.join(idiomas),
             ],
             check=True,
             cwd=RAIZ,
@@ -147,8 +193,10 @@ class _Silencioso(http.server.SimpleHTTPRequestHandler):
 # ---------------------------------------------------------------- montagem
 
 
-def fundo(largura, altura):
-    """Degradê das termas (lib/ui/tema.dart, FundoTermas) com vapor leve."""
+def fundo(largura, altura, livre=None):
+    """O fundo do jogo (lib/ui/tema.dart, FundoDoJogo): degradê creme →
+    pêssego, com folhinhas e confetes nas cores dos blocos, bem leves.
+    [livre] (x0, y0, x1, y1): área sem enfeites (atrás da frase)."""
     faixa = Image.new('RGB', (1, altura))
     for y in range(altura):
         t = y / (altura - 1)
@@ -158,12 +206,29 @@ def fundo(largura, altura):
             a, b, u = PESSEGO, ENTARDECER, (t - 0.65) / 0.35
         faixa.putpixel((0, y), tuple(round(x + (z - x) * u) for x, z in zip(a, b)))
     img = faixa.resize((largura, altura)).convert('RGBA')
-    vapor = Image.new('RGBA', (largura, altura), (0, 0, 0, 0))
-    d = ImageDraw.Draw(vapor)
-    for fx, fy, fr in ((0.12, 0.10, 0.20), (0.85, 0.06, 0.16), (0.55, 0.16, 0.14), (0.1, 0.9, 0.22), (0.9, 0.8, 0.2)):
-        cx, cy, r = fx * largura, fy * altura, fr * largura
-        d.ellipse((cx - r, cy - r * 0.6, cx + r, cy + r * 0.6), fill=(255, 255, 255, 70))
-    img.alpha_composite(vapor.filter(ImageFilter.GaussianBlur(largura * 0.04)))
+    enfeites = Image.new('RGBA', (largura, altura), (0, 0, 0, 0))
+    d = ImageDraw.Draw(enfeites)
+    rnd = random.Random(7)
+    u = largura / 1080
+    for i in range(16):
+        cx, cy = rnd.uniform(0.03, 0.97) * largura, rnd.uniform(0.02, 0.98) * altura
+        ang = rnd.uniform(0, math.pi)
+        if livre and livre[0] - 40 * u < cx < livre[2] + 40 * u and livre[1] - 40 * u < cy < livre[3] + 40 * u:
+            continue
+        if i % 2 == 0:
+            # Folhinha: duas curvas que se encontram nas pontas.
+            c, l = 26 * u, 12 * u
+            pts = [(-c + 2 * c * t / 20, -l * 4 * (t / 20) * (1 - t / 20)) for t in range(21)]
+            pts += [(c - 2 * c * t / 20, l * 4 * (t / 20) * (1 - t / 20)) for t in range(21)]
+            pts = [(cx + x * math.cos(ang) - y * math.sin(ang), cy + x * math.sin(ang) + y * math.cos(ang)) for x, y in pts]
+            d.polygon(pts, fill=FOLHA + (70,))
+        else:
+            cor = BLOCOS[i % len(BLOCOS)]
+            r = 14 * u
+            quad = [(-r, -r), (r, -r), (r, r), (-r, r)]
+            quad = [(cx + x * math.cos(ang) - y * math.sin(ang), cy + x * math.sin(ang) + y * math.cos(ang)) for x, y in quad]
+            d.polygon(quad, fill=cor + (150,))
+    img.alpha_composite(enfeites.filter(ImageFilter.GaussianBlur(1.2 * u)))
     return img
 
 
@@ -211,12 +276,12 @@ def cantos(img, raio):
 def montar(crua, texto, tamanho):
     largura, altura = tamanho
     u = largura / 1080  # escala em relação à Play
-    tela = fundo(largura, altura)
-
     # Frase no topo.
     topo = round(altura * 0.045)
-    titulo = frase(texto, round(largura * 0.88), round(92 * u))
-    tela.alpha_composite(titulo, ((largura - titulo.width) // 2, topo))
+    titulo = frase(texto, round(largura * 0.86), round(92 * u))
+    tx = (largura - titulo.width) // 2
+    tela = fundo(largura, altura, (tx, topo, tx + titulo.width, topo + titulo.height))
+    tela.alpha_composite(titulo, (tx, topo))
     area_texto = topo + max(titulo.height, round(92 * u * 1.1))
 
     # Tela do jogo, com cantos arredondados, moldura fina e sombra.
@@ -246,12 +311,18 @@ def montar(crua, texto, tamanho):
     return tela.convert('RGB')
 
 
-def compor():
+def compor(idiomas):
     feitas = []
     for loja, tamanho in TAMANHOS.items():
-        for idioma_dir in sorted((BRUTAS / loja).iterdir()):
-            idioma = idioma_dir.name
+        for idioma in idiomas:
+            idioma_dir = BRUTAS / loja / idioma
+            if not idioma_dir.is_dir():
+                sys.exit(f'Faltam as telas cruas de {idioma_dir}; rode sem --so-compor.')
             saida = DESTINO / loja / idioma
+            # Tira as capturas antigas (nomes que não existem mais).
+            if saida.is_dir():
+                for velha in saida.glob('*.png'):
+                    velha.unlink()
             saida.mkdir(parents=True, exist_ok=True)
             for crua in sorted(idioma_dir.glob('*.png')):
                 texto = FRASES[crua.stem][idioma]
@@ -270,12 +341,18 @@ def main():
                     help='pasta onde o Playwright foi instalado (tem node_modules/)')
     ap.add_argument('--sem-build', action='store_true', help='não recompila o build/web')
     ap.add_argument('--so-compor', action='store_true', help='só monta as imagens finais')
+    ap.add_argument('--idiomas', default=','.join(IDIOMAS),
+                    help='pastas de idioma separadas por vírgula (padrão: as seis)')
     args = ap.parse_args()
+    idiomas = [i.strip() for i in args.idiomas.split(',') if i.strip()]
+    for i in idiomas:
+        if i not in IDIOMAS:
+            sys.exit(f'Idioma desconhecido: {i} (conhecidos: {", ".join(IDIOMAS)})')
     if not args.so_compor:
         if not args.playwright:
             sys.exit('Informe --playwright <pasta> (ou PLAYWRIGHT_DIR). Veja o topo deste arquivo.')
-        capturar(args.playwright, args.sem_build)
-    compor()
+        capturar(args.playwright, args.sem_build, idiomas)
+    compor(idiomas)
 
 
 if __name__ == '__main__':
