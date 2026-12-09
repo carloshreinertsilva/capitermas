@@ -8,13 +8,15 @@ const Map<String, String> enJogo = {
   'Ponha uma capivara em cada linha, em cada coluna e em cada piscina '
           'colorida. Capivaras não podem encostar uma na outra, nem na '
           'diagonal.\n\nToque numa casa para marcar uma ondinha (aqui não tem '
-          'capivara) e toque de novo para pôr a capivara. Arraste o dedo para '
-          'marcar várias ondinhas.\n\nVocê tem 3 gotas de água quente: '
-          'capivara na casa errada custa uma gota.':
+          'capivara); toque de novo para tirar. Para pôr a capivara, toque '
+          'duas vezes rápido. Arraste o dedo para marcar várias ondinhas.\n\n'
+          'Você tem 3 gotas de água quente: capivara na casa errada custa uma '
+          'gota.':
       'Place one capybara in every row, every column and every colored '
       'pool. Capybaras can’t touch each other, not even diagonally.\n\n'
-      'Tap a square to mark a ripple (no capybara here) and tap again to '
-      'place a capybara. Drag your finger to mark lots of ripples.\n\n'
+      'Tap a square to mark a ripple (no capybara here); tap again to '
+      'remove it. To place a capybara, double-tap quickly. Drag your finger '
+      'to mark lots of ripples.\n\n'
       'You have 3 drops of hot water: a capybara on the wrong square costs '
       'one drop.',
   'Pedras no caminho': 'Rocks in the way',
@@ -152,14 +154,15 @@ const Map<String, String> esJogo = {
   'Ponha uma capivara em cada linha, em cada coluna e em cada piscina '
           'colorida. Capivaras não podem encostar uma na outra, nem na '
           'diagonal.\n\nToque numa casa para marcar uma ondinha (aqui não tem '
-          'capivara) e toque de novo para pôr a capivara. Arraste o dedo para '
-          'marcar várias ondinhas.\n\nVocê tem 3 gotas de água quente: '
-          'capivara na casa errada custa uma gota.':
+          'capivara); toque de novo para tirar. Para pôr a capivara, toque '
+          'duas vezes rápido. Arraste o dedo para marcar várias ondinhas.\n\n'
+          'Você tem 3 gotas de água quente: capivara na casa errada custa uma '
+          'gota.':
       'Pon una capibara en cada fila, en cada columna y en cada piscina de '
       'color. Las capibaras no pueden tocarse, ni siquiera en diagonal.\n\n'
-      'Toca una casilla para marcar una ondita (aquí no hay capibara) y '
-      'vuelve a tocarla para poner la capibara. Arrastra el dedo para marcar '
-      'varias onditas.\n\nTienes 3 gotas de agua caliente: una capibara en '
+      'Toca una casilla para marcar una ondita (aquí no hay capibara); '
+      'vuelve a tocarla para quitarla. Para poner la capibara, toca dos '
+      'veces rápido. Arrastra el dedo para marcar varias onditas.\n\nTienes 3 gotas de agua caliente: una capibara en '
       'la casilla equivocada cuesta una gota.',
   'Pedras no caminho': 'Piedras en el camino',
   'Numa casa com pedra não cabe capivara. Ela continua contando como parte '

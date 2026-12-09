@@ -218,12 +218,11 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
         ),
       if (!bloqueada && marca == vazia)
         Positioned.fill(
-          child: CustomPaint(
-            painter: OndinhaPintor(
-              cor: partida.automaticas.contains(c)
-                  ? const Color(0x66325F7A)
-                  : const Color(0xAA325F7A),
-            ),
+          child: _OndaNaCasa(
+            key: ValueKey('onda$c'),
+            cor: partida.automaticas.contains(c)
+                ? const Color(0x66325F7A)
+                : const Color(0xAA325F7A),
           ),
         ),
       if (!bloqueada && marca == capivara) ...[
@@ -335,6 +334,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
       label: rotuloDaCasa(partida, c),
       button: !bloqueada,
       onTap: bloqueada ? null : () => partida.tocar(c),
+      onLongPress: bloqueada ? null : () => partida.porCapivara(c),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -370,6 +370,32 @@ class _CapivaraNaCasa extends StatelessWidget {
           filterQuality: FilterQuality.medium,
         ),
       ),
+    );
+  }
+}
+
+/// Onda (marca de vazia) com entrada curta: cresce com um leve quique e
+/// aparece aos poucos. A chave por casa faz só a onda nova animar; as que já
+/// estavam no tabuleiro não repetem a animação a cada reconstrução.
+class _OndaNaCasa extends StatelessWidget {
+  const _OndaNaCasa({super.key, required this.cor});
+  final Color cor;
+
+  @override
+  Widget build(BuildContext context) {
+    final onda = CustomPaint(painter: OndinhaPintor(cor: cor));
+    if (MediaQuery.disableAnimationsOf(context)) return onda;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 200),
+      builder: (_, t, child) => Opacity(
+        opacity: Curves.easeOut.transform(t),
+        child: Transform.scale(
+          scale: .5 + .5 * Curves.easeOutBack.transform(t),
+          child: child,
+        ),
+      ),
+      child: onda,
     );
   }
 }

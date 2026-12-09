@@ -111,8 +111,8 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
             'Ponha uma capivara em cada linha, em cada coluna e em cada '
             'piscina colorida. Capivaras não podem encostar uma na outra, '
             'nem na diagonal.\n\nToque numa casa para marcar uma ondinha '
-            '(aqui não tem capivara) e toque de novo para pôr a capivara. '
-            'Arraste o dedo para marcar várias ondinhas.\n\n'
+            '(aqui não tem capivara); toque de novo para tirar. Para pôr a '
+            'capivara, toque duas vezes rápido. Arraste o dedo para marcar várias ondinhas.\n\n'
             'Você tem 3 gotas de água quente: capivara na casa errada '
             'custa uma gota.',
           ),

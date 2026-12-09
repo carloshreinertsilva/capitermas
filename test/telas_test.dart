@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:capi_termas/core/partida.dart';
 import 'package:capi_termas/main.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:capi_termas/services/anuncios.dart';
@@ -72,14 +73,12 @@ void main() {
       // Gotas cheias na barra de cima.
       expect(find.bySemanticsLabel('gotas 3 de 3'), findsOneWidget);
 
-      // Toque (na casa certa da linha 1): livre → vazia → capivara;
-      // desfazer volta.
+      // Toque duplo (na casa certa da linha 1): livre → vazia → capivara;
+      // um desfazer volta a livre.
       await tocar(tester, 'casa L1 C3 livre', quadros: 1);
       expect(find.bySemanticsLabel('casa L1 C3 vazia'), findsOneWidget);
       await tocar(tester, 'casa L1 C3 vazia', quadros: 1);
       expect(find.bySemanticsLabel('casa L1 C3 capivara'), findsOneWidget);
-      await tocar(tester, 'Desfazer', quadros: 1);
-      expect(find.bySemanticsLabel('casa L1 C3 vazia'), findsOneWidget);
       await tocar(tester, 'Desfazer', quadros: 1);
       expect(find.bySemanticsLabel('casa L1 C3 livre'), findsOneWidget);
       expect(find.bySemanticsLabel('gotas 3 de 3'), findsOneWidget);
@@ -200,6 +199,16 @@ void main() {
     // E dá para continuar jogando.
     await tocar(tester, 'casa L2 C1 livre', quadros: 1);
     expect(find.bySemanticsLabel('casa L2 C1 vazia'), findsOneWidget);
+    // Passada a janela do toque duplo (relógio de verdade), outro toque
+    // tira a onda em vez de pôr capivara.
+    await tester.runAsync(
+      () => Future<void>.delayed(
+        janelaDoToqueDuplo + const Duration(milliseconds: 100),
+      ),
+    );
+    await tocar(tester, 'casa L2 C1 vazia', quadros: 1);
+    expect(find.bySemanticsLabel('casa L2 C1 livre'), findsOneWidget);
+    expect(find.bySemanticsLabel('gotas 1 de 3'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
