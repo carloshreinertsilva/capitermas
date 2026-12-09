@@ -5,7 +5,7 @@
 
 `criar` makes a fresh key and, through the App Store Connect API, an Apple
 Distribution certificate and an App Store profile named "CapiTermas CI" for
-com.capitermas.app (the Release build of ios/Runner is set to sign with
+com.capifind.app (the Release build of ios/Runner is set to sign with
 them). If the App ID (bundle id) is not registered yet, it registers it
 first, and turns on the App ID capabilities the app needs (CAPACIDADES). It writes key.pem, cert.der, perfil.mobileprovision and ids.txt to
 <pasta>. `revogar` revokes that certificate and deletes the profile once the
@@ -28,8 +28,8 @@ import urllib.request
 import jwt
 
 API = "https://api.appstoreconnect.apple.com/v1"
-BUNDLE = "com.capitermas.app"
-NOME_DO_BUNDLE = "CapiTermas"
+BUNDLE = "com.capifind.app"
+NOME_DO_BUNDLE = "CapiFind"
 PERFIL = "CapiTermas CI"
 
 

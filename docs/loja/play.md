@@ -1,16 +1,18 @@
-# Ficha da Google Play — CapiTermas
+# Ficha da Google Play — CapiFind!
 
 > Textos para copiar na Play Console (**Crescer → Presença na loja →
 > Página principal da loja**). Os limites foram contados caractere por
 > caractere (o número ao lado de cada campo). Idioma padrão: **pt-BR**;
 > acrescente **en-US** e **es-419** em *Gerenciar traduções → Adicionar
-> traduções próprias*. Os textos só descrevem o que o jogo já tem.
+> traduções próprias*. Os textos só descrevem o que o jogo já tem. O tema é
+> dedução lógica (capivaras escondidas num tabuleiro), não "objetos
+> escondidos".
 
 ## Dados gerais
 
 | Campo | Valor |
 |---|---|
-| Nome do pacote | `com.capitermas.app` |
+| Nome do pacote | `com.capifind.app` |
 | Categoria | Jogo › **Quebra-cabeça** |
 | Tags sugeridas | Quebra-cabeça de lógica, Casual, Um jogador, Offline, Estilizado |
 | E-mail de contato | `contato@chstech.dev.br` |
@@ -49,120 +51,123 @@ data da fase do dia é a do dia em que o script roda.
 
 **Nome do app** (29/30)
 ```text
-CapiTermas: Lógica e Capivara
+CapiFind! Puzzle de Tabuleiro
 ```
 
-**Descrição curta** (77/80)
+**Descrição curta** (76/80)
 ```text
-Uma capivara por linha, coluna e piscina, sem encostar. Só lógica, sem chute!
+Encontre o capi! Uma capivara por linha, coluna e cor. Só lógica, sem chute!
 ```
 
-**Descrição completa** (1408/4000)
+**Descrição completa** (1424/4000)
 ```text
-Bem-vindo às termas das capivaras! No CapiTermas, cada fase é um tabuleiro dividido em piscinas termais coloridas, e a sua missão é acomodar as capivaras para um banho tranquilo.
+As capivaras se esconderam no tabuleiro! No CapiFind!, cada fase é um puzzle de lógica: um tabuleiro de blocos coloridos com capivaras escondidas, e a sua missão é descobrir onde cada uma está só pensando.
 
 COMO SE JOGA
-• Uma capivara em cada linha, em cada coluna e em cada piscina.
-• Capivaras não se encostam, nem na diagonal: cada uma quer o seu espaço.
-• Pedras ocupam a casa: ali nenhuma capivara entra.
+• Tem uma capivara em cada linha, em cada coluna e em cada cor: cada cor esconde uma capivara só.
+• Capivaras não se encostam, nem na diagonal.
+• Pedras ocupam a casa: ali não tem capivara.
 • Laranjas trazem um número: quantas capivaras estão nas casas em volta.
+• 1 toque deixa uma folhinha (aqui não tem capi); 2 toques rápidos acham o capi!
 
 SÓ LÓGICA, NADA DE CHUTE
-Toda fase tem uma única solução, e dá para chegar a ela só pensando. Nenhuma fase exige adivinhar: se você empacar, existe sempre uma dedução esperando para ser encontrada.
+Toda fase tem uma única solução, e dá para chegar a ela só com dedução. Se você empacar, existe sempre um próximo passo lógico esperando para ser encontrado.
 
 DICAS QUE ENSINAM
-Travou? A dica não entrega a resposta de bandeja: ela mostra a próxima casa certa e explica o raciocínio, para você aprender o truque e usar nas próximas fases.
+Travou? A dica não entrega a resposta de bandeja: ela destaca as casas que importam e explica o raciocínio, para você aprender o truque e usar nas próximas fases.
 
-3 GOTAS DE ÁGUA QUENTE
-Cada fase começa com 3 gotas. Colocou uma capivara onde não devia? Gasta uma gota. Jogue com calma e tente terminar sem perder nenhuma.
+3 LUPAS POR FASE
+Procurou a capivara onde ela não está? Aparece "Não tem capi aqui!" e você perde uma lupa. Pense com calma e tente terminar sem perder nenhuma.
 
 60 FASES E UMA FASE DO DIA
 A campanha tem 60 fases que vão apresentando aos poucos tabuleiros maiores, pedras e laranjas. E todo dia tem uma fase nova para manter a cabeça afiada.
 
-PARA RELAXAR
-Visual quentinho, vapor subindo das piscinas e capivaras fofas. Jogue no seu ritmo, sem relógio e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
+NO SEU RITMO
+Cores alegres e capivaras fofas. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
 
-Pegue a toalha e venha pensar com calma nas termas!
+Encontre o capi!
 ```
 
 ## Inglês (EUA) — en-US
 
-**Nome do app** (26/30)
+**Nome do app** (28/30)
 ```text
-CapiTermas: Capybara Logic
+CapiFind! Board Logic Puzzle
 ```
 
-**Descrição curta** (78/80)
+**Descrição curta** (79/80)
 ```text
-One capybara per row, column and pool, none touching. Pure logic, no guessing!
+Find the capy! One capybara per row, column and color. Pure logic, no guessing!
 ```
 
-**Descrição completa** (1413/4000)
+**Descrição completa** (1437/4000)
 ```text
-Welcome to the capybara hot springs! In CapiTermas, every puzzle is a board split into colorful thermal pools, and your job is to seat the capybaras for a peaceful soak.
+The capybaras are hiding on the board! In CapiFind!, every level is a logic puzzle: a board of colorful blocks with hidden capybaras, and your job is to work out where each one is just by thinking.
 
 HOW TO PLAY
-• One capybara in every row, every column and every pool.
-• Capybaras never touch, not even diagonally: each one wants its own space.
-• Stones fill a square: no capybara can sit there.
+• There is one capybara in every row, every column and every color: each color hides just one capybara.
+• Capybaras never touch, not even diagonally.
+• Rocks fill a square: no capybara there.
 • Oranges show a number: how many capybaras are in the squares around them.
+• One tap leaves a leaf (no capy here); a quick double tap finds the capy!
 
 PURE LOGIC, NO GUESSING
-Every puzzle has exactly one solution, and you can always reach it just by thinking. No puzzle makes you guess: when you are stuck, there is always a deduction waiting to be found.
+Every puzzle has exactly one solution, and you can always reach it by deduction alone. When you are stuck, there is always a next logical step waiting to be found.
 
 HINTS THAT TEACH
-Stuck? A hint does not just hand you the answer: it shows the next right square and explains the reasoning, so you learn the trick and use it in later puzzles.
+Stuck? A hint does not just hand you the answer: it highlights the squares that matter and explains the reasoning, so you learn the trick and use it in later levels.
 
-3 HOT WATER DROPS
-Each puzzle starts with 3 drops. Put a capybara where it does not belong? You lose a drop. Take your time and try to finish without losing any.
+3 MAGNIFIERS PER LEVEL
+Looked for a capybara where there is none? "No capy here!" pops up and you lose a magnifier. Think it through and try to finish without losing any.
 
-60 PUZZLES AND A DAILY PUZZLE
-The campaign has 60 puzzles that slowly introduce bigger boards, stones and oranges. And every day brings a new puzzle to keep your mind sharp.
+60 LEVELS AND A DAILY PUZZLE
+The campaign has 60 levels that slowly introduce bigger boards, rocks and oranges. And every day brings a new puzzle to keep your mind sharp.
 
-MADE TO RELAX
-Warm colors, steam rising from the pools and adorable capybaras. Play at your own pace, with no timer and no internet needed. Your progress is saved on your device, no sign-up.
+AT YOUR OWN PACE
+Cheerful colors and adorable capybaras. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
 
-Grab a towel and come think calmly at the hot springs!
+Find the capy!
 ```
 
 ## Espanhol (América Latina) — es-419
 
-**Nome do app** (29/30)
+**Nome do app** (27/30)
 ```text
-CapiTermas: Lógica y Capibara
+CapiFind! Puzzle de Tablero
 ```
 
-**Descrição curta** (77/80)
+**Descrição curta** (73/80)
 ```text
-Un capibara por fila, columna y piscina, sin tocarse. ¡Solo lógica, sin azar!
+¡Encuentra al capi! Una capibara por fila, columna y color. ¡Solo lógica!
 ```
 
-**Descrição completa** (1501/4000)
+**Descrição completa** (1511/4000)
 ```text
-¡Bienvenido a las termas de los capibaras! En CapiTermas, cada nivel es un tablero dividido en piscinas termales de colores, y tu misión es acomodar a los capibaras para un baño tranquilo.
+¡Las capibaras se escondieron en el tablero! En CapiFind!, cada nivel es un puzzle de lógica: un tablero de bloques de colores con capibaras escondidas, y tu misión es descubrir dónde está cada una solo pensando.
 
 CÓMO SE JUEGA
-• Un capibara en cada fila, en cada columna y en cada piscina.
-• Los capibaras no se tocan, ni en diagonal: cada uno quiere su espacio.
-• Las piedras ocupan la casilla: ahí no entra ningún capibara.
-• Las naranjas muestran un número: cuántos capibaras hay en las casillas de alrededor.
+• Hay una capibara en cada fila, en cada columna y en cada color: cada color esconde una sola capibara.
+• Las capibaras no se tocan, ni siquiera en diagonal.
+• Las piedras ocupan la casilla: ahí no hay capibara.
+• Las naranjas muestran un número: cuántas capibaras hay en las casillas de alrededor.
+• Un toque deja una hojita (aquí no hay capi); un doble toque rápido encuentra al capi.
 
 PURA LÓGICA, SIN ADIVINAR
-Cada nivel tiene una única solución, y siempre se llega a ella solo pensando. Ningún nivel te obliga a adivinar: si te atascas, siempre hay una deducción esperando a ser descubierta.
+Cada nivel tiene una única solución, y siempre se llega a ella solo con deducción. Si te atascas, siempre hay un próximo paso lógico esperando a ser descubierto.
 
 PISTAS QUE ENSEÑAN
-¿Atascado? La pista no te da la respuesta servida: muestra la siguiente casilla correcta y explica el razonamiento, para que aprendas el truco y lo uses en los próximos niveles.
+¿Atascado? La pista no te da la respuesta servida: resalta las casillas que importan y explica el razonamiento, para que aprendas el truco y lo uses en los próximos niveles.
 
-3 GOTAS DE AGUA CALIENTE
-Cada nivel empieza con 3 gotas. ¿Pusiste un capibara donde no iba? Pierdes una gota. Juega con calma e intenta terminar sin perder ninguna.
+3 LUPAS POR NIVEL
+¿Buscaste una capibara donde no la hay? Aparece "¡Aquí no hay capi!" y pierdes una lupa. Piensa con calma e intenta terminar sin perder ninguna.
 
-60 NIVELES Y UN DESAFÍO DEL DÍA
-La campaña tiene 60 niveles que presentan poco a poco tableros más grandes, piedras y naranjas. Y cada día hay un desafío nuevo para mantener la mente despierta.
+60 NIVELES Y UN NIVEL DEL DÍA
+La campaña tiene 60 niveles que presentan poco a poco tableros más grandes, piedras y naranjas. Y cada día hay un nivel nuevo para mantener la mente despierta.
 
-PARA RELAJARSE
-Colores cálidos, vapor que sube de las piscinas y capibaras adorables. Juega a tu ritmo, sin reloj y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
+A TU RITMO
+Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
 
-¡Toma tu toalla y ven a pensar con calma en las termas!
+¡Encuentra al capi!
 ```
 
 ## Notas da versão

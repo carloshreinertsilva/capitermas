@@ -3,7 +3,7 @@
          (O build de release não pede nem INTERNET; os manifestos de debug e
          profile pedem, só para o Flutter conversar com o computador.) -->
     <application
-        android:label="CapiTermas"
+        android:label="CapiFind!"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

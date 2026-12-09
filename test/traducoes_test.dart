@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
+import 'package:capi_termas/screens/jogo.dart';
+import 'package:capi_termas/ui/tema.dart';
 import 'package:capi_termas/l10n/en.dart';
 import 'package:capi_termas/l10n/es.dart';
 import 'package:capi_termas/l10n/idioma.dart';
@@ -72,11 +75,12 @@ String _desescapar(String s) => s
     .replaceAll(r'\\', r'\');
 
 /// Textos traduzidos por variável (não literal no `tr`): o catálogo da
-/// loja, os blocos de fases e os dias da semana.
+/// loja, os blocos de fases, os dias da semana e os nomes das cores.
 Set<String> textosPorVariavel() => {
   for (final p in catalogo) ...[p.nome, p.descricao],
   for (final b in blocos) ...[b.titulo, b.subtitulo],
   ...['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'],
+  ...nomesDasCores,
 };
 
 /// Monta o app com os serviços simulados (como em telas_test.dart).
@@ -189,6 +193,37 @@ void main() {
     expect(ingles, isNot(equals(passo.textoPronto)));
   });
 
+  test('as dicas chamam a cor pelo nome, traduzido', () {
+    // Uma cor para cada cor do tabuleiro, na mesma ordem.
+    expect(nomesDasCores.length, Tema.piscinas.length);
+    final fases = Fases.doJson(File('assets/fases.json').readAsStringSync());
+    // Procura, nas fases, uma dica que cite uma cor.
+    Passo? comCor;
+    for (final p in fases.campanha) {
+      final l = Logica(p);
+      final st = l.estadoInicial();
+      for (var i = 0; i < 80 && comCor == null; i++) {
+        final passo = l.proximoPasso(st);
+        if (passo == null) break;
+        if (passo.texto.contains('{cor}')) comCor = passo;
+        l.aplicar(st, passo);
+      }
+      if (comCor != null) break;
+    }
+    expect(comCor, isNotNull);
+    final passo = comCor!;
+    final pt = tr(passo.texto, argsDaDica(passo.args));
+    expect(pt, contains('cor ${passo.args['cor']}'));
+    expect(pt, isNot(contains('cantinho')));
+    Lingua.atual.value = Idioma.en;
+    final ingles = tr(passo.texto, argsDaDica(passo.args));
+    expect(ingles, contains(en[passo.args['cor']]!));
+    expect(ingles, isNot(contains('{')));
+    Lingua.atual.value = Idioma.es;
+    final espanhol = tr(passo.texto, argsDaDica(passo.args));
+    expect(espanhol, contains('color ${es[passo.args['cor']]!}'));
+  });
+
   group('idioma automático', () {
     final antes = Lingua.aparelho;
     tearDown(() => Lingua.aparelho = antes);
@@ -283,7 +318,7 @@ void main() {
           // Fase do dia: cartão das regras e barra de cima com a data e o
           // nível da água.
           await tocar(tester, find.text(t('Jogar a de hoje')));
-          expect(find.text(t('Bem-vindo às termas!')), findsOneWidget);
+          expect(find.text(t('Cadê as capivaras?')), findsOneWidget);
           conferir();
           // A fase de hoje pode ter pedras e laranjas: um cartão para cada.
           while (find.text(t('Entendi!')).evaluate().isNotEmpty) {
@@ -326,7 +361,7 @@ void main() {
             await tocar(tester, 'casa L1 $c livre', quadros: 1);
             await tocar(tester, 'casa L1 $c vazia', quadros: 8);
           }
-          expect(find.text(t('A água esfriou!')), findsOneWidget);
+          expect(find.text(t('Acabaram as lupas!')), findsOneWidget);
           conferir();
           await tocar(tester, t('Recomeçar a fase'));
 
@@ -344,7 +379,7 @@ void main() {
           for (var i = 0; i < 20; i++) {
             await tester.pump(const Duration(milliseconds: 100));
           }
-          expect(find.text(t('Que banho!')), findsOneWidget);
+          expect(find.text(t('Achou todos!')), findsOneWidget);
           expect(find.bySemanticsLabel(t('Próxima fase')), findsOneWidget);
           conferir();
           await tester.pumpWidget(const SizedBox());

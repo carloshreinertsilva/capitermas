@@ -3,7 +3,7 @@
 # Assinatura: a cada envio, tool/asc_assinatura.py cria pela API do App
 # Store Connect (secrets ASC_ISSUER_ID, ASC_KEY_ID e ASC_KEY_P8, função
 # Admin) uma chave nova, um certificado de distribuição e o perfil
-# "CapiTermas CI" (e registra o identificador com.capitermas.app, se ainda
+# "CapiTermas CI" (e registra o identificador com.capifind.app, se ainda
 # não existir); no fim o certificado é revogado. Nenhuma chave fica
 # guardada. O app precisa já existir no App Store Connect (docs/publicacao.md).
 # Só roda à mão: a máquina macOS conta 10x os minutos do GitHub Actions.

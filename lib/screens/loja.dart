@@ -38,7 +38,7 @@ class TelaLoja extends StatelessWidget {
           tr('Pronto: {produto}!', {'produto': p.nomeLocal}),
           style: Tema.texto(16, cor: Colors.white),
         ),
-        backgroundColor: Tema.aguaEscura,
+        backgroundColor: Tema.turquesaEscura,
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -56,8 +56,8 @@ class TelaLoja extends StatelessWidget {
     final dicas = produtos.where((p) => p.tipo == TipoDeProduto.consumivel);
 
     return Scaffold(
-      body: FundoTermas(
-        vapor: false,
+      body: FundoDoJogo(
+        animado: false,
         child: SafeArea(
           child: Centralizado(
             child: Column(
@@ -81,7 +81,7 @@ class TelaLoja extends StatelessWidget {
                     builder: (context, _) => ListView(
                       padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
                       children: [
-                        // Clube das Termas.
+                        // Clube CapiFind.
                         Painel(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -99,10 +99,10 @@ class TelaLoja extends StatelessWidget {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          tr('Clube das Termas'),
+                                          tr('Clube CapiFind'),
                                           style: Tema.titulo(
                                             24,
-                                            cor: Tema.aguaEscura,
+                                            cor: Tema.turquesaEscura,
                                           ),
                                         ),
                                         Text(
@@ -120,12 +120,12 @@ class TelaLoja extends StatelessWidget {
                               const SizedBox(height: 12),
                               if (prog.clube)
                                 Semantics(
-                                  label: tr('Você já é do Clube das Termas'),
+                                  label: tr('Você já é do Clube CapiFind'),
                                   excludeSemantics: true,
                                   child: Text(
-                                    tr('Você já é do clube. Bom banho!'),
+                                    tr('Você já é do clube. Boa procura!'),
                                     textAlign: TextAlign.center,
-                                    style: Tema.titulo(18, cor: Tema.agua),
+                                    style: Tema.titulo(18, cor: Tema.turquesa),
                                   ),
                                 )
                               else
@@ -139,8 +139,8 @@ class TelaLoja extends StatelessWidget {
                                     subtitulo: p.periodo == 'ano'
                                         ? tr('Plano anual')
                                         : tr('Plano mensal'),
-                                    cor: Tema.agua,
-                                    corBorda: Tema.aguaEscura,
+                                    cor: Tema.turquesa,
+                                    corBorda: Tema.turquesaEscura,
                                     altura: 66,
                                     tamanhoTexto: 22,
                                     largura: double.infinity,

@@ -58,15 +58,15 @@ class _TelaVitoriaState extends State<TelaVitoria>
     final dia = widget.jogo.dia!;
     final estrelas = '★' * r.estrelas + '☆' * (3 - r.estrelas);
     final texto = [
-      tr('CapiTermas · Fase do dia {data}', {'data': dataNoIdioma(dia)}),
+      tr('CapiFind! · Fase do dia {data}', {'data': dataNoIdioma(dia)}),
       tr('{estrelas} em {tempo}', {
         'estrelas': estrelas,
         'tempo': formatarTempo(widget.tempo),
       }),
       trN(
         r.sequencia,
-        '{n} dia seguido nas termas!',
-        '{n} dias seguidos nas termas!',
+        '{n} dia seguido achando capivaras!',
+        '{n} dias seguidos achando capivaras!',
       ),
     ].join('\n');
     await Clipboard.setData(ClipboardData(text: texto));
@@ -90,7 +90,7 @@ class _TelaVitoriaState extends State<TelaVitoria>
     final total = Escopo.of(context).fases.campanha.length;
     final temProxima = !jogo.ehDiaria && jogo.fase! < total;
     return Scaffold(
-      body: FundoTermas(
+      body: FundoDoJogo(
         child: SafeArea(
           child: Centralizado(
             child: LayoutBuilder(
@@ -105,7 +105,7 @@ class _TelaVitoriaState extends State<TelaVitoria>
                         Text(
                           jogo.ehDiaria
                               ? tr('Fase do dia concluída!')
-                              : tr('Que banho!'),
+                              : tr('Achou todos!'),
                           textAlign: TextAlign.center,
                           style: Tema.titulo(38, cor: Tema.laranja).copyWith(
                             shadows: const [
@@ -164,7 +164,7 @@ class _TelaVitoriaState extends State<TelaVitoria>
                               ),
                               _Linha(
                                 icone: const Icon(
-                                  Icons.water_drop_rounded,
+                                  Icons.search_off_rounded,
                                   color: Tema.conflito,
                                 ),
                                 texto: tr('Erros'),
@@ -231,8 +231,8 @@ class _TelaVitoriaState extends State<TelaVitoria>
                             rotulo: tr('Compartilhar'),
                             texto: tr('Compartilhar'),
                             icone: Icons.ios_share_rounded,
-                            cor: Tema.agua,
-                            corBorda: Tema.aguaEscura,
+                            cor: Tema.turquesa,
+                            corBorda: Tema.turquesaEscura,
                             largura: double.infinity,
                             altura: 64,
                             aoTocar: _compartilhar,

@@ -4,7 +4,8 @@ import 'package:flutter/material.dart';
 
 import '../l10n/idioma.dart';
 
-/// Cores e estilos do CapiTermas: termas ao entardecer, madeira e vapor.
+/// Cores e estilos do CapiFind!: quintal ao entardecer, madeira e blocos
+/// coloridos onde as capivaras se escondem.
 abstract final class Tema {
   static const creme = Color(0xFFFFF4E2);
   static const pessego = Color(0xFFFFC7A1);
@@ -15,13 +16,13 @@ abstract final class Tema {
   static const tinta = Color(0xFF4A2C1D);
   static const laranja = Color(0xFFEE7B30);
   static const laranjaEscura = Color(0xFFC25A17);
-  static const agua = Color(0xFF3FA3A6);
-  static const aguaEscura = Color(0xFF2A7A7D);
+  static const turquesa = Color(0xFF3FA3A6);
+  static const turquesaEscura = Color(0xFF2A7A7D);
   static const folha = Color(0xFF5E9E3C);
   static const ouro = Color(0xFFFFC233);
   static const conflito = Color(0xFFE5484D);
 
-  /// Água das piscinas: 9 tons pastel com tom e claridade bem diferentes,
+  /// Cores das regiões: 9 tons pastel com tom e claridade bem diferentes,
   /// pensados para se distinguirem também com daltonismo (azul, areia,
   /// rosa, verde, lilás, pêssego, menta, limão e argila).
   static const piscinas = <Color>[
@@ -67,33 +68,34 @@ abstract final class Tema {
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.all(Colors.white),
       trackColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? agua : madeiraClara,
+        (s) => s.contains(WidgetState.selected) ? turquesa : madeiraClara,
       ),
     ),
   );
 }
 
-/// Fundo em degradê quente com vapor subindo devagar.
-class FundoTermas extends StatefulWidget {
-  const FundoTermas({super.key, required this.child, this.vapor = true});
+/// Fundo em degradê quente; nas telas de menu, folhinhas e confetes
+/// caindo devagar.
+class FundoDoJogo extends StatefulWidget {
+  const FundoDoJogo({super.key, required this.child, this.animado = true});
   final Widget child;
-  final bool vapor;
+  final bool animado;
 
   @override
-  State<FundoTermas> createState() => _FundoTermasState();
+  State<FundoDoJogo> createState() => _FundoDoJogoState();
 }
 
-class _FundoTermasState extends State<FundoTermas>
+class _FundoDoJogoState extends State<FundoDoJogo>
     with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 14),
+    duration: const Duration(seconds: 22),
   );
 
   @override
   void initState() {
     super.initState();
-    if (widget.vapor) _c.repeat();
+    if (widget.animado) _c.repeat();
   }
 
   @override
@@ -116,10 +118,10 @@ class _FundoTermasState extends State<FundoTermas>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (widget.vapor)
+          if (widget.animado)
             IgnorePointer(
               child: RepaintBoundary(
-                child: CustomPaint(painter: _VaporDeFundo(_c)),
+                child: CustomPaint(painter: _FolhasDeFundo(_c)),
               ),
             ),
           widget.child,
@@ -129,30 +131,52 @@ class _FundoTermasState extends State<FundoTermas>
   }
 }
 
-class _VaporDeFundo extends CustomPainter {
-  _VaporDeFundo(this.anim) : super(repaint: anim);
+/// Folhinhas e confetes nas cores das regiões, caindo e balançando.
+class _FolhasDeFundo extends CustomPainter {
+  _FolhasDeFundo(this.anim) : super(repaint: anim);
   final Animation<double> anim;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18);
-    for (var i = 0; i < 7; i++) {
-      final fase = (anim.value + i / 7) % 1.0;
+    final paint = Paint();
+    for (var i = 0; i < 9; i++) {
+      final fase = (anim.value + i / 9) % 1.0;
       final x =
-          size.width * ((i * 0.37 + 0.1) % 1.0) + sin((fase + i) * pi * 2) * 18;
-      final y = size.height * (1.05 - fase * 1.1);
-      final alfa = (sin(fase * pi) * 0.32).clamp(0.0, 1.0);
-      paint.color = Colors.white.withValues(alpha: alfa);
-      canvas.drawOval(
-        Rect.fromCenter(center: Offset(x, y), width: 90, height: 54),
-        paint,
-      );
+          size.width * ((i * 0.41 + 0.07) % 1.0) +
+          sin((fase * 3 + i) * pi) * 22;
+      final y = size.height * (fase * 1.1 - 0.05);
+      final alfa = (sin(fase * pi) * 0.3).clamp(0.0, 1.0);
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.rotate(sin((fase * 2 + i * .3) * pi) * .9);
+      if (i.isEven) {
+        // Folhinha.
+        final folha = Path()
+          ..moveTo(-9, 0)
+          ..quadraticBezierTo(-2, -8, 9, 0)
+          ..quadraticBezierTo(-2, 8, -9, 0)
+          ..close();
+        paint.color = Tema.folha.withValues(alpha: alfa);
+        canvas.drawPath(folha, paint);
+      } else {
+        // Confete arredondado.
+        paint.color = Tema.piscinas[i % Tema.piscinas.length].withValues(
+          alpha: alfa * 1.6,
+        );
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: Offset.zero, width: 10, height: 10),
+            const Radius.circular(3),
+          ),
+          paint,
+        );
+      }
+      canvas.restore();
     }
   }
 
   @override
-  bool shouldRepaint(covariant _VaporDeFundo old) => false;
+  bool shouldRepaint(covariant _FolhasDeFundo old) => false;
 }
 
 /// Botão grande, arredondado, com "degrau" embaixo (como madeira laqueada).
@@ -489,7 +513,7 @@ class LinkDeTexto extends StatelessWidget {
           texto,
           style: Tema.texto(
             13,
-            cor: Tema.aguaEscura,
+            cor: Tema.turquesaEscura,
           ).copyWith(decoration: TextDecoration.underline),
         ),
       ),

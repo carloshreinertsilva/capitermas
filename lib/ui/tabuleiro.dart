@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../core/partida.dart';
 import '../core/puzzle.dart';
 import '../core/solver.dart';
+import '../l10n/idioma.dart';
 import 'desenhos.dart';
 import 'tema.dart';
 
@@ -29,7 +30,11 @@ String rotuloDaCasa(Partida partida, int c) {
   return '$base $estado$conflito';
 }
 
-/// O tabuleiro: piscinas coloridas, capivaras, pedras e laranjas.
+/// Quanto tempo o balão "Não tem capi aqui!" fica na tela.
+const duracaoDoBalao = Duration(milliseconds: 1800);
+
+/// O tabuleiro: blocos coloridos (uma região por cor), capivaras, pedras e
+/// laranjas.
 /// Sempre quadrado e do maior tamanho que couber.
 class Tabuleiro extends StatefulWidget {
   const Tabuleiro({super.key, required this.partida, this.dica});
@@ -44,10 +49,6 @@ class Tabuleiro extends StatefulWidget {
 }
 
 class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
-  late final AnimationController _vapor = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 3200),
-  )..repeat();
   late final AnimationController _pulso = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 750),
@@ -59,6 +60,13 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     duration: const Duration(milliseconds: 600),
   );
   late int _eventoVisto = widget.partida.eventoDeErro;
+
+  /// Balãozinho "Não tem capi aqui!" perto da casa errada: aparece a cada
+  /// erro e some sozinho quando este tempo acaba.
+  late final AnimationController _balao = AnimationController(
+    vsync: this,
+    duration: duracaoDoBalao,
+  );
 
   @override
   void initState() {
@@ -81,14 +89,15 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     if (ev == _eventoVisto) return;
     _eventoVisto = ev;
     _erro.forward(from: 0);
+    _balao.forward(from: 0);
   }
 
   @override
   void dispose() {
     widget.partida.removeListener(_verErro);
-    _vapor.dispose();
     _pulso.dispose();
     _erro.dispose();
+    _balao.dispose();
     super.dispose();
   }
 
@@ -158,7 +167,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
                   child: Stack(
                     children: [
                       Positioned.fill(
-                        child: CustomPaint(painter: _AguaPintor(p)),
+                        child: CustomPaint(painter: _BlocosPintor(p)),
                       ),
                       for (var c = 0; c < p.casas; c++)
                         Positioned(
@@ -173,6 +182,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
                           child: CustomPaint(painter: _BordasPintor(p)),
                         ),
                       ),
+                      Positioned.fill(child: _balaoDeErro(casa)),
                     ],
                   ),
                 ),
@@ -181,6 +191,61 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
           ),
         );
       },
+    );
+  }
+
+  /// O balão do erro, dentro do tabuleiro e sem pegar toques.
+  Widget _balaoDeErro(double casa) {
+    // O leitor de tela recebe o aviso pelo anúncio da tela da partida.
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: AnimatedBuilder(
+          animation: _balao,
+          builder: (context, _) {
+            final c = widget.partida.casaDoErro;
+            if (c == null || !_balao.isAnimating) {
+              return const SizedBox.shrink();
+            }
+            final celula = Rect.fromLTWH(
+              p.coluna(c) * casa,
+              p.linha(c) * casa,
+              casa,
+              casa,
+            );
+            // Em cima da casa; na primeira linha não cabe, então embaixo.
+            final acima = p.linha(c) > 0;
+            final t = _balao.value;
+            final opacidade = MediaQuery.disableAnimationsOf(context)
+                ? 1.0
+                : t < .08
+                ? t / .08
+                : t > .85
+                ? (1 - t) / .15
+                : 1.0;
+            const ponta = Size(14, 8);
+            return Opacity(
+              opacity: opacidade.clamp(0.0, 1.0),
+              child: Stack(
+                children: [
+                  CustomSingleChildLayout(
+                    delegate: _LugarDoBalao(celula, acima: acima),
+                    child: const BalaoDeErro(),
+                  ),
+                  Positioned(
+                    left: celula.center.dx - ponta.width / 2,
+                    top: acima ? celula.top - ponta.height : celula.bottom,
+                    width: ponta.width,
+                    height: ponta.height,
+                    child: CustomPaint(
+                      painter: _PontaDoBalao(paraBaixo: acima),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 
@@ -218,23 +283,17 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
         ),
       if (!bloqueada && marca == vazia)
         Positioned.fill(
-          child: _OndaNaCasa(
-            key: ValueKey('onda$c'),
+          child: _FolhinhaNaCasa(
+            key: ValueKey('folha$c'),
             cor: partida.automaticas.contains(c)
-                ? const Color(0x66325F7A)
-                : const Color(0xAA325F7A),
+                ? corDaFolhinhaAutomatica
+                : corDaFolhinha,
           ),
         ),
-      if (!bloqueada && marca == capivara) ...[
+      if (!bloqueada && marca == capivara)
         Positioned.fill(
           child: _CapivaraNaCasa(key: ValueKey('capi$c'), lado: lado),
         ),
-        Positioned.fill(
-          child: IgnorePointer(
-            child: CustomPaint(painter: VaporPintor(_vapor, c)),
-          ),
-        ),
-      ],
       if (previaCapi && marca != capivara)
         Positioned.fill(
           child: Padding(
@@ -242,7 +301,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
             child: Opacity(
               opacity: .5,
               child: Image.asset(
-                'assets/capi/filhote_dormindo.webp',
+                'assets/capi/filhote.webp',
                 fit: BoxFit.contain,
               ),
             ),
@@ -250,7 +309,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
         ),
       if (previaVazia && marca != vazia)
         const Positioned.fill(
-          child: CustomPaint(painter: OndinhaPintor(cor: Tema.laranjaEscura)),
+          child: CustomPaint(painter: FolhinhaPintor(cor: Tema.laranjaEscura)),
         ),
       // Contorno dourado por cima de tudo: é para onde a dica aponta.
       if (destaque)
@@ -345,64 +404,82 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
   }
 }
 
-/// Capivara com animação curta de entrada (escala com quique).
+/// Capivara achada: sai de trás do bloco com um quique e um brilho curto
+/// de "achei!". A chave por casa faz só a capivara nova animar.
 class _CapivaraNaCasa extends StatelessWidget {
   const _CapivaraNaCasa({super.key, required this.lado});
   final double lado;
 
   @override
   Widget build(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: .2, end: 1),
-      duration: const Duration(milliseconds: 380),
-      curve: Curves.elasticOut,
-      builder: (_, s, child) => Transform.scale(scale: s, child: child),
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(
-          lado * .07,
-          lado * .1,
-          lado * .07,
-          lado * .04,
-        ),
-        child: Image.asset(
-          'assets/capi/filhote_dormindo.webp',
-          fit: BoxFit.contain,
-          filterQuality: FilterQuality.medium,
-        ),
+    final capi = Padding(
+      padding: EdgeInsets.fromLTRB(
+        lado * .1,
+        lado * .07,
+        lado * .1,
+        lado * .03,
       ),
+      child: Image.asset(
+        'assets/capi/filhote.webp',
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+      ),
+    );
+    if (MediaQuery.disableAnimationsOf(context)) return capi;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      builder: (_, t, child) {
+        // Sobe de baixo (como quem estava escondido) com quique.
+        final e = Curves.elasticOut.transform((t / .75).clamp(0.0, 1.0));
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            IgnorePointer(child: CustomPaint(painter: AcheiPintor(t))),
+            Transform.translate(
+              offset: Offset(0, (1 - e) * lado * .25),
+              child: Transform.scale(scale: .2 + .8 * e, child: child),
+            ),
+          ],
+        );
+      },
+      child: capi,
     );
   }
 }
 
-/// Onda (marca de vazia) com entrada curta: cresce com um leve quique e
-/// aparece aos poucos. A chave por casa faz só a onda nova animar; as que já
-/// estavam no tabuleiro não repetem a animação a cada reconstrução.
-class _OndaNaCasa extends StatelessWidget {
-  const _OndaNaCasa({super.key, required this.cor});
+/// Folhinha (marca de vazia) com entrada curta: cresce com um leve quique e
+/// aparece aos poucos. A chave por casa faz só a folhinha nova animar; as
+/// que já estavam no tabuleiro não repetem a animação a cada reconstrução.
+class _FolhinhaNaCasa extends StatelessWidget {
+  const _FolhinhaNaCasa({super.key, required this.cor});
   final Color cor;
 
   @override
   Widget build(BuildContext context) {
-    final onda = CustomPaint(painter: OndinhaPintor(cor: cor));
-    if (MediaQuery.disableAnimationsOf(context)) return onda;
+    final folha = CustomPaint(painter: FolhinhaPintor(cor: cor));
+    if (MediaQuery.disableAnimationsOf(context)) return folha;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 200),
+      duration: const Duration(milliseconds: 220),
       builder: (_, t, child) => Opacity(
         opacity: Curves.easeOut.transform(t),
-        child: Transform.scale(
-          scale: .5 + .5 * Curves.easeOutBack.transform(t),
-          child: child,
+        child: Transform.rotate(
+          angle: (1 - t) * -.5,
+          child: Transform.scale(
+            scale: .5 + .5 * Curves.easeOutBack.transform(t),
+            child: child,
+          ),
         ),
       ),
-      child: onda,
+      child: folha,
     );
   }
 }
 
-/// Água: cada casa pintada com a cor da sua piscina, num degradê suave.
-class _AguaPintor extends CustomPainter {
-  _AguaPintor(this.p);
+/// Blocos: cada casa pintada com a cor da sua região, num degradê suave.
+class _BlocosPintor extends CustomPainter {
+  _BlocosPintor(this.p);
   final Puzzle p;
 
   @override
@@ -429,10 +506,10 @@ class _AguaPintor extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _AguaPintor old) => old.p != p;
+  bool shouldRepaint(covariant _BlocosPintor old) => old.p != p;
 }
 
-/// Linhas finas dentro da mesma piscina e bordas grossas entre piscinas.
+/// Linhas finas dentro da mesma cor e bordas grossas entre cores.
 class _BordasPintor extends CustomPainter {
   _BordasPintor(this.p);
   final Puzzle p;
@@ -478,4 +555,102 @@ class _BordasPintor extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BordasPintor old) => old.p != p;
+}
+
+/// O balãozinho do erro: "Não tem capi aqui!".
+class BalaoDeErro extends StatelessWidget {
+  const BalaoDeErro({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(10, 7, 12, 7),
+      decoration: BoxDecoration(
+        color: Tema.madeiraEscura,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Tema.creme, width: 2),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x55000000),
+            offset: Offset(0, 3),
+            blurRadius: 6,
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.search_off_rounded, color: Tema.ouro, size: 20),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              tr('Não tem capi aqui!'),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Tema.titulo(16, cor: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Põe o balão em cima (ou embaixo) da casa, centrado nela e sem sair do
+/// tabuleiro.
+class _LugarDoBalao extends SingleChildLayoutDelegate {
+  _LugarDoBalao(this.celula, {required this.acima});
+  final Rect celula;
+  final bool acima;
+
+  static const _margem = 4.0;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      BoxConstraints.loose(
+        Size(max(0, constraints.maxWidth - _margem * 2), constraints.maxHeight),
+      );
+
+  @override
+  Offset getPositionForChild(Size size, Size filho) {
+    final x = (celula.center.dx - filho.width / 2)
+        .clamp(_margem, max(_margem, size.width - filho.width - _margem))
+        .toDouble();
+    final y = acima ? celula.top - filho.height - 6 : celula.bottom + 6;
+    return Offset(
+      x,
+      y
+          .clamp(_margem, max(_margem, size.height - filho.height - _margem))
+          .toDouble(),
+    );
+  }
+
+  @override
+  bool shouldRelayout(covariant _LugarDoBalao old) =>
+      old.celula != celula || old.acima != acima;
+}
+
+/// Pontinha do balão, apontando para a casa.
+class _PontaDoBalao extends CustomPainter {
+  _PontaDoBalao({required this.paraBaixo});
+  final bool paraBaixo;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final path = paraBaixo
+        ? (Path()
+            ..moveTo(0, 0)
+            ..lineTo(s.width, 0)
+            ..lineTo(s.width / 2, s.height)
+            ..close())
+        : (Path()
+            ..moveTo(0, s.height)
+            ..lineTo(s.width, s.height)
+            ..lineTo(s.width / 2, 0)
+            ..close());
+    canvas.drawPath(path, Paint()..color = Tema.madeiraEscura);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PontaDoBalao old) => old.paraBaixo != paraBaixo;
 }

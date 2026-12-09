@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Manifesto de privacidade do app (exigido pela App Store desde 2024).
-     O CapiTermas não rastreia, não coleta dados e só usa uma API "com
+     O CapiFind! não rastreia, não coleta dados e só usa uma API "com
      motivo declarado": o UserDefaults, onde shared_preferences guarda o
      progresso no próprio aparelho (motivo CA92.1). Os plugins
      (shared_preferences, url_launcher) e o Flutter trazem os seus
