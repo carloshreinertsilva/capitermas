@@ -147,7 +147,7 @@ class _CapiTermasAppState extends State<CapiTermasApp>
     return Escopo(
       servicos: servicos,
       child: MaterialApp(
-        title: 'CapiTermas',
+        title: 'CapiFind!',
         debugShowCheckedModeBanner: false,
         navigatorKey: servicos.navegador,
         theme: Tema.dados,

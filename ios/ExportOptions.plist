@@ -16,7 +16,7 @@
 	<string>Apple Distribution</string>
 	<key>provisioningProfiles</key>
 	<dict>
-		<key>com.capitermas.app</key>
+		<key>com.capifind.app</key>
 		<string>CapiTermas CI</string>
 	</dict>
 	<key>teamID</key>

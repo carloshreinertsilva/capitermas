@@ -1,9 +1,9 @@
 # AdMob: o que criar no console e onde pôr os IDs
 
-Os anúncios do CapiTermas são de verdade desde a versão 0.2.0 (Google
+Os anúncios do CapiFind! são de verdade desde a versão 0.2.0 (Google
 Mobile Ads, mesma conta AdMob do CapiBlocks, editor
 `ca-app-pub-2477171262502738`). O código está pronto; **faltam os IDs do
-CapiTermas**, que só existem depois de criar o app no AdMob. Até lá:
+CapiFind!**, que só existem depois de criar o app no AdMob. Até lá:
 
 - depuração (e compilações com `--dart-define=ADMOB_TESTE=true`) usam os
   blocos de teste do Google ("Test Ad");
@@ -41,14 +41,14 @@ https://admob.google.com, com a conta da CHS CONSULTORIA LTDA.
 
 1. **Apps → Adicionar app → Android**. Se ainda não estiver na Play Store
    (produção), responda que **não foi publicado**; o vínculo com a loja é
-   feito depois. Nome: `CapiTermas`.
+   feito depois. Nome: `CapiFind!`.
 2. No app Android, **Blocos de anúncios → Adicionar**:
-   - **Premiado** (com recompensa), nome sugerido `CapiTermas Android -
-     Premiado (dica e gota)`. Recompensa: `1` `dica` (o valor do console não
+   - **Premiado** (com recompensa), nome sugerido `CapiFind Android -
+     Premiado (dica e lupa)`. Recompensa: `1` `dica` (o valor do console não
      é usado pelo jogo; quem decide o prêmio é o app).
-   - **Intersticial**, nome sugerido `CapiTermas Android - Entre fases`.
-3. Repita para **iOS** (app `CapiTermas`, ainda não publicado na App
-   Store): `CapiTermas iOS - Premiado (dica e gota)` e `CapiTermas iOS -
+   - **Intersticial**, nome sugerido `CapiFind Android - Entre fases`.
+3. Repita para **iOS** (app `CapiFind!`, ainda não publicado na App
+   Store): `CapiFind iOS - Premiado (dica e lupa)` e `CapiFind iOS -
    Entre fases`.
 4. Mande para o Claude (ou troque você mesmo nos arquivos da tabela):
    - os 2 IDs de app (`ca-app-pub-2477171262502738~0000000000`);
@@ -65,7 +65,7 @@ onde a lei exige, e **nenhum anúncio é pedido antes da resposta**. Nas
 configurações do jogo aparece **"Opções de privacidade"** quando o UMP diz
 que o jogador precisa poder mudar a escolha.
 
-Em **Privacidade e mensagens**, para os dois apps do CapiTermas:
+Em **Privacidade e mensagens**, para os dois apps do CapiFind!:
 
 1. **GDPR (Europa, Reino Unido, Suíça)**: crie e publique a mensagem.
    Política de privacidade: `https://capitermas.vercel.app/privacidade`.
@@ -96,8 +96,8 @@ google.com, pub-2477171262502738, DIRECT, f08c47fec0942fa0
 
 ## 4. Depois que o app estiver nas lojas
 
-Em **Apps → CapiTermas → Configurações do app**, vincule cada app à sua
-loja (`com.capitermas.app`). O AdMob revisa o app; até terminar, os
+Em **Apps → CapiFind! → Configurações do app**, vincule cada app à sua
+loja (`com.capifind.app`). O AdMob revisa o app; até terminar, os
 anúncios ficam limitados.
 
 ## Como o app usa os anúncios (resumo técnico)
@@ -114,4 +114,4 @@ anúncios ficam limitados.
 - Público de 13+ (não é app infantil): `maxAdContentRating: PG`, como no
   CapiBlocks; sem `tagForChildDirectedTreatment`.
 - Web (site de demonstração): sem AdMob. Nenhum intersticial; "Ver anúncio"
-  vira "Ganhar 1 dica" / "Continuar (+1 gota)", sem vídeo.
+  vira "Ganhar 1 dica" / "Continuar (+1 lupa)", sem vídeo.

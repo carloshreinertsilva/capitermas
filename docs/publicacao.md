@@ -1,10 +1,10 @@
 # Publicação: o primeiro envio ao TestFlight e ao teste interno da Play
 
 Passo a passo do que o Carlos precisa fazer **à mão**, em ordem, para o
-CapiTermas chegar ao TestFlight (iPhone) e ao teste interno da Google Play.
+CapiFind! chegar ao TestFlight (iPhone) e ao teste interno da Google Play.
 Depois do primeiro envio, os workflows do GitHub fazem o resto.
 
-O projeto já está pronto para isso: identificador `com.capitermas.app` no
+O projeto já está pronto para isso: identificador `com.capifind.app` no
 Android e no iOS, assinatura do Android lendo a chave de envio, assinatura
 do iOS feita pelo próprio workflow, ícones, abertura, páginas de
 privacidade e termos, e os textos das lojas em `docs/loja/`.
@@ -56,8 +56,8 @@ Actions → New repository secret**.
 developer.apple.com → **Certificates, IDs & Profiles → Identifiers → +** →
 **App IDs** → **App**:
 
-- Description: `CapiTermas`
-- Bundle ID: **Explicit**, `com.capitermas.app`
+- Description: `CapiFind`
+- Bundle ID: **Explicit**, `com.capifind.app`
 - Capabilities: não marque nada (o app não usa nenhuma).
 
 (O workflow também registra o identificador sozinho se ele não existir,
@@ -68,12 +68,11 @@ mas o App Store Connect só deixa criar o app depois que ele existe.)
 App Store Connect → **Apps → + → Novo app**:
 
 - Plataforma: **iOS**
-- Nome: `CapiTermas: Lógica e Capivara` (o nome precisa ser único na App
-  Store; se estiver ocupado, `CapiTermas` ou outro dos textos de
-  `docs/loja/app-store.md`)
+- Nome: `CapiFind!` (o nome precisa ser único na App Store; se estiver
+  ocupado, use o nome com o subtítulo, como em `docs/loja/app-store.md`)
 - Idioma principal: **Português (Brasil)**
-- ID do pacote: `com.capitermas.app`
-- SKU: `capitermas-ios`
+- ID do pacote: `com.capifind.app`
+- SKU: `capifind-ios`
 - Acesso: completo
 
 Não precisa preencher a ficha da loja para o TestFlight interno. Para
@@ -83,7 +82,7 @@ deixar adiantado, use `docs/loja/app-store.md` e `docs/loja/formularios.md`.
 
 GitHub → **Actions → iOS: TestFlight → Run workflow** (branch `main`).
 Leva uns 20 a 30 minutos. O número do build é o número da execução do
-workflow; a versão (`0.1.0`) vem do `pubspec.yaml`.
+workflow; a versão (por exemplo `0.2.0`) vem do `pubspec.yaml`.
 
 Depois que a Apple processar o build (de 10 a 30 minutos, chega um
 e-mail): App Store Connect → o app → **TestFlight → Testes internos → +**,
@@ -144,7 +143,7 @@ keyPassword=<senha>
 
 Play Console → **Criar app**:
 
-- Nome: `CapiTermas: Lógica e Capivara`
+- Nome: `CapiFind! Puzzle de Tabuleiro`
 - Idioma padrão: **Português (Brasil) – pt-BR**
 - **Jogo**, **Gratuito**
 - Aceite as declarações.
@@ -182,7 +181,7 @@ Cloud. **Dá para usar a mesma do CapiBlocks** (play-publicador):
 
 1. Play Console → **Usuários e permissões** → a conta de serviço (o e-mail
    `...@...iam.gserviceaccount.com`) → **Permissões do app → Adicionar
-   app → CapiTermas**, com: ver informações do app, lançar em faixas de
+   app → CapiFind!**, com: ver informações do app, lançar em faixas de
    teste, lançar em produção, gerenciar versões de teste.
 2. Secret `PLAY_SERVICE_ACCOUNT_JSON` = o conteúdo inteiro do arquivo JSON
    da chave da conta de serviço. Se você não tem mais o arquivo: Google
@@ -220,7 +219,7 @@ e o da Play podem ser secrets da organização, compartilhados; os
 
 ## 4. O que NÃO pode mudar depois do primeiro envio
 
-- **O identificador `com.capitermas.app`** (`applicationId` no Android,
+- **O identificador `com.capifind.app`** (`applicationId` no Android,
   bundle id no iOS). Outro identificador é outro app para as lojas.
 - **A chave de envio do Android** (`capitermas-upload.jks` e a senha). Se
   ela se perder, a troca só sai pelo suporte do Google e demora. Guarde
@@ -230,7 +229,7 @@ e o da Play podem ser secrets da organização, compartilhados; os
 - **Os números de versão só sobem**: o número depois do `+` no
   `pubspec.yaml` (Android) a cada envio, e o build do iOS (é o número da
   execução do workflow, que já só cresce). Um número usado não volta.
-- **SKU da App Store** (`capitermas-ios`) e o **time da Apple**
+- **SKU da App Store** (`capifind-ios`) e o **time da Apple**
   (`AJJKP7NQYU`): não mudam.
 - Quando forem criados, **os IDs dos produtos e das assinaturas**
   (`clube_mensal`, `clube_anual`, `sem_anuncios`, `dicas_5`, `dicas_20` em

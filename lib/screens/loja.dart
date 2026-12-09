@@ -87,7 +87,7 @@ class _TelaLojaState extends State<TelaLoja> {
         _avisar(
           context,
           tr('Pronto: {produto}!', {'produto': p.nomeLocal}),
-          cor: Tema.aguaEscura,
+          cor: Tema.turquesaEscura,
         );
       case ResultadoCompra.cancelada:
         // O próprio jogador desistiu: nada a avisar.
@@ -114,8 +114,8 @@ class _TelaLojaState extends State<TelaLoja> {
     final loja = s.loja;
 
     return Scaffold(
-      body: FundoTermas(
-        vapor: false,
+      body: FundoDoJogo(
+        animado: false,
         child: SafeArea(
           child: Centralizado(
             child: Column(
@@ -157,7 +157,7 @@ class _TelaLojaState extends State<TelaLoja> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
       children: [
-        // Clube das Termas.
+        // Clube CapiFind.
         Painel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -171,8 +171,8 @@ class _TelaLojaState extends State<TelaLoja> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          tr('Clube das Termas'),
-                          style: Tema.titulo(24, cor: Tema.aguaEscura),
+                          tr('Clube CapiFind'),
+                          style: Tema.titulo(24, cor: Tema.turquesaEscura),
                         ),
                         Text(
                           tr(
@@ -189,12 +189,12 @@ class _TelaLojaState extends State<TelaLoja> {
               const SizedBox(height: 12),
               if (prog.clube)
                 Semantics(
-                  label: tr('Você já é do Clube das Termas'),
+                  label: tr('Você já é do Clube CapiFind'),
                   excludeSemantics: true,
                   child: Text(
-                    tr('Você já é do clube. Bom banho!'),
+                    tr('Você já é do clube. Boa procura!'),
                     textAlign: TextAlign.center,
-                    style: Tema.titulo(18, cor: Tema.agua),
+                    style: Tema.titulo(18, cor: Tema.turquesa),
                   ),
                 )
               else
@@ -314,8 +314,8 @@ class _BotaoDeAssinatura extends StatelessWidget {
       subtitulo: produto.periodo == 'ano'
           ? tr('Plano anual')
           : tr('Plano mensal'),
-      cor: Tema.agua,
-      corBorda: Tema.aguaEscura,
+      cor: Tema.turquesa,
+      corBorda: Tema.turquesaEscura,
       altura: 66,
       tamanhoTexto: 22,
       largura: double.infinity,

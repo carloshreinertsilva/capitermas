@@ -77,10 +77,10 @@ class Bloco {
 }
 
 const blocos = <Bloco>[
-  Bloco('Primeiros banhos', 'Grade 5×5', 1, 6),
-  Bloco('Águas mornas', 'Grade 6×6', 7, 14),
+  Bloco('Quintal', 'Grade 5×5', 1, 6),
+  Bloco('Jardim', 'Grade 6×6', 7, 14),
   Bloco('Pedras no caminho', 'Aparecem as pedras', 15, 26),
-  Bloco('Laranjas flutuantes', 'Aparecem as laranjas', 27, 36),
-  Bloco('Termas grandes', 'Grade 8×8', 37, 48),
-  Bloco('Fonte fervente', 'Grade 9×9', 49, 60),
+  Bloco('Pomar', 'Aparecem as laranjas', 27, 36),
+  Bloco('Bosque', 'Grade 8×8', 37, 48),
+  Bloco('Labirinto', 'Grade 9×9', 49, 60),
 ];

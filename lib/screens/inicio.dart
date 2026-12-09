@@ -23,7 +23,7 @@ class _TelaInicioState extends State<TelaInicio>
     with SingleTickerProviderStateMixin {
   late final AnimationController _boia = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2600),
+    duration: const Duration(milliseconds: 4200),
   )..repeat();
 
   @override
@@ -40,7 +40,7 @@ class _TelaInicioState extends State<TelaInicio>
     final s = Escopo.of(context);
     final prog = s.progresso;
     return Scaffold(
-      body: FundoTermas(
+      body: FundoDoJogo(
         child: SafeArea(
           child: ListenableBuilder(
             listenable: prog,
@@ -89,8 +89,8 @@ class _TelaInicioState extends State<TelaInicio>
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text(
-                                'CapiTermas',
-                                style: Tema.titulo(52, cor: Tema.laranja)
+                                'CapiFind!',
+                                style: Tema.titulo(54, cor: Tema.laranja)
                                     .copyWith(
                                       shadows: const [
                                         Shadow(
@@ -101,27 +101,20 @@ class _TelaInicioState extends State<TelaInicio>
                                     ),
                               ),
                               Text(
-                                tr('Uma capivara por banho'),
-                                style: Tema.texto(16, cor: Tema.madeira),
+                                tr('Encontre o capi'),
+                                style: Tema.texto(
+                                  18,
+                                  cor: Tema.madeira,
+                                  peso: FontWeight.w600,
+                                ),
                               ),
                               SizedBox(height: c.maxHeight * .03),
-                              AnimatedBuilder(
-                                animation: _boia,
-                                builder: (_, child) => Transform.translate(
-                                  offset: Offset(
-                                    0,
-                                    sin(_boia.value * pi * 2) * 5,
-                                  ),
-                                  child: child,
+                              Semantics(
+                                label: tr(
+                                  'Capivara espiando atrás dos blocos coloridos',
                                 ),
-                                child: Semantics(
-                                  label: tr('Capivara relaxando nas termas'),
-                                  image: true,
-                                  child: Image.asset(
-                                    'assets/capi/feliz_caramelo.webp',
-                                    height: img,
-                                  ),
-                                ),
+                                image: true,
+                                child: _CapiEspiando(anim: _boia, altura: img),
                               ),
                             ],
                           );
@@ -169,8 +162,8 @@ class _TelaInicioState extends State<TelaInicio>
                                         )
                                       : tr('Uma fase nova todo dia')),
                             icone: Icons.wb_twilight_rounded,
-                            cor: Tema.agua,
-                            corBorda: Tema.aguaEscura,
+                            cor: Tema.turquesa,
+                            corBorda: Tema.turquesaEscura,
                             altura: 70,
                             largura: double.infinity,
                             aoTocar: () => _ir(const TelaDiaria()),
@@ -217,4 +210,163 @@ class _TelaInicioState extends State<TelaInicio>
       ),
     );
   }
+}
+
+/// Arte da tela inicial: a capivara espia por trás de um pedaço de
+/// tabuleiro (blocos coloridos com moldura de madeira), e uma lupa ao lado.
+class _CapiEspiando extends StatelessWidget {
+  const _CapiEspiando({required this.anim, required this.altura});
+  final Animation<double> anim;
+  final double altura;
+
+  @override
+  Widget build(BuildContext context) {
+    final a = altura;
+    return SizedBox(
+      width: a * 1.25,
+      height: a,
+      child: AnimatedBuilder(
+        animation: anim,
+        builder: (_, _) {
+          // Sobe para espiar, para um instante, abaixa um pouco e volta.
+          final t = anim.value;
+          final espia = (sin(t * pi * 2) * .5 + .5);
+          final y = a * (.16 - espia * .1);
+          return Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: a * .2,
+                top: y,
+                child: Transform.rotate(
+                  angle: sin(t * pi * 4) * .03,
+                  child: Image.asset(
+                    'assets/capi/feliz_caramelo.webp',
+                    height: a * .78,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: a * .42,
+                child: const CustomPaint(painter: _MuroDeBlocos()),
+              ),
+              Positioned(
+                right: -a * .02,
+                top: a * .14,
+                child: Transform.rotate(
+                  angle: -.35 + sin(t * pi * 2 + 1) * .08,
+                  child: SizedBox.square(
+                    dimension: a * .34,
+                    child: const CustomPaint(painter: LupaPintor(1)),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Pedaço de tabuleiro: 2 × 5 blocos em 4 cores, com uma folhinha.
+class _MuroDeBlocos extends CustomPainter {
+  const _MuroDeBlocos();
+
+  static const _regioes = [
+    [0, 0, 1, 2, 2],
+    [3, 1, 1, 1, 2],
+  ];
+  static const _cores = [0, 1, 2, 3];
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final moldura = s.height * .08;
+    final fora = RRect.fromRectAndRadius(
+      Offset.zero & s,
+      Radius.circular(moldura * 2.2),
+    );
+    canvas.drawRRect(
+      fora.shift(const Offset(0, 5)),
+      Paint()..color = const Color(0x40000000),
+    );
+    canvas.drawRRect(
+      fora,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Tema.madeiraClara, Tema.madeira, Tema.madeiraEscura],
+        ).createShader(Offset.zero & s),
+    );
+    final dentro = Rect.fromLTWH(
+      moldura,
+      moldura,
+      s.width - moldura * 2,
+      s.height - moldura * 2,
+    );
+    final cw = dentro.width / 5, ch = dentro.height / 2;
+    canvas.save();
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(dentro, Radius.circular(moldura * .8)),
+    );
+    for (var l = 0; l < 2; l++) {
+      for (var c = 0; c < 5; c++) {
+        final r = Rect.fromLTWH(
+          dentro.left + c * cw,
+          dentro.top + l * ch,
+          cw + .5,
+          ch + .5,
+        );
+        final cor = Tema.piscinas[_cores[_regioes[l][c]]];
+        canvas.drawRect(
+          r,
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color.lerp(cor, Colors.white, .18)!, cor],
+            ).createShader(r),
+        );
+      }
+    }
+    final grossa = Paint()
+      ..color = Tema.madeiraEscura
+      ..strokeWidth = max(3.0, cw * .07)
+      ..strokeCap = StrokeCap.round;
+    final fina = Paint()
+      ..color = Colors.white.withValues(alpha: .55)
+      ..strokeWidth = 1;
+    for (var l = 0; l < 2; l++) {
+      for (var c = 0; c < 5; c++) {
+        final x = dentro.left + (c + 1) * cw, y = dentro.top + (l + 1) * ch;
+        if (c < 4) {
+          canvas.drawLine(
+            Offset(x, dentro.top + l * ch),
+            Offset(x, dentro.top + (l + 1) * ch),
+            _regioes[l][c] == _regioes[l][c + 1] ? fina : grossa,
+          );
+        }
+        if (l < 1) {
+          canvas.drawLine(
+            Offset(dentro.left + c * cw, y),
+            Offset(x, y),
+            _regioes[l][c] == _regioes[l + 1][c] ? fina : grossa,
+          );
+        }
+      }
+    }
+    // Folhinha de "já olhei aqui" num bloco de baixo.
+    canvas.save();
+    canvas.translate(dentro.left + 3 * cw, dentro.top + ch);
+    const FolhinhaPintor().paint(canvas, Size(cw, ch));
+    canvas.restore();
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _MuroDeBlocos old) => false;
 }

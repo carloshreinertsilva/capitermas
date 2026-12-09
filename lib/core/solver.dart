@@ -103,13 +103,13 @@ class Passo {
   final List<int> colocar;
   final List<int> eliminar;
 
-  /// Casas que explicam o passo (a linha, a piscina, a laranja...).
+  /// Casas que explicam o passo (a linha, a cor, a laranja...).
   final List<int> destaque;
 }
 
 class _Unidade {
   _Unidade(this.tipo, this.indice, this.casas);
-  final String tipo; // 'linha', 'coluna', 'piscina'
+  final String tipo; // 'linha', 'coluna', 'piscina' (região de uma cor)
   final int indice;
   final List<int> casas;
 
@@ -195,7 +195,7 @@ class Logica {
   /// O próximo passo lógico a partir de [st], ou null se travou.
   /// [nivelMax] limita as técnicas usadas.
   Passo? proximoPasso(List<int> st, {int nivelMax = 3}) {
-    // Nível 1: só sobrou uma casa na linha, coluna ou piscina.
+    // Nível 1: só sobrou uma casa na linha, coluna ou cor.
     for (final u in unidades) {
       if (_temCapi(st, u)) continue;
       final cand = _cand(st, u);
@@ -204,7 +204,7 @@ class Logica {
           nivel: 1,
           texto: switch (u.tipo) {
             'piscina' => textoTr(
-              'Nesta piscina só sobrou uma casa livre: a capivara fica ali.',
+              'A cor {cor} só tem uma casa livre: a capivara está aqui.',
             ),
             'linha' => textoTr(
               'Na linha {n} só sobrou uma casa livre: a capivara fica ali.',
@@ -213,7 +213,10 @@ class Logica {
               'Na coluna {n} só sobrou uma casa livre: a capivara fica ali.',
             ),
           },
-          args: {'n': u.numero},
+          args: {
+            'n': u.numero,
+            if (u.tipo == 'piscina') 'cor': nomeDaCor(u.indice),
+          },
           colocar: cand,
           destaque: u.casas,
         );
@@ -258,7 +261,7 @@ class Logica {
     }
     if (nivelMax < 2) return null;
 
-    // Nível 2: piscina presa numa linha/coluna, e o contrário.
+    // Nível 2: cor presa numa linha/coluna, e o contrário.
     for (final reg in piscinas) {
       if (_temCapi(st, reg)) continue;
       final cand = _cand(st, reg);
@@ -277,16 +280,16 @@ class Logica {
           nivel: 2,
           texto: u.ehLinha
               ? textoTr(
-                  'As casas livres desta piscina estão todas na linha {n}. '
-                  'A capivara da linha {n} é dela, então o resto da linha '
-                  '{n} fica vazio.',
+                  'As casas livres da cor {cor} estão todas na linha {n}. '
+                  'A capivara da linha {n} é dessa cor, então o resto da '
+                  'linha {n} fica vazio.',
                 )
               : textoTr(
-                  'As casas livres desta piscina estão todas na coluna {n}. '
-                  'A capivara da coluna {n} é dela, então o resto da coluna '
-                  '{n} fica vazio.',
+                  'As casas livres da cor {cor} estão todas na coluna {n}. '
+                  'A capivara da coluna {n} é dessa cor, então o resto da '
+                  'coluna {n} fica vazio.',
                 ),
-          args: {'n': u.numero},
+          args: {'n': u.numero, 'cor': nomeDaCor(reg.indice)},
           eliminar: fora,
           destaque: cand,
         );
@@ -306,21 +309,21 @@ class Logica {
         nivel: 2,
         texto: u.ehLinha
             ? textoTr(
-                'As casas livres da linha {n} estão todas na mesma piscina. '
-                'A capivara dessa piscina fica na linha {n}, então o resto '
-                'da piscina fica vazio.',
+                'As casas livres da linha {n} são todas da cor {cor}. A '
+                'capivara da cor {cor} está na linha {n}, então o resto da '
+                'cor {cor} fica vazio.',
               )
             : textoTr(
-                'As casas livres da coluna {n} estão todas na mesma piscina. '
-                'A capivara dessa piscina fica na coluna {n}, então o resto '
-                'da piscina fica vazio.',
+                'As casas livres da coluna {n} são todas da cor {cor}. A '
+                'capivara da cor {cor} está na coluna {n}, então o resto da '
+                'cor {cor} fica vazio.',
               ),
-        args: {'n': u.numero},
+        args: {'n': u.numero, 'cor': nomeDaCor(regs.first)},
         eliminar: fora,
         destaque: cand,
       );
     }
-    // Nível 2: duas piscinas presas nas mesmas duas linhas/colunas.
+    // Nível 2: duas cores presas nas mesmas duas linhas/colunas.
     for (final porLinha in [true, false]) {
       final abertas = [
         for (final r in piscinas)
@@ -345,15 +348,19 @@ class Logica {
             nivel: 2,
             texto: porLinha
                 ? textoTr(
-                    'Estas duas piscinas só cabem nas mesmas duas linhas. '
-                    'As duas capivaras dessas linhas são delas: o resto '
-                    'fica vazio.',
+                    'As cores {cor} e {cor2} só cabem nas mesmas duas '
+                    'linhas. As duas capivaras dessas linhas são delas: o '
+                    'resto fica vazio.',
                   )
                 : textoTr(
-                    'Estas duas piscinas só cabem nas mesmas duas colunas. '
-                    'As duas capivaras dessas colunas são delas: o resto '
-                    'fica vazio.',
+                    'As cores {cor} e {cor2} só cabem nas mesmas duas '
+                    'colunas. As duas capivaras dessas colunas são delas: o '
+                    'resto fica vazio.',
                   ),
+            args: {
+              'cor': nomeDaCor(abertas[a].indice),
+              'cor2': nomeDaCor(abertas[b].indice),
+            },
             eliminar: fora,
             destaque: [...ca, ...cb],
           );
@@ -363,7 +370,7 @@ class Logica {
     if (nivelMax < 3) return null;
 
     // Nível 3: "e se a capivara ficasse aqui?" – se isso deixa alguma
-    // linha, coluna, piscina ou laranja sem saída, a casa fica vazia.
+    // linha, coluna, cor ou laranja sem saída, a casa fica vazia.
     for (var c = 0; c < p.casas; c++) {
       if (st[c] != desconhecida) continue;
       final teste = List.of(st);
@@ -375,12 +382,13 @@ class Logica {
         'sem lugar possível. Então esta casa fica vazia.',
       );
       var numero = 0;
+      var cor = '';
       var destaque = <int>[];
       for (final u in unidades) {
         if (!_temCapi(teste, u) && _cand(teste, u).isEmpty) {
           texto = switch (u.tipo) {
             'piscina' => textoTr(
-              'Se uma capivara ficasse nesta casa, uma piscina ficaria sem '
+              'Se uma capivara ficasse nesta casa, a cor {cor} ficaria sem '
               'lugar possível. Então esta casa fica vazia.',
             ),
             'linha' => textoTr(
@@ -393,6 +401,7 @@ class Logica {
             ),
           };
           numero = u.numero;
+          cor = nomeDaCor(u.indice);
           destaque = _cand(st, u);
           break;
         }
@@ -407,7 +416,7 @@ class Logica {
       return Passo(
         nivel: 3,
         texto: texto,
-        args: {'n': numero},
+        args: {'n': numero, 'cor': cor},
         eliminar: [c],
         destaque: destaque,
       );

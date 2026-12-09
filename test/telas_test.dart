@@ -2,11 +2,15 @@ import 'dart:io';
 
 import 'package:capi_termas/core/partida.dart';
 import 'package:capi_termas/main.dart';
+import 'package:capi_termas/screens/jogo.dart';
+import 'package:capi_termas/ui/desenhos.dart';
+import 'package:capi_termas/ui/tabuleiro.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:capi_termas/services/anuncios.dart';
 import 'package:capi_termas/services/loja.dart';
 import 'package:capi_termas/services/progresso.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,10 +56,18 @@ void main() {
     ) async {
       final s = await montar(tester, tela);
       await tocar(tester, 'Jogar · Fase 1');
-      // Cartão das regras na primeira fase.
-      expect(find.text('Bem-vindo às termas!'), findsOneWidget);
+      // Cartões das regras na primeira fase: o objetivo e os dois toques.
+      expect(find.text('Cadê as capivaras?'), findsOneWidget);
       await tocar(tester, find.text('Entendi!'));
-      expect(find.text('Bem-vindo às termas!'), findsNothing);
+      expect(find.text('Cadê as capivaras?'), findsNothing);
+      Finder noCartao(String t) =>
+          find.descendant(of: find.byType(Dialog), matching: find.text(t));
+      expect(noCartao('1 toque: aqui não tem capi'), findsOneWidget);
+      await tocar(tester, find.text('Entendi!'));
+      expect(noCartao('2 toques: achei o capi!'), findsOneWidget);
+      await tocar(tester, find.text('Entendi!'));
+      expect(find.text('Entendi!'), findsNothing);
+      expect(s.progresso.viuTutorial('regras'), isTrue);
 
       // O tabuleiro cabe inteiro, é quadrado e fica centralizado.
       final a = tester.getRect(find.bySemanticsLabel('casa L1 C1 livre'));
@@ -70,8 +82,8 @@ void main() {
       );
       expect(((a.left + b.right) / 2 - tela.width / 2).abs(), lessThan(1));
 
-      // Gotas cheias na barra de cima.
-      expect(find.bySemanticsLabel('gotas 3 de 3'), findsOneWidget);
+      // Lupas inteiras na barra de cima.
+      expect(find.bySemanticsLabel('lupas 3 de 3'), findsOneWidget);
 
       // Toque duplo (na casa certa da linha 1): livre → vazia → capivara;
       // um desfazer volta a livre.
@@ -81,7 +93,7 @@ void main() {
       expect(find.bySemanticsLabel('casa L1 C3 capivara'), findsOneWidget);
       await tocar(tester, 'Desfazer', quadros: 1);
       expect(find.bySemanticsLabel('casa L1 C3 livre'), findsOneWidget);
-      expect(find.bySemanticsLabel('gotas 3 de 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('lupas 3 de 3'), findsOneWidget);
 
       // Dica: aparece o cartão e "Aplicar" funciona.
       await tocar(tester, 'Dica, 3 em estoque', quadros: 3);
@@ -104,7 +116,7 @@ void main() {
       for (var i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.text('Que banho!'), findsOneWidget);
+      expect(find.text('Achou todos!'), findsOneWidget);
       expect(s.progresso.fases[1]!.estrelas, 2);
       expect(s.progresso.laranjas, 20);
       expect(find.bySemanticsLabel('Próxima fase'), findsOneWidget);
@@ -121,8 +133,8 @@ void main() {
   ) async {
     await montar(tester, const Size(360, 640));
     for (final (botao, titulo) in [
-      ('Fases', 'Primeiros banhos'),
-      ('Loja', 'Clube das Termas'),
+      ('Fases', 'Quintal'),
+      ('Loja', 'Clube CapiFind'),
       ('Configurações', 'Marcar automático'),
     ]) {
       await tocar(tester, botao);
@@ -162,7 +174,7 @@ void main() {
     expect(find.bySemanticsLabel('$casa vazia'), findsOneWidget);
   }
 
-  testWidgets('errar 3 vezes → água esfriou → continuar com anúncio', (
+  testWidgets('errar 3 vezes → acabaram as lupas → continuar com anúncio', (
     tester,
   ) async {
     final s = await montar(tester, const Size(360, 640));
@@ -174,23 +186,23 @@ void main() {
     expect(find.bySemanticsLabel('casa L1 C3 capivara'), findsOneWidget);
 
     await errar(tester, 'casa L1 C1');
-    expect(find.bySemanticsLabel('gotas 2 de 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('lupas 2 de 3'), findsOneWidget);
     await errar(tester, 'casa L1 C2');
-    expect(find.bySemanticsLabel('gotas 1 de 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('lupas 1 de 3'), findsOneWidget);
     await errar(tester, 'casa L1 C4');
-    expect(find.bySemanticsLabel('gotas 0 de 3'), findsOneWidget);
-    expect(find.text('A água esfriou!'), findsOneWidget);
+    expect(find.bySemanticsLabel('lupas 0 de 3'), findsOneWidget);
+    expect(find.text('Acabaram as lupas!'), findsOneWidget);
     expect(find.bySemanticsLabel('Recomeçar a fase'), findsOneWidget);
 
-    await tocar(tester, 'Ver anúncio e continuar (+1 gota)');
+    await tocar(tester, 'Ver anúncio e continuar (+1 lupa)');
     expect(find.text('Anúncio (simulado)'), findsOneWidget);
-    expect(find.text('Assista até o fim para ganhar 1 gota.'), findsOneWidget);
+    expect(find.text('Assista até o fim para ganhar 1 lupa.'), findsOneWidget);
     for (var i = 0; i < 35; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tocar(tester, 'Fechar anúncio');
-    expect(find.text('A água esfriou!'), findsNothing);
-    expect(find.bySemanticsLabel('gotas 1 de 3'), findsOneWidget);
+    expect(find.text('Acabaram as lupas!'), findsNothing);
+    expect(find.bySemanticsLabel('lupas 1 de 3'), findsOneWidget);
     // O tabuleiro ficou como estava.
     expect(find.bySemanticsLabel('casa L1 C3 capivara'), findsOneWidget);
     for (final c in ['C1', 'C2', 'C4']) {
@@ -200,7 +212,7 @@ void main() {
     await tocar(tester, 'casa L2 C1 livre', quadros: 1);
     expect(find.bySemanticsLabel('casa L2 C1 vazia'), findsOneWidget);
     // Passada a janela do toque duplo (relógio de verdade), outro toque
-    // tira a onda em vez de pôr capivara.
+    // tira a folhinha em vez de pôr capivara.
     await tester.runAsync(
       () => Future<void>.delayed(
         janelaDoToqueDuplo + const Duration(milliseconds: 100),
@@ -208,7 +220,7 @@ void main() {
     );
     await tocar(tester, 'casa L2 C1 vazia', quadros: 1);
     expect(find.bySemanticsLabel('casa L2 C1 livre'), findsOneWidget);
-    expect(find.bySemanticsLabel('gotas 1 de 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('lupas 1 de 3'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 
@@ -223,20 +235,183 @@ void main() {
     for (final c in ['C1', 'C2', 'C4']) {
       await errar(tester, 'casa L1 $c');
     }
-    expect(find.text('A água esfriou!'), findsOneWidget);
-    expect(find.bySemanticsLabel('Continuar (+1 gota)'), findsOneWidget);
-    await tocar(tester, 'Continuar (+1 gota)');
+    expect(find.text('Acabaram as lupas!'), findsOneWidget);
+    expect(find.bySemanticsLabel('Continuar (+1 lupa)'), findsOneWidget);
+    await tocar(tester, 'Continuar (+1 lupa)');
     expect(find.text('Anúncio (simulado)'), findsNothing);
-    expect(find.bySemanticsLabel('gotas 1 de 3'), findsOneWidget);
+    expect(find.bySemanticsLabel('lupas 1 de 3'), findsOneWidget);
 
     // Mais um erro trava de novo; desta vez, recomeçar.
     await errar(tester, 'casa L1 C5');
-    expect(find.text('A água esfriou!'), findsOneWidget);
+    expect(find.text('Acabaram as lupas!'), findsOneWidget);
     await tocar(tester, 'Recomeçar a fase');
-    expect(find.text('A água esfriou!'), findsNothing);
-    expect(find.bySemanticsLabel('gotas 3 de 3'), findsOneWidget);
+    expect(find.text('Acabaram as lupas!'), findsNothing);
+    expect(find.bySemanticsLabel('lupas 3 de 3'), findsOneWidget);
     expect(find.bySemanticsLabel('casa L1 C1 livre'), findsOneWidget);
     expect(find.bySemanticsLabel('Tempo 0:00'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('tutorial dos toques: a casa de exemplo responde ao jogador', (
+    tester,
+  ) async {
+    await montar(tester, const Size(360, 640));
+    await tocar(tester, 'Jogar · Fase 1');
+    await tocar(tester, find.text('Entendi!'));
+    // 1 toque: folhinha; outro toque tira.
+    expect(find.byType(DemoDoToque), findsOneWidget);
+    await tester.tap(find.byType(DemoDoToque));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('folha')), findsOneWidget);
+    await tester.runAsync(
+      () => Future<void>.delayed(
+        janelaDoToqueDuplo + const Duration(milliseconds: 50),
+      ),
+    );
+    await tester.tap(find.byType(DemoDoToque));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('folha')), findsNothing);
+    await tocar(tester, find.text('Entendi!'));
+    // 2 toques rápidos: a capivara aparece.
+    await tester.tap(find.byType(DemoDoToque));
+    await tester.pump(const Duration(milliseconds: 40));
+    await tester.tap(find.byType(DemoDoToque));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byKey(const ValueKey('capi')), findsOneWidget);
+    await tocar(tester, find.text('Entendi!'));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  test('legenda dos toques: só nas primeiras fases', () {
+    for (final f in [1, 2, 3]) {
+      expect(mostrarLegendaDosToques(fase: f, concluidas: 40), isTrue);
+    }
+    expect(mostrarLegendaDosToques(fase: 4, concluidas: 0), isFalse);
+    expect(mostrarLegendaDosToques(fase: 30, concluidas: 29), isFalse);
+    // Fase do dia: depende de quantas fases o jogador já fez.
+    expect(mostrarLegendaDosToques(concluidas: 0), isTrue);
+    expect(mostrarLegendaDosToques(concluidas: 3), isFalse);
+  });
+
+  testWidgets('legenda dos toques aparece na fase 2 e some na fase 4', (
+    tester,
+  ) async {
+    final s = await montar(tester, const Size(360, 640));
+    s.progresso.marcarTutorial('regras');
+    for (var f = 1; f <= 3; f++) {
+      s.progresso.registrarFase(f, const Duration(seconds: 30), 0, erros: 0);
+    }
+    await tester.pump();
+    await tocar(tester, 'Fases');
+    await tocar(tester, RegExp(r'^Fase 2,'));
+    expect(find.text('1 toque: aqui não tem capi'), findsOneWidget);
+    expect(find.text('2 toques: achei o capi!'), findsOneWidget);
+    expect(find.byType(IconeDoToque), findsNWidgets(2));
+    // Pôr uma capivara não tira a legenda.
+    await tocar(tester, 'Voltar');
+    await tocar(tester, RegExp(r'^Fase 4,'));
+    expect(find.text('1 toque: aqui não tem capi'), findsNothing);
+    expect(
+      find.text('Uma capivara por linha, coluna e cor, sem encostar.'),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('erro: balão perto da casa, sem cobrir os botões, e anúncio', (
+    tester,
+  ) async {
+    final anuncios = <Object?>[];
+    tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler<Object?>(
+      SystemChannels.accessibility,
+      (msg) async {
+        anuncios.add(msg);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger
+          .setMockDecodedMessageHandler<Object?>(
+            SystemChannels.accessibility,
+            null,
+          ),
+    );
+    final s = await montar(tester, const Size(360, 640));
+    s.progresso.marcarTutorial('regras');
+    await tocar(tester, 'Jogar · Fase 1');
+    // Linha 3, coluna 1: não é a capivara da fase 1.
+    await tocar(tester, 'casa L3 C1 livre', quadros: 1);
+    await tocar(tester, 'casa L3 C1 vazia', quadros: 2);
+    final balao = find.text('Não tem capi aqui!');
+    expect(balao, findsOneWidget);
+    expect(find.byType(SnackBar), findsNothing);
+    // Perto da casa errada e dentro do tabuleiro.
+    final casa = tester.getRect(find.bySemanticsLabel('casa L3 C1 vazia'));
+    final r = tester.getRect(find.byType(BalaoDeErro));
+    final canto = tester.getRect(find.bySemanticsLabel('casa L1 C1 livre'));
+    final fim = tester.getRect(find.bySemanticsLabel('casa L5 C5 livre'));
+    expect(r.bottom, lessThanOrEqualTo(casa.top));
+    expect(casa.top - r.bottom, lessThan(20));
+    expect(r.left, greaterThanOrEqualTo(canto.left));
+    expect(r.right, lessThanOrEqualTo(fim.right));
+    expect(r.top, greaterThanOrEqualTo(canto.top));
+    // Não bloqueia toques: a casa embaixo do balão continua respondendo.
+    final debaixo = tester.getRect(find.bySemanticsLabel('casa L2 C1 livre'));
+    expect(r.overlaps(debaixo), isTrue);
+    await tester.tapAt(r.center);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(
+      find.bySemanticsLabel(RegExp(r'^casa L2 C[12] vazia')),
+      findsOneWidget,
+    );
+    // O leitor de tela ouviu o aviso.
+    expect(anuncios.toString(), contains('Não tem capi aqui!'));
+    // Some sozinho.
+    await tester.pump(duracaoDoBalao);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(balao, findsNothing);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('erro na primeira linha: o balão fica embaixo da casa', (
+    tester,
+  ) async {
+    final s = await montar(tester, const Size(360, 640));
+    s.progresso.marcarTutorial('regras');
+    await tocar(tester, 'Jogar · Fase 1');
+    await tocar(tester, 'casa L1 C1 livre', quadros: 1);
+    await tocar(tester, 'casa L1 C1 vazia', quadros: 2);
+    final casa = tester.getRect(find.bySemanticsLabel('casa L1 C1 vazia'));
+    final r = tester.getRect(find.byType(BalaoDeErro));
+    expect(r.top, greaterThanOrEqualTo(casa.bottom));
+    expect(r.left, greaterThanOrEqualTo(casa.left - 1));
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('sem animações, o balão aparece inteiro e também some', (
+    tester,
+  ) async {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final s = await montar(tester, const Size(360, 640));
+    s.progresso.marcarTutorial('regras');
+    await tocar(tester, 'Jogar · Fase 1');
+    await tocar(tester, 'casa L3 C1 livre', quadros: 1);
+    await tocar(tester, 'casa L3 C1 vazia', quadros: 1);
+    final opacidade = tester.widget<Opacity>(
+      find
+          .ancestor(
+            of: find.byType(BalaoDeErro),
+            matching: find.byType(Opacity),
+          )
+          .first,
+    );
+    expect(opacidade.opacity, 1);
+    await tester.pump(duracaoDoBalao);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(BalaoDeErro), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 }

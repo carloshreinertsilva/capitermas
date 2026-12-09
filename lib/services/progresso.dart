@@ -102,7 +102,7 @@ class Progresso extends ChangeNotifier {
   bool som = true;
   bool semAnuncios = false;
 
-  /// Até quando o Clube das Termas vale sem conferir de novo com a loja
+  /// Até quando o Clube CapiFind vale sem conferir de novo com a loja
   /// (null = não é do clube). A loja renova este prazo sempre que confirma
   /// a assinatura ativa (veja docs/compras.md).
   DateTime? clubeAte;
@@ -111,7 +111,7 @@ class Progresso extends ChangeNotifier {
   /// a mesma compra nunca dar dicas duas vezes.
   final List<String> comprasEntregues = [];
 
-  /// Membro do Clube das Termas agora.
+  /// Membro do Clube CapiFind agora.
   bool get clube {
     final ate = clubeAte;
     return ate != null && relogio().isBefore(ate);

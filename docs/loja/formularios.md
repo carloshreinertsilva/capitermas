@@ -1,4 +1,4 @@
-# Formulários das lojas — CapiTermas
+# Formulários das lojas — CapiFind!
 
 Respostas sugeridas para os questionários da Play Console e do App Store
 Connect, baseadas no que o app faz **desde a versão 0.2.0**: anúncios do
@@ -39,7 +39,7 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 - E-mail: `contato@chstech.dev.br`
 - Categoria: **Jogo**
 - Violência, sangue, medo, sexo/nudez, linguagem ofensiva, drogas/álcool/tabaco: **Não** em todas.
-- Jogos de azar ou simulação de apostas: **Não** (gotas e dicas são do próprio quebra-cabeça; nada é sorteado).
+- Jogos de azar ou simulação de apostas: **Não** (lupas e dicas são do próprio quebra-cabeça; nada é sorteado).
 - Os usuários interagem ou trocam conteúdo entre si? **Não**.
 - Compartilha a localização do usuário? **Não**.
 - Permite comprar produtos digitais? **Sim** (refaça o questionário na versão 0.2.0 se ele foi respondido com "Não").
@@ -112,11 +112,11 @@ cada envio.
 ### Informações para a revisão
 
 - Login: **não é necessário**.
-- Notas sugeridas (em inglês): "CapiTermas is a logic puzzle. No account
+- Notas sugeridas (em inglês): "CapiFind! is a logic puzzle. No account
   is needed. Ads (Google AdMob) appear only as optional rewarded videos
   (for a hint or to continue) and occasionally between levels after level
   6. In-app purchases: No ads (non-consumable), hint packs (consumable) and
-  the Hot Springs Club subscription (monthly/yearly). Restore purchases is
+  the CapiFind Club subscription (monthly/yearly). Restore purchases is
   in the shop and in Settings."
 - Contato: Carlos, `contato@chstech.dev.br`.
 

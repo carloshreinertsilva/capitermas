@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 ///   (`com.google.android.gms.ads.APPLICATION_ID`);
 /// * iPhone: `ios/Runner/Info.plist` (`GADApplicationIdentifier`).
 ///
-/// Enquanto o app do CapiTermas não existir no AdMob, esses dois usam o ID
+/// Enquanto o app do CapiFind! não existir no AdMob, esses dois usam o ID
 /// de app de **teste** do Google (um ID inválido fecha o app ao abrir) e os
 /// blocos de produção abaixo são marcadores `TODO_...`. Antes de publicar,
 /// rode `dart run tool/verificar_ids.dart`: ele falha enquanto sobrar

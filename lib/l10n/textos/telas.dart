@@ -29,8 +29,9 @@ const Map<String, String> enTelas = {
   'domingo': 'Sunday',
 
   // Início (screens/inicio.dart).
-  'Uma capivara por banho': 'One capybara per bath',
-  'Capivara relaxando nas termas': 'Capybara relaxing in the hot springs',
+  'Encontre o capi': 'Find the capy',
+  'Capivara espiando atrás dos blocos coloridos':
+      'Capybara peeking out from behind colorful blocks',
   'Jogar · Todas as fases concluídas': 'Play · All levels complete',
   'Jogar · Fase {n}': 'Play · Level {n}',
   'Jogar · Fases': 'Play · Levels',
@@ -50,10 +51,11 @@ const Map<String, String> enTelas = {
   'Fase {fase}, liberada': 'Level {fase}, unlocked',
   'Fase {fase}, bloqueada': 'Level {fase}, locked',
   'Conclua a fase {n} para avançar.': 'Finish level {n} to move on.',
-  'Primeiros banhos': 'First dips',
-  'Águas mornas': 'Warm waters',
-  'Termas grandes': 'Big hot springs',
-  'Fonte fervente': 'Boiling spring',
+  'Quintal': 'Backyard',
+  'Jardim': 'Garden',
+  'Pomar': 'Orchard',
+  'Bosque': 'Woods',
+  'Labirinto': 'Maze',
   'Grade 5×5': '5×5 grid',
   'Grade 6×6': '6×6 grid',
   'Grade 8×8': '8×8 grid',
@@ -72,17 +74,17 @@ const Map<String, String> enTelas = {
   'Últimos 7 dias': 'Last 7 days',
   'Clube': 'Club',
   'Fase do dia {data}': 'Daily Puzzle {data}',
-  'só para o Clube das Termas': 'Hot Springs Club only',
+  'só para o Clube CapiFind': 'CapiFind Club only',
 
   // Vitória (screens/vitoria.dart).
-  'CapiTermas · Fase do dia {data}': 'CapiTermas · Daily Puzzle {data}',
+  'CapiFind! · Fase do dia {data}': 'CapiFind! · Daily Puzzle {data}',
   '{estrelas} em {tempo}': '{estrelas} in {tempo}',
-  '{n} dia seguido nas termas!': '{n}-day streak at the hot springs!',
-  '{n} dias seguidos nas termas!': '{n}-day streak at the hot springs!',
+  '{n} dia seguido achando capivaras!': '{n}-day capy-finding streak!',
+  '{n} dias seguidos achando capivaras!': '{n}-day capy-finding streak!',
   'Texto copiado! É só colar onde quiser.':
       'Copied! Paste it wherever you like.',
   'Fase do dia concluída!': 'Daily Puzzle complete!',
-  'Que banho!': 'What a soak!',
+  'Achou todos!': 'Found them all!',
   'Fase {n} concluída': 'Level {n} complete',
   'Capivara comemorando': 'Capybara celebrating',
   'Tempo': 'Time',
@@ -99,9 +101,11 @@ const Map<String, String> enTelas = {
   // Configurações (screens/configuracoes.dart).
   'Configurações': 'Settings',
   'Como jogar': 'How to play',
-  'Ponha uma capivara em cada linha, em cada coluna e em cada piscina '
-          'colorida.':
-      'Place one capybara in every row, every column and every colored pool.',
+  'As capivaras estão escondidas nos blocos coloridos. Cada cor esconde '
+          'uma capivara só, e tem também uma em cada linha e em cada coluna.':
+      'The capybaras are hiding in the colorful blocks. Each color hides '
+      'just one capybara, and there’s also one in every row and every '
+      'column.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Capybaras can’t touch each other, not even diagonally.',
   'Pedra: ali não cabe capivara.': 'Rock: no capybara fits there.',
@@ -109,32 +113,39 @@ const Map<String, String> enTelas = {
           'ocupa a casa.':
       'Orange: the number counts the capybaras in the 8 squares around it. '
       'The orange takes up its square.',
-  'Um toque numa casa marca uma ondinha (sem capivara); outro toque tira. '
-          'Dois toques rápidos põem a capivara. Arraste o dedo para marcar '
-          'várias ondinhas.':
-      'Tap a square once to mark a ripple (no capybara); tap again to '
-      'remove it. Double-tap quickly to place a capybara. Drag your finger '
-      'to mark lots of ripples.',
-  'Você tem 3 gotas de água quente: capivara na casa errada não fica, a '
-          'casa ganha ondinha e você perde uma gota. Sem gotas, dá para '
-          'continuar com um anúncio ou recomeçar.':
-      'You have 3 drops of hot water: a capybara on the wrong square won’t '
-      'stay, the square gets a ripple and you lose a drop. Out of drops, '
-      'you can continue by watching an ad or start over.',
+  'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
+          'para tirar.':
+      'One tap: no capy here. The square gets a leaf; tap again to remove '
+      'it.',
+  'Dois toques rápidos: achei o capi! A capivara aparece na casa.':
+      'Quick double tap: found the capy! The capybara shows up on the '
+      'square.',
+  'Arraste o dedo para deixar folhinhas em várias casas.':
+      'Drag your finger to leave leaves on several squares.',
+  'Com leitor de tela: ativar a casa deixa ou tira a folhinha, e a ação de '
+          'toque longo põe a capivara.':
+      'With a screen reader: activating a square leaves or removes a leaf, '
+      'and the long-press action places a capybara.',
+  'Você tem 3 lupas: capivara na casa errada não fica, a casa ganha '
+          'folhinha e você perde uma lupa. Sem lupas, dá para continuar com '
+          'um anúncio ou recomeçar.':
+      'You have 3 magnifiers: a capybara on the wrong square won’t stay, the '
+      'square gets a leaf and you lose a magnifier. Out of magnifiers, you '
+      'can continue by watching an ad or start over.',
   'Estrelas: 3 sem erros nem dicas, 2 com um só erro ou dica, 1 com mais '
           'que isso.':
       'Stars: 3 with no mistakes or hints, 2 with just one mistake or hint, '
       '1 with more than that.',
   'Fechar como jogar': 'Close how to play',
   'Marcar automático': 'Auto-mark',
-  'Ao pôr uma capivara, as casas que ela descarta ganham ondinha.':
-      'When you place a capybara, the squares it rules out get a ripple.',
+  'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
+      'When you place a capybara, the squares it rules out get a leaf.',
   'Som': 'Sound',
   'Efeitos sonoros do jogo.': 'Game sound effects.',
   'Restaurar compras': 'Restore purchases',
   'Termos de Uso': 'Terms of Use',
   'Política de Privacidade': 'Privacy Policy',
-  'CapiTermas · versão {versao}': 'CapiTermas · version {versao}',
+  'CapiFind! · versão {versao}': 'CapiFind! · version {versao}',
   'Opções de privacidade': 'Privacy options',
   '{titulo} ligado': '{titulo} on',
   '{titulo} desligado': '{titulo} off',
@@ -170,8 +181,9 @@ const Map<String, String> esTelas = {
   'domingo': 'domingo',
 
   // Início (screens/inicio.dart).
-  'Uma capivara por banho': 'Una capibara por baño',
-  'Capivara relaxando nas termas': 'Capibara relajándose en las aguas termales',
+  'Encontre o capi': 'Encuentra al capi',
+  'Capivara espiando atrás dos blocos coloridos':
+      'Capibara asomándose detrás de bloques de colores',
   'Jogar · Todas as fases concluídas': 'Jugar · Todos los niveles completos',
   'Jogar · Fase {n}': 'Jugar · Nivel {n}',
   'Jogar · Fases': 'Jugar · Niveles',
@@ -191,10 +203,11 @@ const Map<String, String> esTelas = {
   'Fase {fase}, liberada': 'Nivel {fase}, desbloqueado',
   'Fase {fase}, bloqueada': 'Nivel {fase}, bloqueado',
   'Conclua a fase {n} para avançar.': 'Completa el nivel {n} para avanzar.',
-  'Primeiros banhos': 'Primeros baños',
-  'Águas mornas': 'Aguas tibias',
-  'Termas grandes': 'Grandes aguas termales',
-  'Fonte fervente': 'Fuente hirviente',
+  'Quintal': 'Patio',
+  'Jardim': 'Jardín',
+  'Pomar': 'Huerto',
+  'Bosque': 'Bosque',
+  'Labirinto': 'Laberinto',
   'Grade 5×5': 'Tablero 5×5',
   'Grade 6×6': 'Tablero 6×6',
   'Grade 8×8': 'Tablero 8×8',
@@ -213,17 +226,19 @@ const Map<String, String> esTelas = {
   'Últimos 7 dias': 'Últimos 7 días',
   'Clube': 'Club',
   'Fase do dia {data}': 'Nivel del día {data}',
-  'só para o Clube das Termas': 'solo para el Club de Aguas Termales',
+  'só para o Clube CapiFind': 'solo para el Club CapiFind',
 
   // Vitória (screens/vitoria.dart).
-  'CapiTermas · Fase do dia {data}': 'CapiTermas · Nivel del día {data}',
+  'CapiFind! · Fase do dia {data}': 'CapiFind! · Nivel del día {data}',
   '{estrelas} em {tempo}': '{estrelas} en {tempo}',
-  '{n} dia seguido nas termas!': '¡{n} día seguido en las aguas termales!',
-  '{n} dias seguidos nas termas!': '¡{n} días seguidos en las aguas termales!',
+  '{n} dia seguido achando capivaras!':
+      '¡{n} día seguido encontrando capibaras!',
+  '{n} dias seguidos achando capivaras!':
+      '¡{n} días seguidos encontrando capibaras!',
   'Texto copiado! É só colar onde quiser.':
       '¡Texto copiado! Pégalo donde quieras.',
   'Fase do dia concluída!': '¡Nivel del día completado!',
-  'Que banho!': '¡Qué baño!',
+  'Achou todos!': '¡Los encontraste!',
   'Fase {n} concluída': 'Nivel {n} completado',
   'Capivara comemorando': 'Capibara celebrando',
   'Tempo': 'Tiempo',
@@ -240,10 +255,11 @@ const Map<String, String> esTelas = {
   // Configurações (screens/configuracoes.dart).
   'Configurações': 'Ajustes',
   'Como jogar': 'Cómo jugar',
-  'Ponha uma capivara em cada linha, em cada coluna e em cada piscina '
-          'colorida.':
-      'Pon una capibara en cada fila, en cada columna y en cada piscina de '
-      'color.',
+  'As capivaras estão escondidas nos blocos coloridos. Cada cor esconde '
+          'uma capivara só, e tem também uma em cada linha e em cada coluna.':
+      'Las capibaras están escondidas en los bloques de colores. Cada color '
+      'esconde una sola capibara, y también hay una en cada fila y en cada '
+      'columna.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Las capibaras no pueden tocarse, ni siquiera en diagonal.',
   'Pedra: ali não cabe capivara.': 'Piedra: ahí no cabe una capibara.',
@@ -251,32 +267,39 @@ const Map<String, String> esTelas = {
           'ocupa a casa.':
       'Naranja: el número cuenta las capibaras en las 8 casillas a su '
       'alrededor. La naranja ocupa su casilla.',
-  'Um toque numa casa marca uma ondinha (sem capivara); outro toque tira. '
-          'Dois toques rápidos põem a capivara. Arraste o dedo para marcar '
-          'várias ondinhas.':
-      'Un toque en una casilla marca una ondita (sin capibara); otro toque '
-      'la quita. Dos toques rápidos ponen la capibara. Arrastra el dedo '
-      'para marcar varias onditas.',
-  'Você tem 3 gotas de água quente: capivara na casa errada não fica, a '
-          'casa ganha ondinha e você perde uma gota. Sem gotas, dá para '
-          'continuar com um anúncio ou recomeçar.':
-      'Tienes 3 gotas de agua caliente: una capibara en la casilla '
-      'equivocada no se queda, la casilla recibe una ondita y pierdes una '
-      'gota. Sin gotas, puedes seguir viendo un anuncio o empezar de nuevo.',
+  'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
+          'para tirar.':
+      'Un toque: aquí no hay capi. La casilla recibe una hojita; vuelve a '
+      'tocarla para quitarla.',
+  'Dois toques rápidos: achei o capi! A capivara aparece na casa.':
+      'Doble toque rápido: ¡encontré al capi! La capibara aparece en la '
+      'casilla.',
+  'Arraste o dedo para deixar folhinhas em várias casas.':
+      'Arrastra el dedo para dejar hojitas en varias casillas.',
+  'Com leitor de tela: ativar a casa deixa ou tira a folhinha, e a ação de '
+          'toque longo põe a capivara.':
+      'Con lector de pantalla: activar una casilla deja o quita la hojita, y '
+      'la acción de mantener pulsado pone la capibara.',
+  'Você tem 3 lupas: capivara na casa errada não fica, a casa ganha '
+          'folhinha e você perde uma lupa. Sem lupas, dá para continuar com '
+          'um anúncio ou recomeçar.':
+      'Tienes 3 lupas: una capibara en la casilla equivocada no se queda, la '
+      'casilla recibe una hojita y pierdes una lupa. Sin lupas, puedes '
+      'seguir viendo un anuncio o empezar de nuevo.',
   'Estrelas: 3 sem erros nem dicas, 2 com um só erro ou dica, 1 com mais '
           'que isso.':
       'Estrellas: 3 sin errores ni pistas, 2 con un solo error o pista, 1 '
       'con más que eso.',
   'Fechar como jogar': 'Cerrar cómo jugar',
   'Marcar automático': 'Marcado automático',
-  'Ao pôr uma capivara, as casas que ela descarta ganham ondinha.':
-      'Al poner una capibara, las casillas que descarta reciben una ondita.',
+  'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
+      'Al poner una capibara, las casillas que descarta reciben una hojita.',
   'Som': 'Sonido',
   'Efeitos sonoros do jogo.': 'Efectos de sonido del juego.',
   'Restaurar compras': 'Restaurar compras',
   'Termos de Uso': 'Términos de uso',
   'Política de Privacidade': 'Política de privacidad',
-  'CapiTermas · versão {versao}': 'CapiTermas · versión {versao}',
+  'CapiFind! · versão {versao}': 'CapiFind! · versión {versao}',
   'Opções de privacidade': 'Opciones de privacidad',
   '{titulo} ligado': '{titulo} activado',
   '{titulo} desligado': '{titulo} desactivado',

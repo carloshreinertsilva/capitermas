@@ -1,18 +1,20 @@
-# Ficha da App Store — CapiTermas
+# Ficha da App Store — CapiFind!
 
 > Textos para o App Store Connect (**App → Informações do app** e a página
 > da versão). Limites contados caractere por caractere; as palavras-chave
 > também ficam abaixo de 100 *bytes* (acentos contam 2), por segurança.
 > Idioma principal: **Português (Brasil)**. Acrescente **Inglês (EUA)**,
 > **Espanhol (México)** e **Espanhol (Espanha)**: o mesmo texto em espanhol
-> serve para os dois (é um espanhol neutro).
+> serve para os dois (é um espanhol neutro). O nome na loja é só
+> "CapiFind!"; o subtítulo diz o que o jogo é (puzzle de lógica, não
+> "objetos escondidos").
 
 ## Dados gerais
 
 | Campo | Valor |
 |---|---|
-| Bundle ID | `com.capitermas.app` |
-| SKU sugerido | `capitermas-ios` |
+| Bundle ID | `com.capifind.app` |
+| SKU sugerido | `capifind-ios` (se o app antigo já foi criado no App Store Connect, o SKU dele, `capitermas-ios`, não serve para o novo) |
 | Categoria principal | **Jogos**, subcategoria **Quebra-cabeça** (Puzzle); secundária: **Casual** |
 | Direitos de conteúdo | Não contém conteúdo de terceiros |
 | Classificação etária | 4+ (respostas em `docs/loja/formularios.md`) |
@@ -27,170 +29,173 @@
 
 ## Português (Brasil)
 
-**Nome** (29/30)
+**Nome** (9/30)
 ```text
-CapiTermas: Lógica e Capivara
+CapiFind!
 ```
 
-**Subtítulo** (24/30)
+**Subtítulo** (29/30)
 ```text
-Quebra-cabeça nas termas
+Puzzle de lógica no tabuleiro
 ```
 
-**Texto promocional** (124/170)
+**Texto promocional** (118/170)
 ```text
-Relaxe nas termas com as capivaras! 60 fases de lógica, uma fase nova todo dia e dicas que explicam o porquê de cada jogada.
+Encontre o capi! 60 fases de lógica no tabuleiro, uma fase nova todo dia e dicas que explicam o porquê de cada jogada.
 ```
 
-**Palavras-chave** (89/100 caracteres, 93 bytes; separadas por vírgula, sem espaço)
+**Palavras-chave** (89/100 caracteres, 95 bytes; separadas por vírgula, sem espaço)
 ```text
-quebra-cabeça,lógica,capivara,puzzle,raciocínio,desafio,cérebro,piscina,relaxante,offline
+quebra-cabeça,lógica,capivara,puzzle,tabuleiro,raciocínio,desafio,cérebro,dedução,offline
 ```
 
-**Descrição** (1408/4000)
+**Descrição** (1424/4000)
 ```text
-Bem-vindo às termas das capivaras! No CapiTermas, cada fase é um tabuleiro dividido em piscinas termais coloridas, e a sua missão é acomodar as capivaras para um banho tranquilo.
+As capivaras se esconderam no tabuleiro! No CapiFind!, cada fase é um puzzle de lógica: um tabuleiro de blocos coloridos com capivaras escondidas, e a sua missão é descobrir onde cada uma está só pensando.
 
 COMO SE JOGA
-• Uma capivara em cada linha, em cada coluna e em cada piscina.
-• Capivaras não se encostam, nem na diagonal: cada uma quer o seu espaço.
-• Pedras ocupam a casa: ali nenhuma capivara entra.
+• Tem uma capivara em cada linha, em cada coluna e em cada cor: cada cor esconde uma capivara só.
+• Capivaras não se encostam, nem na diagonal.
+• Pedras ocupam a casa: ali não tem capivara.
 • Laranjas trazem um número: quantas capivaras estão nas casas em volta.
+• 1 toque deixa uma folhinha (aqui não tem capi); 2 toques rápidos acham o capi!
 
 SÓ LÓGICA, NADA DE CHUTE
-Toda fase tem uma única solução, e dá para chegar a ela só pensando. Nenhuma fase exige adivinhar: se você empacar, existe sempre uma dedução esperando para ser encontrada.
+Toda fase tem uma única solução, e dá para chegar a ela só com dedução. Se você empacar, existe sempre um próximo passo lógico esperando para ser encontrado.
 
 DICAS QUE ENSINAM
-Travou? A dica não entrega a resposta de bandeja: ela mostra a próxima casa certa e explica o raciocínio, para você aprender o truque e usar nas próximas fases.
+Travou? A dica não entrega a resposta de bandeja: ela destaca as casas que importam e explica o raciocínio, para você aprender o truque e usar nas próximas fases.
 
-3 GOTAS DE ÁGUA QUENTE
-Cada fase começa com 3 gotas. Colocou uma capivara onde não devia? Gasta uma gota. Jogue com calma e tente terminar sem perder nenhuma.
+3 LUPAS POR FASE
+Procurou a capivara onde ela não está? Aparece "Não tem capi aqui!" e você perde uma lupa. Pense com calma e tente terminar sem perder nenhuma.
 
 60 FASES E UMA FASE DO DIA
 A campanha tem 60 fases que vão apresentando aos poucos tabuleiros maiores, pedras e laranjas. E todo dia tem uma fase nova para manter a cabeça afiada.
 
-PARA RELAXAR
-Visual quentinho, vapor subindo das piscinas e capivaras fofas. Jogue no seu ritmo, sem relógio e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
+NO SEU RITMO
+Cores alegres e capivaras fofas. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
 
-Pegue a toalha e venha pensar com calma nas termas!
+Encontre o capi!
 ```
 
 **Novidades desta versão** (110/4000)
 ```text
-Primeira versão do CapiTermas! 60 fases de lógica nas termas, a fase do dia e dicas que explicam o raciocínio.
+Primeira versão do CapiFind! 60 fases de lógica no tabuleiro, a fase do dia e dicas que explicam o raciocínio.
 ```
 
 ## Inglês (EUA)
 
-**Nome** (26/30)
+**Nome** (9/30)
 ```text
-CapiTermas: Capybara Logic
+CapiFind!
 ```
 
-**Subtítulo** (24/30)
+**Subtítulo** (25/30)
 ```text
-Hot spring logic puzzles
+Logic puzzle on the board
 ```
 
-**Texto promocional** (137/170)
+**Texto promocional** (120/170)
 ```text
-Relax at the hot springs with the capybaras! 60 logic puzzles, a new daily puzzle and hints that explain the reasoning behind every move.
+Find the capy! 60 logic puzzles on the board, a new daily puzzle and hints that explain the reasoning behind every move.
 ```
 
-**Palavras-chave** (85/100 caracteres, 85 bytes; separadas por vírgula, sem espaço)
+**Palavras-chave** (82/100 caracteres, 82 bytes; separadas por vírgula, sem espaço)
 ```text
-puzzle,logic,capybara,brain,deduction,grid,daily,relaxing,offline,cozy,mind,challenge
+puzzle,logic,capybara,board,brain,deduction,grid,daily,offline,cozy,mind,challenge
 ```
 
-**Descrição** (1413/4000)
+**Descrição** (1437/4000)
 ```text
-Welcome to the capybara hot springs! In CapiTermas, every puzzle is a board split into colorful thermal pools, and your job is to seat the capybaras for a peaceful soak.
+The capybaras are hiding on the board! In CapiFind!, every level is a logic puzzle: a board of colorful blocks with hidden capybaras, and your job is to work out where each one is just by thinking.
 
 HOW TO PLAY
-• One capybara in every row, every column and every pool.
-• Capybaras never touch, not even diagonally: each one wants its own space.
-• Stones fill a square: no capybara can sit there.
+• There is one capybara in every row, every column and every color: each color hides just one capybara.
+• Capybaras never touch, not even diagonally.
+• Rocks fill a square: no capybara there.
 • Oranges show a number: how many capybaras are in the squares around them.
+• One tap leaves a leaf (no capy here); a quick double tap finds the capy!
 
 PURE LOGIC, NO GUESSING
-Every puzzle has exactly one solution, and you can always reach it just by thinking. No puzzle makes you guess: when you are stuck, there is always a deduction waiting to be found.
+Every puzzle has exactly one solution, and you can always reach it by deduction alone. When you are stuck, there is always a next logical step waiting to be found.
 
 HINTS THAT TEACH
-Stuck? A hint does not just hand you the answer: it shows the next right square and explains the reasoning, so you learn the trick and use it in later puzzles.
+Stuck? A hint does not just hand you the answer: it highlights the squares that matter and explains the reasoning, so you learn the trick and use it in later levels.
 
-3 HOT WATER DROPS
-Each puzzle starts with 3 drops. Put a capybara where it does not belong? You lose a drop. Take your time and try to finish without losing any.
+3 MAGNIFIERS PER LEVEL
+Looked for a capybara where there is none? "No capy here!" pops up and you lose a magnifier. Think it through and try to finish without losing any.
 
-60 PUZZLES AND A DAILY PUZZLE
-The campaign has 60 puzzles that slowly introduce bigger boards, stones and oranges. And every day brings a new puzzle to keep your mind sharp.
+60 LEVELS AND A DAILY PUZZLE
+The campaign has 60 levels that slowly introduce bigger boards, rocks and oranges. And every day brings a new puzzle to keep your mind sharp.
 
-MADE TO RELAX
-Warm colors, steam rising from the pools and adorable capybaras. Play at your own pace, with no timer and no internet needed. Your progress is saved on your device, no sign-up.
+AT YOUR OWN PACE
+Cheerful colors and adorable capybaras. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
 
-Grab a towel and come think calmly at the hot springs!
+Find the capy!
 ```
 
-**Novidades desta versão** (122/4000)
+**Novidades desta versão** (107/4000)
 ```text
-The first version of CapiTermas! 60 logic puzzles at the hot springs, a daily puzzle and hints that explain the reasoning.
+The first version of CapiFind! 60 board logic puzzles, a daily puzzle and hints that explain the reasoning.
 ```
 
 ## Espanhol (México) e Espanhol (Espanha)
 
-**Nome** (29/30)
+**Nome** (9/30)
 ```text
-CapiTermas: Lógica y Capibara
+CapiFind!
 ```
 
-**Subtítulo** (26/30)
+**Subtítulo** (30/30)
 ```text
-Rompecabezas en las termas
+Puzzle de lógica en el tablero
 ```
 
-**Texto promocional** (138/170)
+**Texto promocional** (127/170)
 ```text
-¡Relájate en las termas con los capibaras! 60 niveles de lógica, un desafío nuevo cada día y pistas que explican el porqué de cada jugada.
+¡Encuentra al capi! 60 niveles de lógica en el tablero, un nivel nuevo cada día y pistas que explican el porqué de cada jugada.
 ```
 
-**Palavras-chave** (92/100 caracteres, 95 bytes; separadas por vírgula, sem espaço)
+**Palavras-chave** (82/100 caracteres, 85 bytes; separadas por vírgula, sem espaço)
 ```text
-rompecabezas,lógica,capibara,puzzle,mente,deducción,desafío,diario,relajante,piscina,offline
+rompecabezas,lógica,capibara,puzzle,tablero,mente,deducción,desafío,diario,offline
 ```
 
-**Descrição** (1501/4000)
+**Descrição** (1511/4000)
 ```text
-¡Bienvenido a las termas de los capibaras! En CapiTermas, cada nivel es un tablero dividido en piscinas termales de colores, y tu misión es acomodar a los capibaras para un baño tranquilo.
+¡Las capibaras se escondieron en el tablero! En CapiFind!, cada nivel es un puzzle de lógica: un tablero de bloques de colores con capibaras escondidas, y tu misión es descubrir dónde está cada una solo pensando.
 
 CÓMO SE JUEGA
-• Un capibara en cada fila, en cada columna y en cada piscina.
-• Los capibaras no se tocan, ni en diagonal: cada uno quiere su espacio.
-• Las piedras ocupan la casilla: ahí no entra ningún capibara.
-• Las naranjas muestran un número: cuántos capibaras hay en las casillas de alrededor.
+• Hay una capibara en cada fila, en cada columna y en cada color: cada color esconde una sola capibara.
+• Las capibaras no se tocan, ni siquiera en diagonal.
+• Las piedras ocupan la casilla: ahí no hay capibara.
+• Las naranjas muestran un número: cuántas capibaras hay en las casillas de alrededor.
+• Un toque deja una hojita (aquí no hay capi); un doble toque rápido encuentra al capi.
 
 PURA LÓGICA, SIN ADIVINAR
-Cada nivel tiene una única solución, y siempre se llega a ella solo pensando. Ningún nivel te obliga a adivinar: si te atascas, siempre hay una deducción esperando a ser descubierta.
+Cada nivel tiene una única solución, y siempre se llega a ella solo con deducción. Si te atascas, siempre hay un próximo paso lógico esperando a ser descubierto.
 
 PISTAS QUE ENSEÑAN
-¿Atascado? La pista no te da la respuesta servida: muestra la siguiente casilla correcta y explica el razonamiento, para que aprendas el truco y lo uses en los próximos niveles.
+¿Atascado? La pista no te da la respuesta servida: resalta las casillas que importan y explica el razonamiento, para que aprendas el truco y lo uses en los próximos niveles.
 
-3 GOTAS DE AGUA CALIENTE
-Cada nivel empieza con 3 gotas. ¿Pusiste un capibara donde no iba? Pierdes una gota. Juega con calma e intenta terminar sin perder ninguna.
+3 LUPAS POR NIVEL
+¿Buscaste una capibara donde no la hay? Aparece "¡Aquí no hay capi!" y pierdes una lupa. Piensa con calma e intenta terminar sin perder ninguna.
 
-60 NIVELES Y UN DESAFÍO DEL DÍA
-La campaña tiene 60 niveles que presentan poco a poco tableros más grandes, piedras y naranjas. Y cada día hay un desafío nuevo para mantener la mente despierta.
+60 NIVELES Y UN NIVEL DEL DÍA
+La campaña tiene 60 niveles que presentan poco a poco tableros más grandes, piedras y naranjas. Y cada día hay un nivel nuevo para mantener la mente despierta.
 
-PARA RELAJARSE
-Colores cálidos, vapor que sube de las piscinas y capibaras adorables. Juega a tu ritmo, sin reloj y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
+A TU RITMO
+Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
 
-¡Toma tu toalla y ven a pensar con calma en las termas!
+¡Encuentra al capi!
 ```
 
-**Novidades desta versão** (128/4000)
+**Novidades desta versão** (124/4000)
 ```text
-¡La primera versión de CapiTermas! 60 niveles de lógica en las termas, el desafío del día y pistas que explican el razonamiento.
+¡La primera versión de CapiFind! 60 niveles de lógica en el tablero, el nivel del día y pistas que explican el razonamiento.
 ```
 
-## Quando entrarem as compras e o Clube das Termas
+## Compras e o Clube CapiFind (desde a 0.2.0)
 
 A Apple exige, na descrição ou nos metadados de um app com assinatura, o
 nome e a duração de cada plano, o preço e os links da política de
@@ -198,7 +203,7 @@ privacidade e dos termos de uso. Acrescente então ao fim da descrição
 (e traduza):
 
 ```text
-Clube das Termas (assinatura mensal ou anual, renovação automática): sem anúncios, dicas ilimitadas e todas as fases do dia anteriores. O valor é cobrado na sua conta Apple e renova automaticamente, a menos que você cancele até 24 horas antes do fim do período, em Ajustes › seu nome › Assinaturas.
+Clube CapiFind (assinatura mensal ou anual, renovação automática): sem anúncios, dicas ilimitadas e todas as fases do dia anteriores. O valor é cobrado na sua conta Apple e renova automaticamente, a menos que você cancele até 24 horas antes do fim do período, em Ajustes › seu nome › Assinaturas.
 Termos de uso: https://capitermas.vercel.app/termos
 Privacidade: https://capitermas.vercel.app/privacidade
 ```

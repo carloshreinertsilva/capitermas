@@ -17,7 +17,7 @@ class TelaDiaria extends StatelessWidget {
     final prog = s.progresso;
     final hoje = s.hoje;
     return Scaffold(
-      body: FundoTermas(
+      body: FundoDoJogo(
         child: SafeArea(
           child: Centralizado(
             child: Column(
@@ -151,13 +151,13 @@ class TelaDiaria extends StatelessWidget {
                                   children: [
                                     const Icon(
                                       Icons.workspace_premium_rounded,
-                                      color: Tema.agua,
+                                      color: Tema.turquesa,
                                       size: 20,
                                     ),
                                     const SizedBox(width: 4),
                                     Text(
                                       tr('Clube'),
-                                      style: Tema.texto(14, cor: Tema.agua),
+                                      style: Tema.texto(14, cor: Tema.turquesa),
                                     ),
                                   ],
                                 ),
@@ -198,7 +198,7 @@ class _DiaAnterior extends StatelessWidget {
     final rotulo = [
       tr('Fase do dia {data}', {'data': dataNoIdioma(dia)}),
       if (feita != null) trN(feita.estrelas, '{n} estrela', '{n} estrelas'),
-      if (!liberado) tr('só para o Clube das Termas'),
+      if (!liberado) tr('só para o Clube CapiFind'),
     ].join(', ');
     void tocar() {
       if (liberado) {

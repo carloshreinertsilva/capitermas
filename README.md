@@ -1,19 +1,28 @@
-# CapiTermas
+# CapiFind!
 
-Quebra-cabeça de lógica com capivaras nas termas, em Flutter, para iPhone,
-Android e navegador. Publicado por CHS CONSULTORIA LTDA (CHS TECH).
+**Encontre o capi!** Puzzle de lógica no tabuleiro, com capivaras
+escondidas, em Flutter, para iPhone, Android e navegador. Publicado por
+CHS CONSULTORIA LTDA (CHS TECH).
+
+O nome do jogo mudou de CapiTermas para CapiFind!; o repositório, o pacote
+Dart (`capi_termas`) e o endereço do site (capitermas.vercel.app)
+continuam com o nome antigo.
 
 ## O jogo
 
-Cada fase é um tabuleiro dividido em piscinas termais. O jogador põe
-**uma capivara em cada linha, em cada coluna e em cada piscina**, sem que
+Cada fase é um tabuleiro de blocos coloridos. As capivaras estão
+escondidas: **uma em cada linha, em cada coluna e em cada cor**, sem que
 duas se encostem (nem na diagonal).
+
+- **1 toque** numa casa deixa uma folhinha ("aqui não tem capi"); outro
+  toque tira. Arrastar o dedo deixa folhinhas em várias casas.
+- **2 toques rápidos** (até 350 ms) acham o capi: a capivara aparece.
 
 - **Pedras** ocupam a casa: ali não entra capivara.
 - **Laranjas** têm um número: quantas capivaras estão nas 8 casas em volta.
-- **3 gotas de água quente** por fase: cada capivara posta onde não deve
-  custa uma gota. Sem gotas, dá para continuar (anúncio premiado ou Clube)
-  ou recomeçar.
+- **3 lupas** por fase: procurar a capivara onde ela não está custa uma
+  lupa (aparece o balão "Não tem capi aqui!"). Sem lupas, dá para
+  continuar (anúncio premiado ou Clube) ou recomeçar.
 - **Dicas** mostram a próxima casa certa e explicam o raciocínio.
 - **60 fases de campanha** e uma **fase do dia**. Toda fase tem solução
   única e sai só com lógica (conferido pelo gerador).
@@ -63,8 +72,8 @@ campanha e as fases do dia, e escreve `assets/fases.json`.
 python tool/gerar_icone.py   # precisa do Pillow: pip install pillow
 ```
 
-Desenha o ícone (a capivara de `assets/capi/filhote_dormindo.webp` numa
-piscina termal) e gera todos os tamanhos: lojas (`docs/loja/`), iOS
+Desenha o ícone (blocos coloridos e uma lupa grande com a capivara de
+`assets/capi/filhote.webp` na lente) e gera todos os tamanhos: lojas (`docs/loja/`), iOS
 (`AppIcon` e `LaunchImage`), Android (ícone comum, adaptativo e abertura) e
 web (`web/icons`, `web/favicon.png`).
 
@@ -86,7 +95,7 @@ hora). Endereço previsto: https://capitermas.vercel.app.
 
 ## Publicar nas lojas
 
-- Identificador nos dois sistemas: **`com.capitermas.app`** (nunca muda
+- Identificador nos dois sistemas: **`com.capifind.app`** (nunca muda
   depois do primeiro envio).
 - iOS: workflow **iOS: TestFlight** (Actions → Run workflow).
 - Android: workflow **Android: Play Store** (faixas `verificar`,

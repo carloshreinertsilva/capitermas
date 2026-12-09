@@ -318,7 +318,7 @@ void main() {
     expect(falta, hasLength(6));
 
     // Uma cópia com IDs de verdade passa.
-    final tmp = Directory.systemTemp.createTempSync('capitermas_ids');
+    final tmp = Directory.systemTemp.createTempSync('capifind_ids');
     addTearDown(() => tmp.deleteSync(recursive: true));
     void copiar(String caminho, String Function(String) trocar) {
       final f = File('${tmp.path}/$caminho')..createSync(recursive: true);

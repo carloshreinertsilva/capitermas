@@ -9,13 +9,13 @@ do código (`lib/services/loja.dart`) e **precisam ser iguais nas lojas**.
 | Id | Tipo | Preço (BRL) | O que entrega |
 |---|---|---|---|
 | `sem_anuncios` | Não consumível (Play: produto no app) | R$ 14,90 | Nunca mais intersticial |
-| `clube_mensal` | Assinatura com renovação automática, 1 mês | R$ 9,90/mês | Clube das Termas |
-| `clube_anual` | Assinatura com renovação automática, 1 ano | R$ 59,90/ano | Clube das Termas |
+| `clube_mensal` | Assinatura com renovação automática, 1 mês | R$ 9,90/mês | Clube CapiFind |
+| `clube_anual` | Assinatura com renovação automática, 1 ano | R$ 59,90/ano | Clube CapiFind |
 | `dicas_5` | Consumível (Play: produto no app) | R$ 4,90 | +5 dicas |
 | `dicas_20` | Consumível (Play: produto no app) | R$ 12,90 | +20 dicas |
 
-Clube das Termas: sem anúncios, dicas ilimitadas, continuar sem anúncio
-quando a água esfria e todas as fases do dia anteriores. O preço que o
+Clube CapiFind: sem anúncios, dicas ilimitadas, continuar sem anúncio
+quando as lupas acabam e todas as fases do dia anteriores. O preço que o
 jogador vê é **o que a loja devolve** (na moeda dele); o do código só
 aparece na web e enquanto a loja não respondeu.
 
@@ -35,10 +35,10 @@ produtos. E o perfil de pagamentos (conta do comerciante) ativo.
    (Na Play, consumível ou não é decidido pelo app: o jogo consome as
    dicas depois de entregá-las; o "Sem anúncios" nunca é consumido.)
 2. **Monetizar → Produtos → Assinaturas → Criar assinatura**, duas:
-   - Id `clube_mensal`, nome "Clube das Termas · mensal". **Plano básico**:
+   - Id `clube_mensal`, nome "Clube CapiFind · mensal". **Plano básico**:
      id sugerido `mensal`, renovação automática, período **1 mês**, preço
      R$ 9,90, período de carência padrão. **Ative** o plano básico.
-   - Id `clube_anual`, nome "Clube das Termas · anual". Plano básico `anual`,
+   - Id `clube_anual`, nome "Clube CapiFind · anual". Plano básico `anual`,
      renovação automática, **1 ano**, R$ 59,90. Ative.
    - Não crie ofertas (teste grátis, desconto) por enquanto: o app mostra e
      compra o **plano básico**. Se criar uma oferta depois, o app continua
@@ -58,7 +58,7 @@ produtos. E o perfil de pagamentos (conta do comerciante) ativo.
 2. **Compras dentro do app → +**: `sem_anuncios` (**Não consumível**),
    `dicas_5` e `dicas_20` (**Consumível**), com nome, descrição, preço e a
    captura de tela da loja do jogo para a revisão.
-3. **Assinaturas → Grupo de assinaturas** "Clube das Termas", com
+3. **Assinaturas → Grupo de assinaturas** "Clube CapiFind", com
    `clube_mensal` (1 mês, R$ 9,90) e `clube_anual` (1 ano, R$ 59,90). No
    mesmo grupo, o jogador troca de plano sem pagar duas vezes. Ordem de
    nível: anual e mensal no mesmo nível.

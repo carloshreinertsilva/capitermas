@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Manifesto de privacidade do app (exigido pela App Store desde 2024).
-     Desde a 0.2.0 o CapiTermas tem anúncios (Google Mobile Ads, com a
+     Desde a 0.2.0 o CapiFind! tem anúncios (Google Mobile Ads, com a
      mensagem de consentimento UMP) e compras pela App Store.
      * O código do próprio jogo não rastreia: o rastreamento (IDFA, só se o
        jogador permitir no pedido da Apple) é do SDK do Google, que traz o

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 
 import '../core/calendario.dart';
 import '../core/partida.dart';
@@ -62,6 +63,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
   bool _terminou = false;
   bool _iniciado = false;
   bool _cartaoSemGotas = false;
+  int _errosVistos = 0;
 
   Puzzle get p => widget.jogo.puzzle;
 
@@ -102,50 +104,78 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
 
   Future<void> _tutorial() async {
     final prog = Escopo.of(context).progresso;
-    final cartoes = <(String, String, String)>[
-      if (!prog.viuTutorial('regras'))
+    // As regras vêm em três cartões: o objetivo e um para cada gesto (com
+    // uma casa de exemplo para o jogador testar).
+    final cartoes = <(String, String, String, Widget?)>[
+      if (!prog.viuTutorial('regras')) ...[
         (
           'regras',
-          tr('Bem-vindo às termas!'),
+          tr('Cadê as capivaras?'),
           tr(
-            'Ponha uma capivara em cada linha, em cada coluna e em cada '
-            'piscina colorida. Capivaras não podem encostar uma na outra, '
-            'nem na diagonal.\n\nToque numa casa para marcar uma ondinha '
-            '(aqui não tem capivara); toque de novo para tirar. Para pôr a '
-            'capivara, toque duas vezes rápido. Arraste o dedo para marcar várias ondinhas.\n\n'
-            'Você tem 3 gotas de água quente: capivara na casa errada '
-            'custa uma gota.',
+            'As capivaras se esconderam nos blocos coloridos! Cada cor esconde '
+            'uma capivara só, e também tem uma em cada linha e em cada coluna. '
+            'Nenhuma encosta na outra, nem na diagonal.\n\nVocê tem 3 lupas: '
+            'procurar onde não tem capivara custa uma lupa.',
           ),
+          null,
         ),
+        (
+          'regras',
+          tr('1 toque: aqui não tem capi'),
+          tr(
+            'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal '
+            'de que ali não tem capivara. Toque de novo para tirar a '
+            'folhinha. Arrastando o dedo, você deixa folhinhas em várias '
+            'casas de uma vez.\n\nExperimente na casa acima!',
+          ),
+          const DemoDoToque(duplo: false),
+        ),
+        (
+          'regras',
+          tr('2 toques: achei o capi!'),
+          tr(
+            'Sabe onde a capivara está? Toque duas vezes rápido na casa e ela '
+            'aparece. Cuidado: se não tiver capivara ali, você perde uma '
+            'lupa.\n\nExperimente na casa acima!',
+          ),
+          const DemoDoToque(duplo: true),
+        ),
+      ],
       if (p.pedras.isNotEmpty && !prog.viuTutorial('pedra'))
         (
           'pedra',
           tr('Pedras no caminho'),
           tr(
             'Numa casa com pedra não cabe capivara. Ela continua contando '
-            'como parte da linha, da coluna e da piscina.',
+            'como parte da linha, da coluna e da cor.',
           ),
+          null,
         ),
       if (p.laranjas.isNotEmpty && !prog.viuTutorial('laranja'))
         (
           'laranja',
-          tr('Laranjas flutuantes'),
+          tr('Laranjas que contam'),
           tr(
             'O número da laranja diz quantas capivaras há nas 8 casas em '
             'volta dela. A laranja ocupa a casa: ali não cabe capivara.',
           ),
+          null,
         ),
     ];
-    for (final (id, titulo, texto) in cartoes) {
+    for (final (_, titulo, texto, desenho) in cartoes) {
       if (!mounted) return;
       _partida.pausar();
       await showDialog<void>(
         context: context,
         barrierDismissible: false,
-        builder: (c) => _CartaoTutorial(titulo: titulo, texto: texto),
+        builder: (c) =>
+            _CartaoTutorial(titulo: titulo, texto: texto, desenho: desenho),
       );
-      prog.marcarTutorial(id);
       _partida.retomar();
+    }
+    // Marca depois de todos: quem sai no meio vê os cartões de novo.
+    for (final (id, _, _, _) in cartoes) {
+      prog.marcarTutorial(id);
     }
   }
 
@@ -158,6 +188,15 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       _relogio?.cancel();
       _vitoria();
     }
+    if (_partida.eventoDeErro != _errosVistos) {
+      _errosVistos = _partida.eventoDeErro;
+      // O balão aparece no tabuleiro; o leitor de tela ouve o aviso.
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        tr('Não tem capi aqui!'),
+        Directionality.of(context),
+      );
+    }
     if (_partida.travada && !_cartaoSemGotas) {
       _cartaoSemGotas = true;
       _semGotas();
@@ -165,9 +204,9 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     setState(() {});
   }
 
-  /// Acabaram as gotas: anúncio (ou clube) para continuar, ou recomeçar.
+  /// Acabaram as lupas: anúncio (ou clube) para continuar, ou recomeçar.
   Future<void> _semGotas() async {
-    // Deixa a casa piscar e a gota sumir antes do cartão.
+    // Deixa a casa piscar e a lupa apagar antes do cartão.
     await Future<void>.delayed(const Duration(milliseconds: 700));
     while (_partida.travada) {
       if (!mounted) return;
@@ -182,7 +221,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       if (!mounted) return;
       if (escolha == 'continuar') {
         if (!s.progresso.clube) {
-          final ok = await s.anuncios.mostrarPremiado(premio: tr('1 gota'));
+          final ok = await s.anuncios.mostrarPremiado(premio: tr('1 lupa'));
           if (!mounted) return;
           if (!ok) continue;
         }
@@ -273,8 +312,8 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                 icone: s.anuncios.temVideos
                     ? Icons.ondemand_video_rounded
                     : Icons.lightbulb_rounded,
-                cor: Tema.agua,
-                corBorda: Tema.aguaEscura,
+                cor: Tema.turquesa,
+                corBorda: Tema.turquesaEscura,
                 altura: 56,
                 tamanhoTexto: 19,
                 aoTocar: () => Navigator.of(c).pop('anuncio'),
@@ -321,12 +360,22 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     return false;
   }
 
-  void _aviso(String texto) {
+  void _aviso(String texto, {IconData? icone}) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(texto, style: Tema.texto(16, cor: Colors.white)),
+          content: Row(
+            children: [
+              if (icone != null) ...[
+                Icon(icone, color: Tema.ouro, size: 26),
+                const SizedBox(width: 10),
+              ],
+              Expanded(
+                child: Text(texto, style: Tema.titulo(18, cor: Colors.white)),
+              ),
+            ],
+          ),
           backgroundColor: Tema.madeiraEscura,
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
@@ -342,13 +391,13 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     final prog = s.progresso;
     final jogo = widget.jogo;
     final nivel = switch (p.nivel) {
-      1 => tr('água morna'),
-      2 => tr('água quente'),
-      _ => tr('água fervendo'),
+      1 => tr('esconde fácil'),
+      2 => tr('bem escondido'),
+      _ => tr('escondidíssimo'),
     };
     return Scaffold(
-      body: FundoTermas(
-        vapor: false,
+      body: FundoDoJogo(
+        animado: false,
         child: SafeArea(
           child: Centralizado(
             maximo: 620,
@@ -426,7 +475,26 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Gotas(qtd: _partida.gotas, total: gotasIniciais),
+                          // As vidas numa plaquinha, como o tempo: lê como
+                          // contador, não como botão de busca.
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Tema.creme.withValues(alpha: .75),
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(
+                                color: Tema.madeiraClara,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Lupas(
+                              qtd: _partida.gotas,
+                              total: gotasIniciais,
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -459,6 +527,10 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                           : _Situacao(
                               key: const ValueKey('situacao'),
                               partida: _partida,
+                              legenda: mostrarLegendaDosToques(
+                                fase: jogo.fase,
+                                concluidas: prog.fases.length,
+                              ),
                             ),
                     ),
                   ),
@@ -532,7 +604,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
         title: Text(tr('Recomeçar a fase?'), style: Tema.titulo(22)),
         content: Text(
           tr(
-            'O tabuleiro fica limpo. O tempo, os erros e as gotas '
+            'O tabuleiro fica limpo. O tempo, os erros e as lupas '
             'continuam como estão.',
           ),
           style: Tema.texto(16),
@@ -592,8 +664,8 @@ class _BotaoDaBarra extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ativo = aoTocar != null;
-    final fundo = ligado ? Tema.agua : Tema.madeira;
-    final borda = ligado ? Tema.aguaEscura : Tema.madeiraEscura;
+    final fundo = ligado ? Tema.turquesa : Tema.madeira;
+    final borda = ligado ? Tema.turquesaEscura : Tema.madeiraEscura;
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -673,26 +745,35 @@ class _BotaoDaBarra extends StatelessWidget {
   }
 }
 
-/// Situação da partida quando não há dica: capivaras colocadas e lembrete.
+/// Nas primeiras fases, o cartão abaixo do tabuleiro lembra os dois
+/// toques no lugar da regra. Na campanha vale até a fase 3; na fase do dia,
+/// enquanto o jogador tiver concluído menos de 3 fases.
+bool mostrarLegendaDosToques({int? fase, required int concluidas}) =>
+    fase != null ? fase <= 3 : concluidas < 3;
+
+/// Situação da partida quando não há dica: capivaras colocadas e lembrete
+/// (a regra, ou a legenda dos toques nas primeiras fases).
 class _Situacao extends StatelessWidget {
-  const _Situacao({super.key, required this.partida});
+  const _Situacao({super.key, required this.partida, this.legenda = false});
   final Partida partida;
+  final bool legenda;
 
   @override
   Widget build(BuildContext context) {
     final p = partida.p;
     final String texto;
     if (partida.venceu) {
-      texto = tr('Todas as capivaras no seu banho!');
+      texto = tr('Achou todas as capivaras!');
     } else if (partida.travada) {
-      texto = tr('Sem gotas: escolha como continuar.');
+      texto = tr('Sem lupas: escolha como continuar.');
     } else {
       texto = p.laranjas.isNotEmpty
           ? tr(
-              'Uma por linha, coluna e piscina. A laranja conta as capivaras em volta.',
+              'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.',
             )
-          : tr('Uma capivara por linha, coluna e piscina, sem encostar.');
+          : tr('Uma capivara por linha, coluna e cor, sem encostar.');
     }
+    final comLegenda = legenda && !partida.venceu && !partida.travada;
     return Painel(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(
@@ -719,12 +800,23 @@ class _Situacao extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  texto,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: Tema.texto(13.5, cor: Tema.madeiraEscura),
-                ),
+                if (comLegenda) ...[
+                  _LinhaDaLegenda(
+                    duplo: false,
+                    texto: tr('1 toque: aqui não tem capi'),
+                  ),
+                  const SizedBox(height: 3),
+                  _LinhaDaLegenda(
+                    duplo: true,
+                    texto: tr('2 toques: achei o capi!'),
+                  ),
+                ] else
+                  Text(
+                    texto,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: Tema.texto(13.5, cor: Tema.madeiraEscura),
+                  ),
               ],
             ),
           ),
@@ -733,6 +825,44 @@ class _Situacao extends StatelessWidget {
     );
   }
 }
+
+/// Uma linha da legenda dos toques: ícone do gesto e o que ele faz.
+class _LinhaDaLegenda extends StatelessWidget {
+  const _LinhaDaLegenda({required this.duplo, required this.texto});
+  final bool duplo;
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconeDoToque(duplo: duplo, tamanho: 20),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            texto,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Tema.texto(
+              14,
+              cor: Tema.madeiraEscura,
+              peso: FontWeight.w600,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Os campos da dica no idioma atual: os nomes das cores (`{cor}`,
+/// `{cor2}`) também são traduzidos.
+Map<String, Object?> argsDaDica(Map<String, Object?> args) => {
+  for (final e in args.entries)
+    e.key: e.key.startsWith('cor') && e.value is String
+        ? tr(e.value! as String)
+        : e.value,
+};
 
 /// Cartão com a dica: texto, "Aplicar" e "Fechar".
 class _CartaoDica extends StatelessWidget {
@@ -749,7 +879,7 @@ class _CartaoDica extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final texto = tr(dica.texto, dica.args);
+    final texto = tr(dica.texto, argsDaDica(dica.args));
     return Painel(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 6),
       child: Row(
@@ -795,11 +925,17 @@ class _CartaoDica extends StatelessWidget {
   }
 }
 
-/// Cartão curto que explica um elemento novo.
+/// Cartão curto que explica um elemento novo. [desenho] toma o lugar da
+/// capivara no alto (a casa de exemplo dos gestos).
 class _CartaoTutorial extends StatelessWidget {
-  const _CartaoTutorial({required this.titulo, required this.texto});
+  const _CartaoTutorial({
+    required this.titulo,
+    required this.texto,
+    this.desenho,
+  });
   final String titulo;
   final String texto;
+  final Widget? desenho;
 
   @override
   Widget build(BuildContext context) {
@@ -818,10 +954,11 @@ class _CartaoTutorial extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      Image.asset(
-                        'assets/capi/aponta_caramelo.webp',
-                        height: 100,
-                      ),
+                      desenho ??
+                          Image.asset(
+                            'assets/capi/aponta_caramelo.webp',
+                            height: 100,
+                          ),
                       const SizedBox(height: 8),
                       Text(
                         titulo,
@@ -850,7 +987,7 @@ class _CartaoTutorial extends StatelessWidget {
   }
 }
 
-/// Cartão de quando as gotas acabam. Devolve 'continuar' ou 'recomecar'.
+/// Cartão de quando as lupas acabam. Devolve 'continuar' ou 'recomecar'.
 class _CartaoSemGotas extends StatelessWidget {
   const _CartaoSemGotas({required this.clube});
 
@@ -860,8 +997,8 @@ class _CartaoSemGotas extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rotuloContinuar = clube
-        ? tr('Continuar (+1 gota)')
-        : tr('Ver anúncio e continuar (+1 gota)');
+        ? tr('Continuar (+1 lupa)')
+        : tr('Ver anúncio e continuar (+1 lupa)');
     return PopScope(
       canPop: false,
       child: Dialog(
@@ -883,14 +1020,14 @@ class _CartaoSemGotas extends StatelessWidget {
                         Semantics(
                           header: true,
                           child: Text(
-                            tr('A água esfriou!'),
+                            tr('Acabaram as lupas!'),
                             textAlign: TextAlign.center,
                             style: Tema.titulo(28, cor: Tema.laranja),
                           ),
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          tr('Acabaram as gotas de água quente.'),
+                          tr('As capivaras continuam escondidas.'),
                           textAlign: TextAlign.center,
                           style: Tema.texto(16),
                         ),
@@ -904,12 +1041,12 @@ class _CartaoSemGotas extends StatelessWidget {
                   texto: clube
                       ? tr('Continuar')
                       : tr('Ver anúncio e continuar'),
-                  subtitulo: tr('+1 gota'),
+                  subtitulo: tr('+1 lupa'),
                   icone: clube
-                      ? Icons.water_drop_rounded
+                      ? Icons.search_rounded
                       : Icons.ondemand_video_rounded,
-                  cor: Tema.agua,
-                  corBorda: Tema.aguaEscura,
+                  cor: Tema.turquesa,
+                  corBorda: Tema.turquesaEscura,
                   largura: double.infinity,
                   altura: 66,
                   tamanhoTexto: 20,

@@ -62,7 +62,7 @@ class Produto {
 const List<Produto> catalogo = [
   Produto(
     id: 'clube_mensal',
-    nome: 'Clube das Termas · mensal',
+    nome: 'Clube CapiFind · mensal',
     descricao:
         'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.',
     preco: r'R$ 9,90',
@@ -71,7 +71,7 @@ const List<Produto> catalogo = [
   ),
   Produto(
     id: 'clube_anual',
-    nome: 'Clube das Termas · anual',
+    nome: 'Clube CapiFind · anual',
     descricao:
         'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.',
     preco: r'R$ 59,90',

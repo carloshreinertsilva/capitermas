@@ -105,7 +105,7 @@ jobs:
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: com.capitermas.app
+          packageName: com.capifind.app
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: ${{ inputs.faixa }}
           status: ${{ (inputs.situacao == 'completed' && inputs.porcentagem != '1') && 'inProgress' || inputs.situacao }}

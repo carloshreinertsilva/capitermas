@@ -1,4 +1,4 @@
-# Registra o identificador com.capitermas.app na conta da Apple e diz se o
+# Registra o identificador com.capifind.app na conta da Apple e diz se o
 # app já existe no App Store Connect. Barato (Linux): rode antes do primeiro
 # "iOS: TestFlight".
 name: 'iOS: registrar identificador'

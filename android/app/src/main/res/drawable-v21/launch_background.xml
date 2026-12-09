@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Abertura até o Android 11: o degradê do jogo e a piscina da capivara no
+<!-- Abertura até o Android 11: o degradê do jogo e a lupa da capivara no
      meio. Do Android 12 em diante vale values-v31/styles.xml. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
@@ -13,6 +13,6 @@
     <item>
         <bitmap
             android:gravity="center"
-            android:src="@drawable/splash_piscina" />
+            android:src="@drawable/splash_capi" />
     </item>
 </layer-list>
