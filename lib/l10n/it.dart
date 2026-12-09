@@ -142,6 +142,7 @@ const Map<String, String> it = {
       'con di più.',
   'Fechar como jogar': 'Chiudi Come si gioca',
   'Marcar automático': 'Segna in automatico',
+  'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.': 'Funzione del Club: gratis fino al livello {n}; poi una pubblicità la sblocca a ogni livello.',
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'Quando metti un capibara, le caselle che esclude ricevono una '
       'fogliolina.',

@@ -141,6 +141,7 @@ const Map<String, String> fr = {
       'indice, 1 au-delà.',
   'Fechar como jogar': 'Fermer Comment jouer',
   'Marcar automático': 'Marquage auto',
+  'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.': 'Réservé au Club : gratuit jusqu’au niveau {n} ; ensuite, une pub le débloque à chaque niveau.',
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'Quand tu poses un capybara, les cases qu’il exclut reçoivent une '
       'feuille.',

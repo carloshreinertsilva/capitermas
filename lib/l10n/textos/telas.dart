@@ -138,6 +138,7 @@ const Map<String, String> enTelas = {
       '1 with more than that.',
   'Fechar como jogar': 'Close how to play',
   'Marcar automático': 'Auto-mark',
+  'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.': 'Club feature: free up to level {n}; after that, an ad unlocks it for each level.',
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'When you place a capybara, the squares it rules out get a leaf.',
   'Som': 'Sound',
@@ -292,6 +293,7 @@ const Map<String, String> esTelas = {
       'con más que eso.',
   'Fechar como jogar': 'Cerrar cómo jugar',
   'Marcar automático': 'Marcado automático',
+  'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.': 'Función del Club: gratis hasta el nivel {n}; después, un anuncio la desbloquea en cada nivel.',
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'Al poner una capibara, las casillas que descarta reciben una hojita.',
   'Som': 'Sonido',
