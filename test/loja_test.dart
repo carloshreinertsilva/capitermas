@@ -311,45 +311,49 @@ void main() {
     expect(pubspec, contains('version: $versaoDoJogo+'));
   });
 
-  test('verificar_ids lista cada ID que falta e passa com os de verdade', () {
-    final falta = verificar.pendencias(Directory.current.path);
-    expect(falta.where((f) => f.contains('TODO')), hasLength(4));
-    expect(falta.where((f) => f.contains('ID de teste')), hasLength(2));
-    expect(falta, hasLength(6));
+  test(
+    'verificar_ids passa com os IDs de verdade e lista cada um que falta',
+    () {
+      // O repositório já tem os IDs do CapiFind! no AdMob.
+      expect(verificar.pendencias(Directory.current.path), isEmpty);
 
-    // Uma cópia com IDs de verdade passa.
-    final tmp = Directory.systemTemp.createTempSync('capifind_ids');
-    addTearDown(() => tmp.deleteSync(recursive: true));
-    void copiar(String caminho, String Function(String) trocar) {
-      final f = File('${tmp.path}/$caminho')..createSync(recursive: true);
-      f.writeAsStringSync(trocar(File(caminho).readAsStringSync()));
-    }
+      // Uma cópia com marcadores e IDs de teste acusa cada pendência.
+      final tmp = Directory.systemTemp.createTempSync('capifind_ids');
+      addTearDown(() => tmp.deleteSync(recursive: true));
+      void copiar(String caminho, String Function(String) trocar) {
+        final f = File('${tmp.path}/$caminho')..createSync(recursive: true);
+        f.writeAsStringSync(trocar(File(caminho).readAsStringSync()));
+      }
 
-    var n = 0;
-    copiar(
-      'lib/services/config_anuncios.dart',
-      (s) => s.replaceAllMapped(
-        RegExp(r'TODO_[A-Z_]+'),
-        (_) => '${1000000000 + n++}',
-      ),
-    );
-    copiar(
-      'android/app/src/main/AndroidManifest.xml',
-      (s) => s.replaceAll(
-        'ca-app-pub-3940256099942544~3347511713',
-        'ca-app-pub-2477171262502738~1111111111',
-      ),
-    );
-    copiar(
-      'ios/Runner/Info.plist',
-      (s) => s.replaceAll(
-        'ca-app-pub-3940256099942544~1458002511',
-        'ca-app-pub-2477171262502738~2222222222',
-      ),
-    );
-    copiar('web/app-ads.txt', (s) => s);
-    expect(verificar.pendencias(tmp.path), isEmpty);
-  });
+      copiar(
+        'lib/services/config_anuncios.dart',
+        (s) => s
+            .replaceAll("editor/8855757546", "editor/TODO_PREMIADO_ANDROID")
+            .replaceAll("editor/4916512536", "editor/TODO_INTERSTICIAL_ANDROID")
+            .replaceAll("editor/8400461976", "editor/TODO_PREMIADO_IOS")
+            .replaceAll("editor/9570073417", "editor/TODO_INTERSTICIAL_IOS"),
+      );
+      copiar(
+        'android/app/src/main/AndroidManifest.xml',
+        (s) => s.replaceAll(
+          'ca-app-pub-2477171262502738~5237570021',
+          'ca-app-pub-3940256099942544~3347511713',
+        ),
+      );
+      copiar(
+        'ios/Runner/Info.plist',
+        (s) => s.replaceAll(
+          'ca-app-pub-2477171262502738~6421165890',
+          'ca-app-pub-3940256099942544~1458002511',
+        ),
+      );
+      copiar('web/app-ads.txt', (s) => s);
+      final falta = verificar.pendencias(tmp.path);
+      expect(falta.where((f) => f.contains('TODO')), hasLength(4));
+      expect(falta.where((f) => f.contains('ID de teste')), hasLength(2));
+      expect(falta, hasLength(6));
+    },
+  );
 }
 
 class _EntregaQueConta implements EntregaDeAnuncios {
