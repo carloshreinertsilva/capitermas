@@ -79,6 +79,21 @@ Desenha o ícone (blocos coloridos e uma lupa grande com a capivara de
 (`AppIcon` e `LaunchImage`), Android (ícone comum, adaptativo e abertura) e
 web (`web/icons`, `web/favicon.png`).
 
+## Capturas de tela e recurso gráfico das lojas
+
+```bash
+python tool/gerar_capturas.py --playwright <pasta do Playwright>
+python tool/gerar_banner.py
+```
+
+O primeiro compila a web com `--dart-define=TESTE=true`, joga de verdade no
+Chromium (Playwright, instalado numa pasta fora do repositório; veja o
+topo do script) e monta as capturas da Play (1080 × 1920) e da App Store
+(1290 × 2796) nos seis idiomas, em `docs/loja/capturas/`. `--idiomas
+pt-BR,de-DE` refaz só alguns; `--sem-build` reaproveita o `build/web`;
+`--so-compor` só remonta as imagens (por exemplo, depois de mudar uma
+frase em `FRASES`). O segundo desenha `docs/loja/banner-1024x500.png`.
+
 ## Site (Vercel)
 
 O jogo também roda no navegador, e o mesmo site publica as páginas que as

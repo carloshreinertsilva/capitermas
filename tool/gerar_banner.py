@@ -3,11 +3,12 @@
 Uso (na raiz do projeto):  python tool/gerar_banner.py
 Precisa do Pillow (pip install pillow).
 
-O desenho: o nome "CapiTermas" grande, na fonte do jogo (Lilita One), em
-laranja com a sombra marrom do título da tela inicial, sobre o degradê
-creme → pêssego das termas, com vapor; à direita, a piscina termal do ícone
-(com o filhote cochilando e a laranja na cabeça) e a capivara feliz na
-frente.
+O desenho: um tabuleiro de blocos coloridos ocupando o fundo todo (as cores
+das regiões do jogo, bordas de madeira entre cores e folhinhas de "aqui não
+tem capi"); à esquerda, num painel creme, o nome "CapiFind!" na fonte do
+jogo (Lilita One), em laranja com o degrau marrom do título da tela
+inicial; à direita, a lupa do ícone (tool/gerar_icone.py) com a capivara
+achada na lente, e a capivara feliz ao lado.
 Sem frase traduzível: um só banner serve para todos os idiomas. Tudo o que
 importa fica longe das bordas (a Play pode cortar ou cobrir as beiradas).
 
@@ -15,7 +16,6 @@ Gera docs/loja/banner-1024x500.png.
 """
 
 import importlib.util
-import random
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -26,48 +26,87 @@ SS = 2  # superamostragem
 
 # Cores do jogo (lib/ui/tema.dart).
 CREME = (255, 244, 226)
-PESSEGO = (255, 199, 161)
-ENTARDECER = (247, 176, 140)
 LARANJA = (238, 123, 48)
 MADEIRA_ESCURA = (110, 64, 41)
-TINTA = (74, 44, 29)
 
 FONTE_TITULO = RAIZ / 'assets' / 'fonts' / 'LilitaOne-Regular.ttf'
 
+# O tabuleiro do fundo: 12 × 6 casas; cada número é uma região (cor).
+REGIOES = [
+    '001112223344',
+    '051122233444',
+    '555162733844',
+    '566667778884',
+    '966077778800',
+    '996000778110',
+]
+# Índice da cor de cada região em Tema.piscinas.
+CORES = [0, 1, 2, 3, 4, 5, 6, 7, 1, 8]
+# Casas com folhinha (linha, coluna).
+FOLHAS = [(0, 1), (1, 3), (2, 0), (3, 2), (4, 1), (5, 4), (0, 9), (1, 11), (3, 10), (5, 9), (2, 6), (4, 7)]
+
+# Tema.piscinas.
+PISCINAS = [
+    (159, 211, 242),  # azul céu
+    (255, 217, 142),  # areia
+    (244, 167, 190),  # rosa
+    (180, 223, 154),  # verde
+    (199, 179, 242),  # lilás
+    (255, 180, 138),  # pêssego
+    (134, 217, 201),  # menta
+    (237, 235, 154),  # limão
+    (212, 181, 154),  # argila
+]
+
 
 def _modulo_do_icone():
-    """Carrega tool/gerar_icone.py para reaproveitar a piscina do ícone."""
+    """Carrega tool/gerar_icone.py para reaproveitar a lupa e a folhinha."""
     spec = importlib.util.spec_from_file_location('gerar_icone', RAIZ / 'tool' / 'gerar_icone.py')
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
 
-def fundo(largura, altura):
-    """Degradê das termas (creme no alto, pêssego embaixo) com vapor."""
-    img = Image.new('RGB', (largura, altura))
-    px = img.load()
-    for y in range(altura):
-        t = y / (altura - 1)
-        if t < 0.6:
-            a, b, u = CREME, PESSEGO, t / 0.6
-        else:
-            a, b, u = PESSEGO, ENTARDECER, (t - 0.6) / 0.4
-        cor = tuple(round(x + (z - x) * u) for x, z in zip(a, b))
-        for x in range(largura):
-            px[x, y] = cor
-    img = img.convert('RGBA')
-    vapor = Image.new('RGBA', (largura, altura), (0, 0, 0, 0))
-    d = ImageDraw.Draw(vapor)
-    rnd = random.Random(11)
-    for _ in range(14):
-        cx = rnd.uniform(0, largura)
-        cy = rnd.uniform(0.1, 1.0) * altura
-        rx = rnd.uniform(0.08, 0.16) * largura
-        ry = rx * 0.55
-        d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(255, 255, 255, rnd.randint(40, 90)))
-    img.alpha_composite(vapor.filter(ImageFilter.GaussianBlur(28 * SS)))
-    return img
+def tabuleiro(icone, w, h):
+    """Blocos coloridos na imagem toda: degradê suave em cada casa, linhas
+    finas dentro da mesma cor e bordas grossas de madeira entre cores."""
+    linhas, colunas = len(REGIOES), len(REGIOES[0])
+    cw, ch = w / colunas, h / linhas
+    tela = Image.new('RGBA', (w, h), (0, 0, 0, 255))
+    d = ImageDraw.Draw(tela)
+
+    def regiao(l, c):
+        return int(REGIOES[l][c])
+
+    def casa(l, c):
+        return (c * cw, l * ch, (c + 1) * cw, (l + 1) * ch)
+
+    for l in range(linhas):
+        for c in range(colunas):
+            cor = PISCINAS[CORES[regiao(l, c)]]
+            x0, y0, x1, y1 = casa(l, c)
+            d.rectangle((x0, y0, x1 + 1, y1 + 1), fill=cor + (255,))
+            claro = tuple(round(v + (255 - v) * 0.18) for v in cor)
+            d.polygon([(x0, y0), (x1, y0), (x0, y1)], fill=claro + (255,))
+    bordas = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(bordas)
+    fina = max(2, round(cw * 0.02))
+    grossa = max(6, round(cw * 0.08))
+    for l in range(linhas):
+        for c in range(colunas):
+            x0, y0, x1, y1 = casa(l, c)
+            if c < colunas - 1:
+                mesma = regiao(l, c) == regiao(l, c + 1)
+                d.line((x1, y0, x1, y1), fill=(255, 255, 255, 140) if mesma else MADEIRA_ESCURA + (255,),
+                       width=fina if mesma else grossa)
+            if l < linhas - 1:
+                mesma = regiao(l, c) == regiao(l + 1, c)
+                d.line((x0, y1, x1, y1), fill=(255, 255, 255, 140) if mesma else MADEIRA_ESCURA + (255,),
+                       width=fina if mesma else grossa)
+    tela.alpha_composite(bordas)
+    for l, c in FOLHAS:
+        icone.folhinha(tela, casa(l, c))
+    return tela
 
 
 def titulo(texto, altura_letra):
@@ -76,18 +115,16 @@ def titulo(texto, altura_letra):
     caixa = fonte.getbbox(texto)
     larg = caixa[2] - caixa[0]
     alt = caixa[3] - caixa[1]
-    degrau = round(altura_letra * 0.055)
+    degrau = round(altura_letra * 0.06)
     margem = round(altura_letra * 0.25)
     img = Image.new('RGBA', (larg + 2 * margem, alt + 2 * margem + degrau), (0, 0, 0, 0))
     origem = (margem - caixa[0], margem - caixa[1])
-    # Sombra suave no chão.
     sombra = Image.new('RGBA', img.size, (0, 0, 0, 0))
     ImageDraw.Draw(sombra).text(
         (origem[0], origem[1] + degrau * 2), texto, font=fonte, fill=(120, 50, 10, 90)
     )
     img.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(degrau * 1.5)))
     d = ImageDraw.Draw(img)
-    # Degrau marrom embaixo, como o título da tela inicial.
     d.text((origem[0], origem[1] + degrau), texto, font=fonte, fill=MADEIRA_ESCURA)
     d.text(origem, texto, font=fonte, fill=LARANJA)
     return img
@@ -99,45 +136,45 @@ def capivara(nome, altura):
     return img.resize((round(img.width * altura / img.height), altura), Image.LANCZOS)
 
 
-def sombra_de_chao(tela, cx, cy, rx, ry, alfa=70):
-    camada = Image.new('RGBA', tela.size, (0, 0, 0, 0))
-    ImageDraw.Draw(camada).ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(120, 50, 10, alfa))
-    tela.alpha_composite(camada.filter(ImageFilter.GaussianBlur(ry * 0.6)))
-
-
 def banner():
     w, h = LARGURA * SS, ALTURA * SS
-    tela = fundo(w, h)
-
-    # Halo creme atrás de tudo, para o título respirar.
-    halo = Image.new('L', (w, h), 0)
-    ImageDraw.Draw(halo).ellipse((int(0.02 * w), int(0.08 * h), int(0.7 * w), int(0.95 * h)), fill=120)
-    tela.paste(CREME + (255,), (0, 0), halo.filter(ImageFilter.GaussianBlur(60 * SS)))
-
-    # Piscina do ícone, à direita.
     icone = _modulo_do_icone()
-    lado = int(0.86 * h)
-    piscina = icone.piscina(lado)
-    px0 = int(0.745 * w) - lado // 2
-    py0 = int(0.50 * h) - lado // 2
-    tela.alpha_composite(piscina, (px0, py0))
+    tela = tabuleiro(icone, w, h)
 
-    # Capivara feliz em pé, à esquerda da piscina (na frente).
-    feliz = capivara('feliz_caramelo', int(0.46 * h))
-    fx = int(0.585 * w) - feliz.width // 2
-    fy = int(0.88 * h) - feliz.height
-    sombra_de_chao(tela, fx + feliz.width // 2, fy + feliz.height - 6 * SS, feliz.width * 0.38, 14 * SS)
-    tela.alpha_composite(feliz, (fx, fy))
+    # Painel creme à esquerda (como os painéis do jogo), para o nome.
+    px0, py0, px1, py1 = int(0.06 * w), int(0.22 * h), int(0.56 * w), int(0.78 * h)
+    raio = 34 * SS
+    sombra = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sombra).rounded_rectangle((px0, py0 + 14 * SS, px1, py1 + 14 * SS), raio,
+                                             fill=(80, 40, 15, 110))
+    tela.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(14 * SS)))
+    d = ImageDraw.Draw(tela)
+    d.rounded_rectangle((px0, py0 + 7 * SS, px1, py1 + 7 * SS), raio, fill=MADEIRA_ESCURA + (255,))
+    d.rounded_rectangle((px0, py0, px1, py1), raio, fill=CREME + (255,), outline=MADEIRA_ESCURA + (255,),
+                        width=4 * SS)
 
-    # Nome, à esquerda, centrado na metade esquerda.
-    nome = titulo('CapiTermas', int(0.40 * h))
-    # Cabe entre 4% e 50% da largura.
-    maximo = int(0.46 * w)
+    nome = titulo('CapiFind!', int(0.36 * h))
+    # A imagem do nome tem margem transparente: o texto em si fica com ~85%.
+    maximo = int((px1 - px0) * 0.98)
     if nome.width > maximo:
         nome = nome.resize((maximo, round(nome.height * maximo / nome.width)), Image.LANCZOS)
-    nx = int(0.27 * w) - nome.width // 2
-    ny = int(0.49 * h) - nome.height // 2
+    nx = px0 + int((px1 - px0) * 0.47) - nome.width // 2
+    ny = (py0 + py1) // 2 - nome.height // 2
     tela.alpha_composite(nome, (nx, ny))
+
+    # Capivara feliz em pé, à direita do painel.
+    feliz = capivara('feliz_caramelo', int(0.56 * h))
+    fx = int(0.62 * w) - feliz.width // 2
+    fy = int(0.90 * h) - feliz.height
+    chao = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    cx, cy = fx + feliz.width // 2, fy + feliz.height - 6 * SS
+    ImageDraw.Draw(chao).ellipse((cx - feliz.width * 0.38, cy - 14 * SS, cx + feliz.width * 0.38, cy + 14 * SS),
+                                 fill=(80, 40, 15, 90))
+    tela.alpha_composite(chao.filter(ImageFilter.GaussianBlur(9 * SS)))
+    tela.alpha_composite(feliz, (fx, fy))
+
+    # A lupa do ícone, com a capivara achada na lente.
+    icone.lupa(tela, (int(0.80 * w), int(0.36 * h)), int(0.18 * h))
 
     return tela.resize((LARGURA, ALTURA), Image.LANCZOS).convert('RGB')
 
