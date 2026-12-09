@@ -142,6 +142,7 @@ const Map<String, String> de = {
       'bei mehr.',
   'Fechar como jogar': 'Anleitung schließen',
   'Marcar automático': 'Auto-Markieren',
+  'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.': 'Club-Funktion: bis Level {n} gratis; danach schaltet eine Werbung sie pro Level frei.',
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'Setzt du ein Capybara, bekommen die Felder, die es ausschließt, ein '
       'Blatt.',
@@ -220,6 +221,19 @@ const Map<String, String> de = {
   'Marcar automático ligado': 'Auto-Markieren an',
   'Marcar automático desligado': 'Auto-Markieren aus',
   'Automático': 'Auto',
+  // Automático do Clube (screens/jogo.dart).
+  'Marcar automático, recurso do Clube': 'Auto-Markieren, Club-Funktion',
+  'o Automático nesta fase': 'Auto-Markieren für dieses Level',
+  'Automático liberado nesta fase!': 'Auto-Markieren für dieses Level frei!',
+  'Ver anúncio e liberar o Automático nesta fase':
+      'Werbung ansehen und Auto-Markieren für dieses Level freischalten',
+  'Liberar o Automático nesta fase':
+      'Auto-Markieren für dieses Level freischalten',
+  'É do Clube CapiFind. Veja um anúncio para usar nesta fase.': 'Das gehört zum CapiFind-Club. Sieh dir Werbung an, um es in diesem Level zu nutzen.',
+  'É do Clube CapiFind.': 'Das gehört zum CapiFind-Club.',
+  'Ver anúncio': 'Werbung ansehen',
+  'Liberar nesta fase': 'Für dieses Level freischalten',
+  'Conhecer o Clube': 'Zum Club',
   'Recomeçar a fase?': 'Level neu starten?',
   'O tabuleiro fica limpo. O tempo, os erros e as lupas continuam como '
           'estão.':
@@ -347,8 +361,7 @@ const Map<String, String> de = {
   'Compras restauradas: {n}.': 'Käufe wiederhergestellt: {n}.',
   'Pronto: {produto}!': 'Fertig: {produto}!',
   'Clube CapiFind': 'CapiFind-Club',
-  'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
-      'Keine Werbung · unbegrenzte Tipps · alle früheren Tagesrätsel',
+  'Sem anúncios · dicas ilimitadas · marcar automático · todas as fases do dia anteriores': 'Keine Werbung · unbegrenzte Tipps · Auto-Markieren · alle früheren Tagesrätsel',
   'Você já é do Clube CapiFind': 'Du bist schon im CapiFind-Club',
   'Você já é do clube. Boa procura!':
       'Du bist schon im Club. Viel Spaß beim Suchen!',

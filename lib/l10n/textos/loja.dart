@@ -24,8 +24,8 @@ const Map<String, String> enLoja = {
   'Compras restauradas: {n}.': 'Purchases restored: {n}.',
   'Pronto: {produto}!': 'All set: {produto}!',
   'Clube CapiFind': 'CapiFind Club',
-  'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
-      'No ads · unlimited hints · every past Daily Puzzle',
+  'Sem anúncios · dicas ilimitadas · marcar automático · todas as fases do dia anteriores':
+      'No ads · unlimited hints · auto-mark · every past Daily Puzzle',
   'Você já é do Clube CapiFind': 'You’re already in the CapiFind Club',
   'Você já é do clube. Boa procura!':
       'You’re already in the club. Happy hunting!',
@@ -110,9 +110,7 @@ const Map<String, String> esLoja = {
   'Compras restauradas: {n}.': 'Compras restauradas: {n}.',
   'Pronto: {produto}!': '¡Listo: {produto}!',
   'Clube CapiFind': 'Club CapiFind',
-  'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
-      'Sin anuncios · pistas ilimitadas · todos los niveles del día '
-      'anteriores',
+  'Sem anúncios · dicas ilimitadas · marcar automático · todas as fases do dia anteriores': 'Sin anuncios · pistas ilimitadas · marcado automático · todos los niveles del día anteriores',
   'Você já é do Clube CapiFind': 'Ya eres del Club CapiFind',
   'Você já é do clube. Boa procura!': 'Ya eres del club. ¡Buena búsqueda!',
   'Assinar {produto}, {preco}': 'Suscribirse a {produto}, {preco}',

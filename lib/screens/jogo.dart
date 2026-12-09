@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../core/automatico.dart';
 import '../core/calendario.dart';
 import '../core/partida.dart';
 import '../core/puzzle.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
+import '../services/progresso.dart';
 import '../ui/desenhos.dart';
 import '../ui/tabuleiro.dart';
 import '../ui/tema.dart';
@@ -65,7 +67,19 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
   bool _cartaoSemGotas = false;
   int _errosVistos = 0;
 
+  /// O jogador viu o anúncio premiado e liberou o Automático. Vale para
+  /// esta tela inteira (inclusive se reiniciar ou recomeçar a fase), não
+  /// para a próxima.
+  bool _automaticoLiberado = false;
+
   Puzzle get p => widget.jogo.puzzle;
+
+  /// O jogador pode ligar o Automático agora (regra em core/automatico.dart).
+  bool _podeAutomatico(Progresso prog) => podeUsarAutomatico(
+    clube: prog.clube,
+    fase: widget.jogo.fase,
+    liberadoPorAnuncio: _automaticoLiberado,
+  );
 
   @override
   void didChangeDependencies() {
@@ -73,8 +87,12 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     if (_iniciado) return;
     _iniciado = true;
     final prog = Escopo.of(context).progresso;
-    _partida = Partida(p, marcarAutomatico: prog.marcarAutomatico)
-      ..addListener(_aoMudar);
+    // A preferência salva só liga o Automático para quem tem direito a ele
+    // nesta partida; ela mesma fica guardada como está.
+    _partida = Partida(
+      p,
+      marcarAutomatico: prog.marcarAutomatico && _podeAutomatico(prog),
+    )..addListener(_aoMudar);
     _relogio = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -360,6 +378,54 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     return false;
   }
 
+  // ---------- marcar automático ----------
+
+  /// Liga ou desliga o Automático. Desligar é sempre possível; ligar sem
+  /// direito abre o cartão do Automático (anúncio ou Clube).
+  Future<void> _alternarAutomatico() async {
+    final prog = Escopo.of(context).progresso;
+    final ligar = !_partida.marcarAutomatico;
+    if (ligar && !_podeAutomatico(prog)) {
+      if (_terminou || _partida.travada) return;
+      final liberou = await _liberarAutomatico();
+      if (!liberou || !mounted || _partida.marcarAutomatico) return;
+    }
+    _partida.marcarAutomatico = ligar;
+    prog.definirMarcarAutomatico(ligar);
+  }
+
+  /// Cartão do Automático para quem não tem direito: anúncio premiado
+  /// (libera nesta partida) ou a loja do Clube. true = pode ligar agora.
+  Future<bool> _liberarAutomatico() async {
+    final s = Escopo.of(context);
+    final escolha = await showDialog<String>(
+      context: context,
+      builder: (_) => _CartaoAutomatico(videos: s.anuncios.temVideos),
+    );
+    if (!mounted) return false;
+    if (escolha == 'anuncio') {
+      // Premiado pedido pelo jogador: a política permite durante a
+      // partida. Sem vídeo, o próprio serviço avisa.
+      _partida.pausar();
+      final ok = await s.anuncios.mostrarPremiado(
+        premio: tr('o Automático nesta fase'),
+      );
+      _partida.retomar();
+      if (!mounted || !ok) return false;
+      setState(() => _automaticoLiberado = true);
+      _aviso(tr('Automático liberado nesta fase!'), icone: Icons.auto_awesome);
+      return true;
+    }
+    if (escolha == 'clube') {
+      _partida.pausar();
+      await Navigator.of(context)
+          .push(MaterialPageRoute<void>(builder: (_) => const TelaLoja()));
+      _partida.retomar();
+      return mounted && _podeAutomatico(s.progresso);
+    }
+    return false;
+  }
+
   void _aviso(String texto, {IconData? icone}) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -571,16 +637,17 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                         _BotaoDaBarra(
                           rotulo: _partida.marcarAutomatico
                               ? tr('Marcar automático ligado')
-                              : tr('Marcar automático desligado'),
+                              : _podeAutomatico(prog)
+                              ? tr('Marcar automático desligado')
+                              : tr('Marcar automático, recurso do Clube'),
                           texto: tr('Automático'),
                           icone: Icons.auto_awesome_rounded,
                           ligado: _partida.marcarAutomatico,
                           alternavel: true,
-                          aoTocar: () {
-                            final v = !_partida.marcarAutomatico;
-                            _partida.marcarAutomatico = v;
-                            prog.definirMarcarAutomatico(v);
-                          },
+                          bloqueado:
+                              !_partida.marcarAutomatico &&
+                              !_podeAutomatico(prog),
+                          aoTocar: _alternarAutomatico,
                         ),
                       ],
                     ),
@@ -649,6 +716,7 @@ class _BotaoDaBarra extends StatelessWidget {
     this.selo,
     this.ligado = false,
     this.alternavel = false,
+    this.bloqueado = false,
   });
 
   final String rotulo;
@@ -660,6 +728,9 @@ class _BotaoDaBarra extends StatelessWidget {
 
   /// Botão de liga/desliga (anuncia o estado para a acessibilidade).
   final bool alternavel;
+
+  /// Recurso do Clube ainda não liberado: um cadeado no canto.
+  final bool bloqueado;
 
   @override
   Widget build(BuildContext context) {
@@ -731,6 +802,25 @@ class _BotaoDaBarra extends StatelessWidget {
                             selo!,
                             textAlign: TextAlign.center,
                             style: Tema.titulo(15, cor: Colors.white),
+                          ),
+                        ),
+                      ),
+                    if (bloqueado)
+                      Positioned(
+                        top: -8,
+                        right: -6,
+                        child: Container(
+                          key: const ValueKey('cadeado'),
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            color: Tema.ouro,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Tema.creme, width: 2),
+                          ),
+                          child: const Icon(
+                            Icons.lock_rounded,
+                            size: 15,
+                            color: Tema.madeiraEscura,
                           ),
                         ),
                       ),
@@ -1064,6 +1154,112 @@ class _CartaoSemGotas extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cartão do Automático para quem não tem direito a ele. Devolve
+/// 'anuncio', 'clube' ou null (agora não).
+class _CartaoAutomatico extends StatelessWidget {
+  const _CartaoAutomatico({required this.videos});
+
+  /// Há anúncios de verdade. Sem eles (site), o botão libera direto.
+  final bool videos;
+
+  @override
+  Widget build(BuildContext context) {
+    final rotuloLiberar = videos
+        ? tr('Ver anúncio e liberar o Automático nesta fase')
+        : tr('Liberar o Automático nesta fase');
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.all(20),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Painel(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'assets/capi/aponta_caramelo.webp',
+                        height: 88,
+                      ),
+                      const SizedBox(height: 6),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          tr('Marcar automático'),
+                          textAlign: TextAlign.center,
+                          style: Tema.titulo(26, cor: Tema.laranja),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        tr(
+                          'Ao pôr uma capivara, as casas que ela descarta '
+                          'ganham folhinha.',
+                        ),
+                        textAlign: TextAlign.center,
+                        style: Tema.texto(16),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        videos
+                            ? tr(
+                                'É do Clube CapiFind. Veja um anúncio para '
+                                'usar nesta fase.',
+                              )
+                            : tr('É do Clube CapiFind.'),
+                        textAlign: TextAlign.center,
+                        style: Tema.texto(16, cor: Tema.madeiraEscura),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              BotaoGrande(
+                rotulo: rotuloLiberar,
+                texto: videos ? tr('Ver anúncio') : tr('Liberar nesta fase'),
+                icone: videos
+                    ? Icons.ondemand_video_rounded
+                    : Icons.auto_awesome_rounded,
+                cor: Tema.turquesa,
+                corBorda: Tema.turquesaEscura,
+                largura: double.infinity,
+                altura: 56,
+                tamanhoTexto: 19,
+                aoTocar: () => Navigator.of(context).pop('anuncio'),
+              ),
+              const SizedBox(height: 12),
+              BotaoGrande(
+                rotulo: tr('Conhecer o Clube'),
+                texto: tr('Conhecer o Clube'),
+                icone: Icons.workspace_premium_rounded,
+                largura: double.infinity,
+                altura: 56,
+                tamanhoTexto: 19,
+                aoTocar: () => Navigator.of(context).pop('clube'),
+              ),
+              const SizedBox(height: 8),
+              Semantics(
+                label: tr('Agora não'),
+                button: true,
+                excludeSemantics: true,
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(tr('Agora não'), style: Tema.texto(16)),
+                ),
+              ),
+            ],
           ),
         ),
       ),

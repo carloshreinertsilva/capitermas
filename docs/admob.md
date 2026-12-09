@@ -105,6 +105,10 @@ anúncios ficam limitados.
   primeiros 5 minutos, 6 minutos entre anúncios de tela cheia, nunca para
   "Sem anúncios" ou Clube) e `AnunciosReais`, que aplica a política e pede
   à entrega.
+- Exceção ao "nada na partida": o **premiado pedido pelo jogador** pode
+  aparecer durante a partida. É o mesmo bloco premiado para tudo (dica,
+  lupa e liberar o "marcar automático" na fase, para quem não é do Clube;
+  regra em `lib/core/automatico.dart`); o prêmio é decidido pelo app.
 - `lib/services/admob_sdk.dart`: a entrega pelo SDK (consentimento,
   pré-carregamento de um premiado e um intersticial, validade de 55 min).
 - Premiado sem vídeo (rede, sem preenchimento): aviso amigável, sem
@@ -112,4 +116,5 @@ anúncios ficam limitados.
 - Público de 13+ (não é app infantil): `maxAdContentRating: PG`, como no
   CapiBlocks; sem `tagForChildDirectedTreatment`.
 - Web (site de demonstração): sem AdMob. Nenhum intersticial; "Ver anúncio"
-  vira "Ganhar 1 dica" / "Continuar (+1 lupa)", sem vídeo.
+  vira "Ganhar 1 dica" / "Continuar (+1 lupa)" / "Liberar nesta fase", sem
+  vídeo.

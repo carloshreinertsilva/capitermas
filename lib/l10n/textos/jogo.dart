@@ -63,6 +63,19 @@ const Map<String, String> enJogo = {
   'Marcar automático ligado': 'Auto-mark on',
   'Marcar automático desligado': 'Auto-mark off',
   'Automático': 'Auto',
+  // Automático do Clube (screens/jogo.dart).
+  'Marcar automático, recurso do Clube': 'Auto-mark, a Club feature',
+  'o Automático nesta fase': 'auto-mark for this level',
+  'Automático liberado nesta fase!': 'Auto-mark unlocked for this level!',
+  'Ver anúncio e liberar o Automático nesta fase':
+      'Watch an ad to unlock auto-mark for this level',
+  'Liberar o Automático nesta fase': 'Unlock auto-mark for this level',
+  'É do Clube CapiFind. Veja um anúncio para usar nesta fase.':
+      'It’s a CapiFind Club feature. Watch an ad to use it on this level.',
+  'É do Clube CapiFind.': 'It’s a CapiFind Club feature.',
+  'Ver anúncio': 'Watch ad',
+  'Liberar nesta fase': 'Unlock for this level',
+  'Conhecer o Clube': 'See the Club',
   'Recomeçar a fase?': 'Restart the level?',
   'O tabuleiro fica limpo. O tempo, os erros e as lupas continuam como '
           'estão.':
@@ -213,6 +226,21 @@ const Map<String, String> esJogo = {
   'Marcar automático ligado': 'Marcado automático activado',
   'Marcar automático desligado': 'Marcado automático desactivado',
   'Automático': 'Automático',
+  // Automático do Clube (screens/jogo.dart).
+  'Marcar automático, recurso do Clube': 'Marcado automático, función del Club',
+  'o Automático nesta fase': 'el marcado automático en este nivel',
+  'Automático liberado nesta fase!':
+      '¡Marcado automático activado en este nivel!',
+  'Ver anúncio e liberar o Automático nesta fase':
+      'Ver un anuncio para activar el marcado automático en este nivel',
+  'Liberar o Automático nesta fase':
+      'Activar el marcado automático en este nivel',
+  'É do Clube CapiFind. Veja um anúncio para usar nesta fase.':
+      'Es del Club CapiFind. Mira un anuncio para usarlo en este nivel.',
+  'É do Clube CapiFind.': 'Es del Club CapiFind.',
+  'Ver anúncio': 'Ver anuncio',
+  'Liberar nesta fase': 'Activar en este nivel',
+  'Conhecer o Clube': 'Conocer el Club',
   'Recomeçar a fase?': '¿Reiniciar el nivel?',
   'O tabuleiro fica limpo. O tempo, os erros e as lupas continuam como '
           'estão.':

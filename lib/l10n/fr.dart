@@ -141,6 +141,7 @@ const Map<String, String> fr = {
       'indice, 1 au-delà.',
   'Fechar como jogar': 'Fermer Comment jouer',
   'Marcar automático': 'Marquage auto',
+  'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.': 'Réservé au Club : gratuit jusqu’au niveau {n} ; ensuite, une pub le débloque à chaque niveau.',
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'Quand tu poses un capybara, les cases qu’il exclut reçoivent une '
       'feuille.',
@@ -217,6 +218,18 @@ const Map<String, String> fr = {
   'Marcar automático ligado': 'Marquage auto activé',
   'Marcar automático desligado': 'Marquage auto désactivé',
   'Automático': 'Auto',
+  // Automático do Clube (screens/jogo.dart).
+  'Marcar automático, recurso do Clube': 'Marquage auto, réservé au Club',
+  'o Automático nesta fase': 'le marquage auto pour ce niveau',
+  'Automático liberado nesta fase!': 'Marquage auto débloqué pour ce niveau !',
+  'Ver anúncio e liberar o Automático nesta fase':
+      'Voir une pub pour débloquer le marquage auto sur ce niveau',
+  'Liberar o Automático nesta fase': 'Débloquer le marquage auto sur ce niveau',
+  'É do Clube CapiFind. Veja um anúncio para usar nesta fase.': 'C’est réservé au Club CapiFind. Regarde une pub pour l’utiliser sur ce niveau.',
+  'É do Clube CapiFind.': 'C’est réservé au Club CapiFind.',
+  'Ver anúncio': 'Voir une pub',
+  'Liberar nesta fase': 'Débloquer pour ce niveau',
+  'Conhecer o Clube': 'Découvrir le Club',
   'Recomeçar a fase?': 'Recommencer le niveau ?',
   'O tabuleiro fica limpo. O tempo, os erros e as lupas continuam como '
           'estão.':
@@ -346,8 +359,7 @@ const Map<String, String> fr = {
   'Compras restauradas: {n}.': 'Achats restaurés : {n}.',
   'Pronto: {produto}!': 'C’est fait : {produto} !',
   'Clube CapiFind': 'Club CapiFind',
-  'Sem anúncios · dicas ilimitadas · todas as fases do dia anteriores':
-      'Sans pub · indices illimités · tous les anciens défis du jour',
+  'Sem anúncios · dicas ilimitadas · marcar automático · todas as fases do dia anteriores': 'Sans pub · indices illimités · marquage auto · tous les anciens défis du jour',
   'Você já é do Clube CapiFind': 'Tu fais déjà partie du Club CapiFind',
   'Você já é do clube. Boa procura!':
       'Tu fais déjà partie du club. Bonne chasse !',

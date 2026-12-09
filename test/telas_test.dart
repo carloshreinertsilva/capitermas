@@ -414,4 +414,147 @@ void main() {
     expect(find.byType(BalaoDeErro), findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
+
+  group('marcar automático do Clube', () {
+    /// Libera as fases até [fase] e já mostra os tutoriais.
+    void prepararAte(Servicos s, int fase) {
+      for (final t in ['regras', 'pedra', 'laranja']) {
+        s.progresso.marcarTutorial(t);
+      }
+      for (var f = 1; f < fase; f++) {
+        s.progresso.registrarFase(f, const Duration(seconds: 30), 0, erros: 0);
+      }
+    }
+
+    Future<void> abrir(WidgetTester tester, int fase) async {
+      await tester.pump();
+      await tocar(tester, 'Fases');
+      await tocar(tester, RegExp('^Fase $fase,'));
+      expect(find.text('Fase $fase'), findsOneWidget);
+    }
+
+    final cadeado = find.byKey(const ValueKey('cadeado'));
+
+    testWidgets('fase grátis: liga sem anúncio, sem cadeado', (tester) async {
+      final s = await montar(tester, const Size(360, 640));
+      prepararAte(s, 5);
+      s.progresso.definirMarcarAutomatico(true);
+      await abrir(tester, 5);
+      expect(find.bySemanticsLabel('Marcar automático ligado'), findsOneWidget);
+      expect(cadeado, findsNothing);
+      await tocar(tester, 'Marcar automático ligado');
+      await tocar(tester, 'Marcar automático desligado');
+      expect(find.text('Anúncio (simulado)'), findsNothing);
+      expect(find.bySemanticsLabel('Marcar automático ligado'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets(
+      'bloqueado → anúncio → liberado na partida, e só nela; a preferência '
+      'fica guardada',
+      (tester) async {
+        final s = await montar(tester, const Size(360, 640));
+        prepararAte(s, 6);
+        // Preferência ligada (de quando era do Clube) e "Sem anúncios":
+        // nada disso liga o Automático na fase 6.
+        s.progresso
+          ..definirMarcarAutomatico(true)
+          ..definirSemAnuncios(true);
+        await abrir(tester, 6);
+        final bloqueado = find.bySemanticsLabel(
+          'Marcar automático, recurso do Clube',
+        );
+        expect(bloqueado, findsOneWidget);
+        expect(cadeado, findsOneWidget);
+        expect(s.progresso.marcarAutomatico, isTrue);
+
+        // "Agora não": continua bloqueado.
+        await tocar(tester, bloqueado);
+        expect(find.text('Marcar automático'), findsOneWidget);
+        expect(find.bySemanticsLabel('Conhecer o Clube'), findsOneWidget);
+        await tocar(tester, 'Agora não');
+        expect(bloqueado, findsOneWidget);
+
+        // Anúncio assistido até o fim: liga.
+        await tocar(tester, bloqueado);
+        await tocar(tester, 'Ver anúncio e liberar o Automático nesta fase');
+        expect(find.text('Anúncio (simulado)'), findsOneWidget);
+        expect(
+          find.text('Assista até o fim para ganhar o Automático nesta fase.'),
+          findsOneWidget,
+        );
+        for (var i = 0; i < 35; i++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
+        await tocar(tester, 'Fechar anúncio');
+        expect(
+          find.bySemanticsLabel('Marcar automático ligado'),
+          findsOneWidget,
+        );
+        expect(cadeado, findsNothing);
+        expect(find.text('Automático liberado nesta fase!'), findsOneWidget);
+
+        // O aviso some sozinho (ele fica sobre a barra de botões).
+        await tester.pump(const Duration(seconds: 3));
+        await tester.pump(const Duration(seconds: 1));
+
+        // Desliga e liga de novo na mesma partida: sem outro anúncio.
+        await tocar(tester, 'Marcar automático ligado');
+        expect(cadeado, findsNothing);
+        await tocar(tester, 'Marcar automático desligado');
+        expect(find.text('Anúncio (simulado)'), findsNothing);
+        expect(
+          find.bySemanticsLabel('Marcar automático ligado'),
+          findsOneWidget,
+        );
+
+        // Outra partida da fase 6: volta a ficar bloqueado.
+        await tocar(tester, 'Voltar');
+        await tocar(tester, RegExp('^Fase 6,'));
+        expect(bloqueado, findsOneWidget);
+        expect(s.progresso.marcarAutomatico, isTrue);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+
+    testWidgets('Clube: começa ligado pela preferência, em qualquer fase', (
+      tester,
+    ) async {
+      final s = await montar(tester, const Size(360, 640));
+      prepararAte(s, 6);
+      s.progresso
+        ..definirMarcarAutomatico(true)
+        ..definirClube(true);
+      await abrir(tester, 6);
+      expect(find.bySemanticsLabel('Marcar automático ligado'), findsOneWidget);
+      expect(cadeado, findsNothing);
+      // Deixou de ser do Clube: a próxima partida respeita a regra.
+      s.progresso.definirClube(false);
+      await tocar(tester, 'Voltar');
+      await tocar(tester, RegExp('^Fase 6,'));
+      expect(
+        find.bySemanticsLabel('Marcar automático, recurso do Clube'),
+        findsOneWidget,
+      );
+      expect(s.progresso.marcarAutomatico, isTrue);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('"Conhecer o Clube" leva à loja', (tester) async {
+      final s = await montar(tester, const Size(360, 640));
+      prepararAte(s, 6);
+      await abrir(tester, 6);
+      await tocar(tester, 'Marcar automático, recurso do Clube');
+      await tocar(tester, 'Conhecer o Clube', quadros: 8);
+      expect(find.text('Clube CapiFind'), findsOneWidget);
+      expect(
+        find.text(
+          'Sem anúncios · dicas ilimitadas · marcar automático · '
+          'todas as fases do dia anteriores',
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/automatico.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
 import '../services/links.dart';
@@ -164,9 +165,19 @@ class TelaConfiguracoes extends StatelessWidget {
                             children: [
                               _Interruptor(
                                 titulo: tr('Marcar automático'),
-                                subtitulo: tr(
-                                  'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.',
-                                ),
+                                // Quem não é do Clube fica sabendo aqui
+                                // que o recurso é do Clube (regra em
+                                // core/automatico.dart).
+                                subtitulo: [
+                                  tr(
+                                    'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.',
+                                  ),
+                                  if (!prog.clube)
+                                    tr(
+                                      'Recurso do Clube: grátis até a fase {n}; depois, um anúncio libera em cada fase.',
+                                      {'n': ultimaFaseComAutomaticoGratis},
+                                    ),
+                                ].join(' '),
                                 valor: prog.marcarAutomatico,
                                 aoMudar: prog.definirMarcarAutomatico,
                               ),

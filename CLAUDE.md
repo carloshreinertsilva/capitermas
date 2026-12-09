@@ -36,7 +36,14 @@ publicação do site: veja o `README.md`.
 - Anúncios seguem `PoliticaDeAnuncios` em `lib/services/anuncios.dart`: sem
   banner, nada durante a partida, intersticial só entre fases, nunca antes
   da fase 6 nem nos primeiros 5 minutos, 6 minutos entre anúncios, nunca
-  para quem comprou "Sem anúncios" ou é do Clube.
+  para quem comprou "Sem anúncios" ou é do Clube. Exceção: o anúncio
+  **premiado pedido pelo jogador** pode aparecer durante a partida (dica,
+  lupa e liberar o "marcar automático" na fase).
+- O "marcar automático" é do Clube: a regra fica em
+  `lib/core/automatico.dart` (grátis para todos até a fase
+  `ultimaFaseComAutomaticoGratis`; fora isso, anúncio premiado libera só
+  naquela partida; "Sem anúncios" sozinho não dá direito; fase do dia não
+  é grátis).
 - Anúncios (AdMob) e compras (`in_app_purchase`) são de verdade desde a
   0.2.0 (`docs/admob.md`, `docs/compras.md`); a versão simulada fica só
   para os testes e a web em depuração. IDs do AdMob num lugar só
