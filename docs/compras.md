@@ -14,10 +14,16 @@ do código (`lib/services/loja.dart`) e **precisam ser iguais nas lojas**.
 | `dicas_5` | Consumível (Play: produto no app) | R$ 4,90 | +5 dicas |
 | `dicas_20` | Consumível (Play: produto no app) | R$ 12,90 | +20 dicas |
 
-Clube CapiFind: sem anúncios, dicas ilimitadas, continuar sem anúncio
-quando as lupas acabam e todas as fases do dia anteriores. O preço que o
-jogador vê é **o que a loja devolve** (na moeda dele); o do código só
-aparece na web e enquanto a loja não respondeu.
+Clube CapiFind: sem anúncios, dicas ilimitadas, marcar automático,
+continuar sem anúncio quando as lupas acabam e todas as fases do dia
+anteriores (a tela da loja e as fichas citam os quatro primeiros). O preço
+que o jogador vê é **o que a loja devolve** (na moeda dele). Enquanto a
+loja não respondeu, o botão mostra "Ver preço": o preço em reais do código
+só aparece na loja simulada (testes e web em depuração).
+
+Descrição do Clube no app (`lib/services/loja.dart`, mesma nos dois
+planos): "Sem anúncios, dicas ilimitadas, marcar automático e todas as
+fases do dia anteriores." Use o mesmo texto nas lojas.
 
 ## Google Play Console
 
@@ -44,7 +50,7 @@ produtos. E o perfil de pagamentos (conta do comerciante) ativo.
      compra o **plano básico**. Se criar uma oferta depois, o app continua
      escolhendo o plano básico.
    - Benefícios a listar na ficha: "Sem anúncios", "Dicas ilimitadas",
-     "Todas as fases do dia anteriores".
+     "Marcar automático", "Todas as fases do dia anteriores".
 3. Converta os preços para outros países com **"Atualizar preços
    internacionais"** (a Play sugere pelo câmbio) ou deixe só onde o app é
    vendido.
@@ -82,10 +88,21 @@ produtos. E o perfil de pagamentos (conta do comerciante) ativo.
 - **Restaurar compras** (loja e configurações): no iPhone pergunta antes à
   App Store (`AppStore.sync`, pode pedir a senha do Apple ID), como a Apple
   espera; traz de volta o "Sem anúncios" e o Clube.
-- Loja indisponível ou produto que não veio: o item aparece desabilitado,
-  com aviso; nada trava.
-- **Web** (site de demonstração): não há loja. Os itens aparecem
-  desabilitados, com "As compras só podem ser feitas no app para Android e
+- Loja indisponível ou produto que não veio (diretriz 2.1(b) da Apple: as
+  compras têm de estar sempre alcançáveis): os 5 produtos continuam na
+  tela, com botão ativo e "Ver preço". "Conectando à loja…" enquanto
+  espera (até 20 s, `LojaDasLojas.limiteDaConsulta`); depois, um aviso
+  com "Tentar de novo". Tocar num produto que não veio pergunta à loja de
+  novo e, sem resposta, avisa por cima da tela. Nada fica carregando para
+  sempre. O caminho do revisor está em `test/revisao_lojas_test.dart`.
+- "Restaurar compras" fica no topo da loja (diretriz 3.1.1), logo abaixo
+  da barra, e também nas configurações.
+- Quem já é do Clube continua vendo os dois planos; o atual aparece
+  marcado ("Seu plano atual") quando a loja diz qual é. O link
+  "Gerenciar assinatura" abre a página de assinaturas da App Store ou do
+  Google Play.
+- **Web** (site de demonstração): não há loja. Os itens aparecem; tocar
+  neles avisa "As compras só podem ser feitas no app para Android e
   iPhone". A loja simulada (diálogo "Compra simulada") só existe em
   depuração e nos testes; numa compilação de lançamento nada é entregue
   sem loja.
