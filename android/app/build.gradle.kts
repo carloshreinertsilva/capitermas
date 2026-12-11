@@ -53,6 +53,15 @@ android {
 
     buildTypes {
         release {
+            // Sem R8 (encolher/ofuscar) no lançamento. O plugin do Flutter
+            // liga o R8 por padrão, e dois outros apps do mesmo dono já
+            // tiveram versão de lançamento que não abria porque ele tirou
+            // classes usadas por nome (Kotlin/shared_preferences num,
+            // WorkManager do AdMob no outro). O APK fica um pouco maior, mas
+            // abre igual à versão de teste. As regras de
+            // proguard-rules.pro ficam para o dia em que o R8 voltar.
+            isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = if (uploadStoreFile != null) {
                 signingConfigs.getByName("upload")
             } else {
