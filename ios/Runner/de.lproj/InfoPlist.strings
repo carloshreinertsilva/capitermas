@@ -1,0 +1,3 @@
+/* Texto do pedido de rastreamento (ATT) neste idioma. O valor base, em
+   inglês, fica no Info.plist. */
+"NSUserTrackingUsageDescription" = "Damit wird die Werbung für dich relevanter und CapiFind! bleibt kostenlos.";

@@ -5,10 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
 import 'l10n/idioma.dart';
+import 'screens/carregamento.dart';
 import 'screens/inicio.dart';
 import 'servicos.dart';
 import 'services/admob.dart';
 import 'services/anuncios.dart';
+import 'services/audio.dart';
 import 'services/loja.dart';
 import 'services/loja_plataforma.dart';
 import 'services/progresso.dart';
@@ -20,38 +22,54 @@ const bool modoTeste = bool.fromEnvironment('TESTE');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (modoTeste) SemanticsBinding.instance.ensureSemantics();
-
-  final fases = await Fases.carregar();
-  final progresso = await Progresso.carregar(
-    totalDeFases: fases.campanha.length,
-  );
   if (modoTeste) {
+    SemanticsBinding.instance.ensureSemantics();
     // Os testes do navegador rodam em português, a não ser que o endereço
     // peça outro idioma (`?lang=en`, `?lang=es`).
     Lingua.aparelho = () => Uri.base.queryParameters['lang'] ?? 'pt';
   }
+  // A tela de carregamento já fala o idioma do aparelho; o salvo vem logo
+  // depois, com o progresso.
+  Lingua.atual.value = escolherIdioma(idiomaAutomatico);
+  runApp(
+    AberturaDoJogo(
+      carregar: carregarJogo,
+      // Depois do primeiro quadro da tela inicial: o consentimento (UMP)
+      // aparece por cima do jogo, e só depois dele algum anúncio é pedido.
+      aoAbrir: (s) {
+        unawaited(s.anuncios.iniciar());
+        unawaited(s.loja.iniciar());
+      },
+    ),
+  );
+}
+
+/// Carrega as fases e o progresso e monta os serviços (anúncios, loja,
+/// áudio). Cada etapa acende uma folhinha da tela de carregamento.
+Future<Servicos> carregarJogo(VoidCallback avancar) async {
+  final fases = await Fases.carregar();
+  avancar();
+  final progresso = await Progresso.carregar(
+    totalDeFases: fases.campanha.length,
+  );
+  avancar();
   Lingua.atual.value = escolherIdioma(progresso.idioma);
   final navegador = GlobalKey<NavigatorState>();
 
-  final anuncios = criarAnuncios(navegador: navegador, progresso: progresso);
+  final audio = Audio(progresso: progresso, motor: MotorAudioplayers());
+  final anuncios = criarAnuncios(navegador: navegador, progresso: progresso)
+    // A música abaixa e pausa enquanto um anúncio ocupa a tela.
+    ..aoTelaCheia = audio.emAnuncio;
   final loja = criarLoja(navegador: navegador, progresso: progresso);
-
-  runApp(
-    CapiTermasApp(
-      servicos: Servicos(
-        fases: fases,
-        progresso: progresso,
-        anuncios: anuncios,
-        loja: loja,
-        navegador: navegador,
-      ),
-    ),
+  avancar();
+  return Servicos(
+    fases: fases,
+    progresso: progresso,
+    anuncios: anuncios,
+    loja: loja,
+    navegador: navegador,
+    audio: audio,
   );
-  // Depois do primeiro quadro: o consentimento (UMP) aparece por cima do
-  // jogo, e só depois dele algum anúncio é pedido.
-  unawaited(anuncios.iniciar());
-  unawaited(loja.iniciar());
 }
 
 /// AdMob no Android e no iPhone. Na web não há AdMob: anúncios
@@ -114,6 +132,8 @@ class _CapiTermasAppState extends State<CapiTermasApp>
     super.initState();
     Lingua.atual.addListener(_trocouIdioma);
     WidgetsBinding.instance.addObserver(this);
+    // A tela inicial está aparecendo: a música do menu começa junto.
+    servicos.audio.comecar();
   }
 
   @override
@@ -121,6 +141,21 @@ class _CapiTermasAppState extends State<CapiTermasApp>
     WidgetsBinding.instance.removeObserver(this);
     Lingua.atual.removeListener(_trocouIdioma);
     super.dispose();
+  }
+
+  /// A música pausa com o app em segundo plano e volta com ele.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        servicos.audio.emSegundoPlano(false);
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+        servicos.audio.emSegundoPlano(true);
+      case AppLifecycleState.inactive:
+        break;
+    }
   }
 
   /// No automático, acompanha o idioma do aparelho se ele mudar.
@@ -146,12 +181,16 @@ class _CapiTermasAppState extends State<CapiTermasApp>
   Widget build(BuildContext context) {
     return Escopo(
       servicos: servicos,
-      child: MaterialApp(
-        title: 'CapiFind!',
-        debugShowCheckedModeBanner: false,
-        navigatorKey: servicos.navegador,
-        theme: Tema.dados,
-        home: const TelaInicio(),
+      // No navegador, o som só pode começar depois do primeiro toque.
+      child: Listener(
+        onPointerDown: (_) => servicos.audio.liberar(),
+        child: MaterialApp(
+          title: 'CapiFind!',
+          debugShowCheckedModeBanner: false,
+          navigatorKey: servicos.navegador,
+          theme: Tema.dados,
+          home: const TelaInicio(),
+        ),
       ),
     );
   }

@@ -83,6 +83,8 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter pub get
+      - name: IDs do AdMob prontos para produção
+        run: dart run tool/verificar_ids.dart
       - name: Memória do Gradle
         run: |
           mkdir -p ~/.gradle

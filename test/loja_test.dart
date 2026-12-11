@@ -163,8 +163,9 @@ void main() {
     final l = await abrir();
     expect(l.preco(produtoPorId('dicas_5')), 'US\$ 1.99');
     expect(l.temProduto('dicas_5'), isTrue);
-    // Produto que a loja não devolveu: preço de reserva e indisponível.
-    expect(l.preco(produtoPorId('sem_anuncios')), r'R$ 14,90');
+    // Produto que a loja não devolveu: sem preço (a tela mostra "Ver
+    // preço", nunca o valor fixo em reais) e indisponível.
+    expect(l.preco(produtoPorId('sem_anuncios')), isNull);
     expect(l.temProduto('sem_anuncios'), isFalse);
     expect(await l.comprar('sem_anuncios'), ResultadoCompra.indisponivel);
     expect(progresso.semAnuncios, isFalse);

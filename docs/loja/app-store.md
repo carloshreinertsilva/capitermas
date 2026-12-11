@@ -50,7 +50,7 @@ Encontre o capi! 60 fases de lógica no tabuleiro, uma fase nova todo dia e dica
 quebra-cabeça,lógica,capivara,puzzle,tabuleiro,raciocínio,desafio,cérebro,dedução,offline
 ```
 
-**Descrição** (1424/4000)
+**Descrição** (1931/4000)
 ```text
 As capivaras se esconderam no tabuleiro! No CapiFind!, cada fase é um puzzle de lógica: um tabuleiro de blocos coloridos com capivaras escondidas, e a sua missão é descobrir onde cada uma está só pensando.
 
@@ -74,9 +74,13 @@ Procurou a capivara onde ela não está? Aparece "Não tem capi aqui!" e você p
 A campanha tem 60 fases que vão apresentando aos poucos tabuleiros maiores, pedras e laranjas. E todo dia tem uma fase nova para manter a cabeça afiada.
 
 NO SEU RITMO
-Cores alegres e capivaras fofas. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
+Visual limpo e partidas curtas, para exercitar o raciocínio em qualquer pausa do dia. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
 
 Encontre o capi!
+
+Clube CapiFind (assinatura mensal ou anual, renovação automática): sem anúncios, dicas ilimitadas, marcar automático e todas as fases do dia anteriores. O valor é cobrado na sua conta Apple e a assinatura renova automaticamente, a menos que seja cancelada pelo menos 24 horas antes do fim do período atual, em Ajustes › seu nome › Assinaturas.
+Termos de uso: https://capitermas.vercel.app/termos/
+Privacidade: https://capitermas.vercel.app/privacidade/
 ```
 
 **Novidades desta versão** (110/4000)
@@ -106,7 +110,7 @@ Find the capy! 60 logic puzzles on the board, a new daily puzzle and hints that 
 puzzle,logic,capybara,board,brain,deduction,grid,daily,offline,cozy,mind,challenge
 ```
 
-**Descrição** (1437/4000)
+**Descrição** (1925/4000)
 ```text
 The capybaras are hiding on the board! In CapiFind!, every level is a logic puzzle: a board of colorful blocks with hidden capybaras, and your job is to work out where each one is just by thinking.
 
@@ -130,9 +134,13 @@ Looked for a capybara where there is none? "No capy here!" pops up and you lose 
 The campaign has 60 levels that slowly introduce bigger boards, rocks and oranges. And every day brings a new puzzle to keep your mind sharp.
 
 AT YOUR OWN PACE
-Cheerful colors and adorable capybaras. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
+Clean visuals and short sessions to exercise your reasoning in any break of the day. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
 
 Find the capy!
+
+CapiFind Club (monthly or yearly subscription, auto-renewing): no ads, unlimited hints, auto-mark and every past Daily Puzzle. Payment is charged to your Apple Account, and the subscription renews automatically unless it is cancelled at least 24 hours before the end of the current period, in Settings › your name › Subscriptions.
+Terms of Use: https://capitermas.vercel.app/termos/
+Privacy Policy: https://capitermas.vercel.app/privacidade/
 ```
 
 **Novidades desta versão** (107/4000)
@@ -162,7 +170,7 @@ Puzzle de lógica en el tablero
 rompecabezas,lógica,capibara,puzzle,tablero,mente,deducción,desafío,diario,offline
 ```
 
-**Descrição** (1511/4000)
+**Descrição** (2031/4000)
 ```text
 ¡Las capibaras se escondieron en el tablero! En CapiFind!, cada nivel es un puzzle de lógica: un tablero de bloques de colores con capibaras escondidas, y tu misión es descubrir dónde está cada una solo pensando.
 
@@ -186,9 +194,13 @@ PISTAS QUE ENSEÑAN
 La campaña tiene 60 niveles que presentan poco a poco tableros más grandes, piedras y naranjas. Y cada día hay un nivel nuevo para mantener la mente despierta.
 
 A TU RITMO
-Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
+Diseño limpio y partidas cortas para ejercitar el razonamiento en cualquier pausa del día. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
 
 ¡Encuentra al capi!
+
+Club CapiFind (suscripción mensual o anual, renovación automática): sin anuncios, pistas ilimitadas, marcado automático y todos los niveles del día anteriores. El pago se carga a tu cuenta de Apple y la suscripción se renueva automáticamente, salvo que la canceles al menos 24 horas antes del fin del período actual, en Ajustes › tu nombre › Suscripciones.
+Términos de uso: https://capitermas.vercel.app/termos/
+Privacidad: https://capitermas.vercel.app/privacidade/
 ```
 
 **Novidades desta versão** (124/4000)
@@ -222,7 +234,7 @@ Trouve le capi ! 60 puzzles de logique sur une grille, un nouveau défi chaque j
 casse-tête,logique,capybara,puzzle,grille,cerveau,déduction,défi,quotidien,offline,réflexion
 ```
 
-**Descrição** (1655/4000)
+**Descrição** (2181/4000)
 ```text
 Les capybaras se sont cachés sur la grille ! Dans CapiFind!, chaque niveau est un puzzle de logique : une grille de blocs colorés avec des capybaras cachés, et ta mission est de trouver où est chacun, rien qu’en réfléchissant.
 
@@ -246,21 +258,18 @@ Tu as cherché un capybara là où il n’y en a pas ? « Pas de capi ici ! » s
 La campagne compte 60 niveaux qui font découvrir peu à peu des grilles plus grandes, des pierres et des oranges. Et chaque jour, un nouveau défi pour garder l’esprit vif.
 
 À TON RYTHME
-Des couleurs joyeuses et des capybaras adorables. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
+Un design épuré et des parties courtes pour exercer ton raisonnement à chaque pause de la journée. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
 
 Trouve le capi !
+
+Club CapiFind (abonnement mensuel ou annuel, renouvellement automatique) : sans pub, indices illimités, marquage auto et tous les anciens défis du jour. Le montant est débité de ton compte Apple et l’abonnement se renouvelle automatiquement, sauf s’il est résilié au moins 24 heures avant la fin de la période, dans Réglages › ton nom › Abonnements.
+Conditions d’utilisation : https://capitermas.vercel.app/termos/
+Confidentialité : https://capitermas.vercel.app/privacidade/
 ```
 
 **Novidades desta versão** (133/4000)
 ```text
 La première version de CapiFind! 60 puzzles de logique sur une grille, un défi du jour et des indices qui expliquent le raisonnement.
-```
-
-**Fim da descrição (assinatura; veja "Compras e o Clube CapiFind")** (458/4000)
-```text
-Club CapiFind (abonnement mensuel ou annuel, renouvellement automatique) : sans pub, indices illimités et tous les anciens défis du jour. Le montant est débité de ton compte Apple et l’abonnement se renouvelle automatiquement, sauf s’il est résilié au moins 24 heures avant la fin de la période, dans Réglages › ton nom › Abonnements.
-Conditions d’utilisation : https://capitermas.vercel.app/termos
-Confidentialité : https://capitermas.vercel.app/privacidade
 ```
 
 ## Alemão
@@ -285,7 +294,7 @@ Finde das Capi! 60 Logikrätsel auf dem Spielfeld, jeden Tag ein neues Rätsel u
 Rätsel,Logik,Capybara,Puzzle,Denkspiel,Knobeln,Gehirnjogging,Deduktion,täglich,offline
 ```
 
-**Descrição** (1592/4000)
+**Descrição** (2132/4000)
 ```text
 Die Capybaras haben sich auf dem Spielfeld versteckt! In CapiFind! ist jedes Level ein Logikrätsel: ein Feld aus bunten Blöcken mit versteckten Capybaras, und deine Aufgabe ist es, nur durch Nachdenken herauszufinden, wo jedes einzelne sitzt.
 
@@ -309,21 +318,18 @@ Ein Capybara gesucht, wo keins ist? „Hier ist kein Capi!“ erscheint und du v
 Die Kampagne hat 60 Level, die nach und nach größere Spielfelder, Steine und Orangen einführen. Und jeden Tag gibt es ein neues Rätsel, das deinen Kopf fit hält.
 
 IN DEINEM TEMPO
-Fröhliche Farben und knuffige Capybaras. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
+Klares Design und kurze Runden, um in jeder Pause des Tages dein logisches Denken zu trainieren. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
 
 Finde das Capi!
+
+CapiFind-Club (Monats- oder Jahresabo, verlängert sich automatisch): keine Werbung, unbegrenzte Tipps, Auto-Markieren und alle früheren Tagesrätsel. Die Zahlung wird über deinen Apple Account abgerechnet, und das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird, unter Einstellungen › dein Name › Abonnements.
+Nutzungsbedingungen: https://capitermas.vercel.app/termos/
+Datenschutz: https://capitermas.vercel.app/privacidade/
 ```
 
 **Novidades desta versão** (123/4000)
 ```text
 Die erste Version von CapiFind! 60 Logikrätsel auf dem Spielfeld, ein Tagesrätsel und Tipps, die den Gedankengang erklären.
-```
-
-**Fim da descrição (assinatura; veja "Compras e o Clube CapiFind")** (464/4000)
-```text
-CapiFind-Club (Monats- oder Jahresabo, verlängert sich automatisch): keine Werbung, unbegrenzte Tipps und alle früheren Tagesrätsel. Die Zahlung wird über deinen Apple Account abgerechnet, und das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird, unter Einstellungen › dein Name › Abonnements.
-Nutzungsbedingungen: https://capitermas.vercel.app/termos
-Datenschutz: https://capitermas.vercel.app/privacidade
 ```
 
 ## Italiano
@@ -348,7 +354,7 @@ Trova il capi! 60 puzzle di logica sulla griglia, una sfida nuova ogni giorno e 
 rompicapo,logica,capibara,puzzle,griglia,mente,deduzione,sfida,giornaliero,offline,cervello
 ```
 
-**Descrição** (1513/4000)
+**Descrição** (2047/4000)
 ```text
 I capibara si sono nascosti sulla griglia! In CapiFind! ogni livello è un puzzle di logica: una griglia di blocchi colorati con capibara nascosti, e la tua missione è scoprire dov’è ognuno solo ragionando.
 
@@ -372,9 +378,13 @@ Hai cercato un capibara dove non c’è? Appare "Qui niente capi!" e perdi una l
 La campagna ha 60 livelli che introducono poco a poco griglie più grandi, sassi e arance. E ogni giorno c’è una sfida nuova per tenere la mente allenata.
 
 AL TUO RITMO
-Colori allegri e capibara adorabili. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.
+Grafica pulita e partite brevi per allenare il ragionamento in ogni pausa della giornata. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.
 
 Trova il capi!
+
+Club CapiFind (abbonamento mensile o annuale, rinnovo automatico): niente pubblicità, indizi illimitati, segna in automatico e tutte le sfide del giorno passate. L’importo viene addebitato sul tuo Account Apple e l’abbonamento si rinnova automaticamente, a meno che non venga annullato almeno 24 ore prima della fine del periodo, in Impostazioni › il tuo nome › Abbonamenti.
+Termini d’uso: https://capitermas.vercel.app/termos/
+Privacy: https://capitermas.vercel.app/privacidade/
 ```
 
 **Novidades desta versão** (124/4000)
@@ -382,22 +392,13 @@ Trova il capi!
 La prima versione di CapiFind! 60 puzzle di logica sulla griglia, la sfida del giorno e indizi che spiegano il ragionamento.
 ```
 
-**Fim da descrição (assinatura; veja "Compras e o Clube CapiFind")** (456/4000)
-```text
-Club CapiFind (abbonamento mensile o annuale, rinnovo automatico): niente pubblicità, indizi illimitati e tutte le sfide del giorno passate. L’importo viene addebitato sul tuo Account Apple e l’abbonamento si rinnova automaticamente, a meno che non venga annullato almeno 24 ore prima della fine del periodo, in Impostazioni › il tuo nome › Abbonamenti.
-Termini d’uso: https://capitermas.vercel.app/termos
-Privacy: https://capitermas.vercel.app/privacidade
-```
-
 ## Compras e o Clube CapiFind (desde a 0.2.0)
 
-A Apple exige, na descrição ou nos metadados de um app com assinatura, o
-nome e a duração de cada plano, o preço e os links da política de
-privacidade e dos termos de uso. Acrescente então ao fim da descrição
-(e traduza):
-
-```text
-Clube CapiFind (assinatura mensal ou anual, renovação automática): sem anúncios, dicas ilimitadas e todas as fases do dia anteriores. O valor é cobrado na sua conta Apple e renova automaticamente, a menos que você cancele até 24 horas antes do fim do período, em Ajustes › seu nome › Assinaturas.
-Termos de uso: https://capitermas.vercel.app/termos
-Privacidade: https://capitermas.vercel.app/privacidade
-```
+A Apple exige, na descrição ou nos metadados de um app com assinatura
+(diretriz 3.1.2), o nome e a duração de cada plano, a renovação
+automática e os links dos termos de uso e da política de privacidade.
+Por isso a descrição de cada idioma acima termina com o bloco do Clube
+CapiFind (benefícios: sem anúncios, dicas ilimitadas, marcar automático e
+todas as fases do dia anteriores). O preço de cada plano aparece no app,
+na moeda do jogador, vindo da própria loja. Mudou um benefício? Mude nos
+seis blocos, no `docs/compras.md` e na tela da loja.

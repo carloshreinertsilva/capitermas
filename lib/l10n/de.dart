@@ -148,6 +148,13 @@ const Map<String, String> de = {
       'Blatt.',
   'Som': 'Sound',
   'Efeitos sonoros do jogo.': 'Soundeffekte im Spiel.',
+  'Música': 'Musik',
+  'Música de fundo do jogo.': 'Hintergrundmusik im Spiel.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'Das Spiel konnte nicht geladen werden.',
+  'Tentar de novo': 'Nochmal versuchen',
+  'Carregando o jogo': 'Spiel wird geladen',
   'Restaurar compras': 'Käufe wiederherstellen',
   'Termos de Uso': 'Nutzungsbedingungen',
   'Política de Privacidade': 'Datenschutzerklärung',
@@ -343,8 +350,9 @@ const Map<String, String> de = {
   // Catálogo (services/loja.dart).
   'Clube CapiFind · mensal': 'CapiFind-Club · monatlich',
   'Clube CapiFind · anual': 'CapiFind-Club · jährlich',
-  'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
-      'Keine Werbung, unbegrenzte Tipps und alle früheren Tagesrätsel.',
+  'Sem anúncios, dicas ilimitadas, marcar automático e todas as fases do dia anteriores.':
+      'Keine Werbung, unbegrenzte Tipps, Auto-Markieren und alle '
+      'früheren Tagesrätsel.',
   'Sem anúncios': 'Ohne Werbung',
   'Compra única: nunca mais aparece anúncio entre as fases.':
       'Einmalkauf: Nie wieder Werbung zwischen den Leveln.',
@@ -413,10 +421,14 @@ const Map<String, String> de = {
       'Der Kauf hat nicht geklappt. Versuch es noch mal.',
   'Este item não está disponível agora. Tente mais tarde.':
       'Dieser Artikel ist gerade nicht verfügbar. Versuch es später.',
-  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
-      'Der Store antwortet nicht. Nicht verfügbare Artikel kommen zurück, '
-      'sobald du online bist.',
-  '{produto}, indisponível agora': '{produto}, gerade nicht verfügbar',
+  'A loja não respondeu. Confira a conexão e tente de novo.':
+      'Der Store antwortet nicht. Prüf deine Verbindung und versuch es '
+      'noch mal.',
+  '{produto}, seu plano atual': '{produto}, dein aktuelles Abo',
+  'Ver preço': 'Preis ansehen',
+  'Conectando à loja…': 'Verbindung zum Store…',
+  'Seu plano atual': 'Dein aktuelles Abo',
+  'Gerenciar assinatura': 'Abo verwalten',
   'Aguarde…': 'Moment…',
 
   // Anúncios de verdade (services/anuncios.dart).

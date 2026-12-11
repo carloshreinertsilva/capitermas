@@ -183,6 +183,13 @@ class TelaConfiguracoes extends StatelessWidget {
                               ),
                               const Divider(color: Tema.madeiraClara),
                               _Interruptor(
+                                titulo: tr('Música'),
+                                subtitulo: tr('Música de fundo do jogo.'),
+                                valor: prog.musica,
+                                aoMudar: prog.definirMusica,
+                              ),
+                              const Divider(color: Tema.madeiraClara),
+                              _Interruptor(
                                 titulo: tr('Som'),
                                 subtitulo: tr('Efeitos sonoros do jogo.'),
                                 valor: prog.som,

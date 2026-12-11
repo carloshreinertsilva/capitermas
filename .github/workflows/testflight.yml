@@ -90,15 +90,29 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath build/ios/Runner.xcarchive
+      # O App Store Connect às vezes falha de passagem ("Error Downloading
+      # App Information"): tenta até 3 vezes, esperando um pouco mais a
+      # cada vez.
       - name: Envia ao App Store Connect
         run: |
-          xcodebuild -exportArchive \
-            -archivePath build/ios/Runner.xcarchive \
-            -exportOptionsPlist ios/ExportOptions.plist \
-            -exportPath build/ios/ipa \
-            -authenticationKeyPath "$ASC_KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          for tentativa in 1 2 3; do
+            rm -rf build/ios/ipa
+            if xcodebuild -exportArchive \
+                -archivePath build/ios/Runner.xcarchive \
+                -exportOptionsPlist ios/ExportOptions.plist \
+                -exportPath build/ios/ipa \
+                -authenticationKeyPath "$ASC_KEY_PATH" \
+                -authenticationKeyID "$ASC_KEY_ID" \
+                -authenticationKeyIssuerID "$ASC_ISSUER_ID"; then
+              exit 0
+            fi
+            if [ "$tentativa" -lt 3 ]; then
+              echo "::warning::Envio falhou (tentativa $tentativa de 3); tentando de novo."
+              sleep $((tentativa * 60))
+            fi
+          done
+          echo "::error::O envio ao App Store Connect falhou 3 vezes."
+          exit 1
       - name: Revoga o certificado e apaga as chaves
         if: always()
         run: |

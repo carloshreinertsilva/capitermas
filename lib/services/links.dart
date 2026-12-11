@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -8,6 +9,20 @@ import '../ui/tema.dart';
 abstract final class Links {
   static const termos = 'https://capitermas.vercel.app/termos';
   static const privacidade = 'https://capitermas.vercel.app/privacidade';
+
+  /// Onde o jogador gerencia ou cancela a assinatura, na própria loja.
+  static const assinaturasApple =
+      'https://apps.apple.com/account/subscriptions';
+  static const assinaturasGoogle =
+      'https://play.google.com/store/account/subscriptions'
+      '?package=com.capifind.app';
+
+  /// A página de assinaturas da loja deste aparelho.
+  static String get assinaturas =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+          defaultTargetPlatform == TargetPlatform.macOS
+      ? assinaturasApple
+      : assinaturasGoogle;
 }
 
 /// Abre [url] no navegador. Se não der, avisa o jogador.

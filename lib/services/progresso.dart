@@ -62,6 +62,7 @@ class Progresso extends ChangeNotifier {
   static const _kDicas = 'dicas';
   static const _kAuto = 'marcar_automatico';
   static const _kSom = 'som';
+  static const _kMusica = 'musica';
   static const _kSemAnuncios = 'sem_anuncios';
   static const _kClube = 'clube';
   static const _kClubeAte = 'clube_ate';
@@ -99,7 +100,12 @@ class Progresso extends ChangeNotifier {
   int laranjas = 0;
   int dicas = dicasIniciais;
   bool marcarAutomatico = false;
+
+  /// Efeitos sonoros (Configurações → Som).
   bool som = true;
+
+  /// Música de fundo (Configurações → Música).
+  bool musica = true;
   bool semAnuncios = false;
 
   /// Até quando o Clube CapiFind vale sem conferir de novo com a loja
@@ -141,6 +147,7 @@ class Progresso extends ChangeNotifier {
     dicas = _prefs.getInt(_kDicas) ?? dicasIniciais;
     marcarAutomatico = _prefs.getBool(_kAuto) ?? false;
     som = _prefs.getBool(_kSom) ?? true;
+    musica = _prefs.getBool(_kMusica) ?? true;
     semAnuncios = _prefs.getBool(_kSemAnuncios) ?? false;
     final ate = _prefs.getInt(_kClubeAte);
     clubeAte = ate == null ? null : DateTime.fromMillisecondsSinceEpoch(ate);
@@ -170,6 +177,7 @@ class Progresso extends ChangeNotifier {
       _prefs.setInt(_kDicas, dicas),
       _prefs.setBool(_kAuto, marcarAutomatico),
       _prefs.setBool(_kSom, som),
+      _prefs.setBool(_kMusica, musica),
       _prefs.setBool(_kSemAnuncios, semAnuncios),
       if (clubeAte case final ate?)
         _prefs.setInt(_kClubeAte, ate.millisecondsSinceEpoch)
@@ -296,6 +304,11 @@ class Progresso extends ChangeNotifier {
 
   void definirSom(bool v) {
     som = v;
+    _mudou();
+  }
+
+  void definirMusica(bool v) {
+    musica = v;
     _mudou();
   }
 

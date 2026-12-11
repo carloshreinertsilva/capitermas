@@ -50,6 +50,21 @@ class PoliticaDeAnuncios {
 
 /// Serviço de anúncios usado pelas telas.
 abstract class ServicoDeAnuncios {
+  /// Avisado quando um anúncio de tela cheia abre (true) e fecha (false):
+  /// a música abaixa e pausa enquanto isso (veja services/audio.dart).
+  void Function(bool aberto)? aoTelaCheia;
+
+  /// Roda [mostrar] avisando [aoTelaCheia] antes e depois.
+  @protected
+  Future<T> emTelaCheia<T>(Future<T> Function() mostrar) async {
+    aoTelaCheia?.call(true);
+    try {
+      return await mostrar();
+    } finally {
+      aoTelaCheia?.call(false);
+    }
+  }
+
   /// Existem vídeos premiados de verdade. Sem eles (site de demonstração),
   /// as telas não prometem "ver anúncio": a recompensa vem direto.
   bool get temVideos => true;
@@ -165,7 +180,7 @@ class AnunciosReais extends ServicoDeAnuncios {
       _semVideo();
       return false;
     }
-    final r = await entrega.mostrarPremiado();
+    final r = await emTelaCheia(entrega.mostrarPremiado);
     if (r == ResultadoDoPremiado.falhou) {
       _semVideo();
       return false;
@@ -185,7 +200,7 @@ class AnunciosReais extends ServicoDeAnuncios {
     );
     if (!pode) return;
     // Sem anúncio pronto (rede, sem preenchimento): simplesmente não aparece.
-    if (await entrega.mostrarIntersticial()) {
+    if (await emTelaCheia(entrega.mostrarIntersticial)) {
       politica.registrarTelaCheia(relogio());
     }
   }
@@ -274,12 +289,14 @@ class AnunciosSimulados extends ServicoDeAnuncios {
   Future<bool> _mostrar({required bool premiado, String premio = ''}) async {
     final ctx = navegador.currentContext;
     if (ctx == null) return false;
-    final r = await showGeneralDialog<bool>(
-      context: ctx,
-      barrierDismissible: false,
-      barrierColor: Colors.black87,
-      pageBuilder: (_, _, _) =>
-          _AnuncioSimulado(premiado: premiado, premio: premio),
+    final r = await emTelaCheia(
+      () => showGeneralDialog<bool>(
+        context: ctx,
+        barrierDismissible: false,
+        barrierColor: Colors.black87,
+        pageBuilder: (_, _, _) =>
+            _AnuncioSimulado(premiado: premiado, premio: premio),
+      ),
     );
     return r ?? false;
   }

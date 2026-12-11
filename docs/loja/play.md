@@ -71,7 +71,7 @@ CapiFind! Puzzle de Tabuleiro
 Encontre o capi! Uma capivara por linha, coluna e cor. Só lógica, sem chute!
 ```
 
-**Descrição completa** (1424/4000)
+**Descrição completa** (1477/4000)
 ```text
 As capivaras se esconderam no tabuleiro! No CapiFind!, cada fase é um puzzle de lógica: um tabuleiro de blocos coloridos com capivaras escondidas, e a sua missão é descobrir onde cada uma está só pensando.
 
@@ -95,7 +95,7 @@ Procurou a capivara onde ela não está? Aparece "Não tem capi aqui!" e você p
 A campanha tem 60 fases que vão apresentando aos poucos tabuleiros maiores, pedras e laranjas. E todo dia tem uma fase nova para manter a cabeça afiada.
 
 NO SEU RITMO
-Cores alegres e capivaras fofas. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
+Visual limpo e partidas curtas, para exercitar o raciocínio em qualquer pausa do dia. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
 
 Encontre o capi!
 ```
@@ -112,7 +112,7 @@ CapiFind! Board Logic Puzzle
 Find the capy! One capybara per row, column and color. Pure logic, no guessing!
 ```
 
-**Descrição completa** (1437/4000)
+**Descrição completa** (1482/4000)
 ```text
 The capybaras are hiding on the board! In CapiFind!, every level is a logic puzzle: a board of colorful blocks with hidden capybaras, and your job is to work out where each one is just by thinking.
 
@@ -136,7 +136,7 @@ Looked for a capybara where there is none? "No capy here!" pops up and you lose 
 The campaign has 60 levels that slowly introduce bigger boards, rocks and oranges. And every day brings a new puzzle to keep your mind sharp.
 
 AT YOUR OWN PACE
-Cheerful colors and adorable capybaras. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
+Clean visuals and short sessions to exercise your reasoning in any break of the day. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
 
 Find the capy!
 ```
@@ -153,7 +153,7 @@ CapiFind! Puzzle de Tablero
 ¡Encuentra al capi! Una capibara por fila, columna y color. ¡Solo lógica!
 ```
 
-**Descrição completa** (1511/4000)
+**Descrição completa** (1563/4000)
 ```text
 ¡Las capibaras se escondieron en el tablero! En CapiFind!, cada nivel es un puzzle de lógica: un tablero de bloques de colores con capibaras escondidas, y tu misión es descubrir dónde está cada una solo pensando.
 
@@ -177,7 +177,7 @@ PISTAS QUE ENSEÑAN
 La campaña tiene 60 niveles que presentan poco a poco tableros más grandes, piedras y naranjas. Y cada día hay un nivel nuevo para mantener la mente despierta.
 
 A TU RITMO
-Colores alegres y capibaras adorables. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
+Diseño limpio y partidas cortas para ejercitar el razonamiento en cualquier pausa del día. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
 
 ¡Encuentra al capi!
 ```
@@ -198,7 +198,7 @@ CapiFind! Puzzle de logique
 Trouve le capi ! Un capybara par ligne, colonne et couleur. Que de la logique !
 ```
 
-**Descrição completa** (1655/4000)
+**Descrição completa** (1704/4000)
 ```text
 Les capybaras se sont cachés sur la grille ! Dans CapiFind!, chaque niveau est un puzzle de logique : une grille de blocs colorés avec des capybaras cachés, et ta mission est de trouver où est chacun, rien qu’en réfléchissant.
 
@@ -222,7 +222,7 @@ Tu as cherché un capybara là où il n’y en a pas ? « Pas de capi ici ! » s
 La campagne compte 60 niveaux qui font découvrir peu à peu des grilles plus grandes, des pierres et des oranges. Et chaque jour, un nouveau défi pour garder l’esprit vif.
 
 À TON RYTHME
-Des couleurs joyeuses et des capybaras adorables. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
+Un design épuré et des parties courtes pour exercer ton raisonnement à chaque pause de la journée. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
 
 Trouve le capi !
 ```
@@ -239,7 +239,7 @@ CapiFind! Logikrätsel
 Finde das Capi! Ein Capybara pro Zeile, Spalte und Farbe. Nur Logik, kein Raten!
 ```
 
-**Descrição completa** (1592/4000)
+**Descrição completa** (1648/4000)
 ```text
 Die Capybaras haben sich auf dem Spielfeld versteckt! In CapiFind! ist jedes Level ein Logikrätsel: ein Feld aus bunten Blöcken mit versteckten Capybaras, und deine Aufgabe ist es, nur durch Nachdenken herauszufinden, wo jedes einzelne sitzt.
 
@@ -263,7 +263,7 @@ Ein Capybara gesucht, wo keins ist? „Hier ist kein Capi!“ erscheint und du v
 Die Kampagne hat 60 Level, die nach und nach größere Spielfelder, Steine und Orangen einführen. Und jeden Tag gibt es ein neues Rätsel, das deinen Kopf fit hält.
 
 IN DEINEM TEMPO
-Fröhliche Farben und knuffige Capybaras. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
+Klares Design und kurze Runden, um in jeder Pause des Tages dein logisches Denken zu trainieren. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
 
 Finde das Capi!
 ```
@@ -280,7 +280,7 @@ CapiFind! Puzzle di logica
 Trova il capi! Un capibara per riga, colonna e colore. Solo logica pura!
 ```
 
-**Descrição completa** (1513/4000)
+**Descrição completa** (1566/4000)
 ```text
 I capibara si sono nascosti sulla griglia! In CapiFind! ogni livello è un puzzle di logica: una griglia di blocchi colorati con capibara nascosti, e la tua missione è scoprire dov’è ognuno solo ragionando.
 
@@ -304,7 +304,7 @@ Hai cercato un capibara dove non c’è? Appare "Qui niente capi!" e perdi una l
 La campagna ha 60 livelli che introducono poco a poco griglie più grandi, sassi e arance. E ogni giorno c’è una sfida nuova per tenere la mente allenata.
 
 AL TUO RITMO
-Colori allegri e capibara adorabili. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.
+Grafica pulita e partite brevi per allenare il ragionamento in ogni pausa della giornata. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.
 
 Trova il capi!
 ```

@@ -148,6 +148,13 @@ const Map<String, String> it = {
       'fogliolina.',
   'Som': 'Suono',
   'Efeitos sonoros do jogo.': 'Effetti sonori del gioco.',
+  'Música': 'Musica',
+  'Música de fundo do jogo.': 'Musica di sottofondo del gioco.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'Impossibile caricare il gioco.',
+  'Tentar de novo': 'Riprova',
+  'Carregando o jogo': 'Caricamento del gioco',
   'Restaurar compras': 'Ripristina acquisti',
   'Termos de Uso': 'Termini d’uso',
   'Política de Privacidade': 'Informativa sulla privacy',
@@ -342,9 +349,9 @@ const Map<String, String> it = {
   // Catálogo (services/loja.dart).
   'Clube CapiFind · mensal': 'Club CapiFind · mensile',
   'Clube CapiFind · anual': 'Club CapiFind · annuale',
-  'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
-      'Niente pubblicità, indizi illimitati e tutte le sfide del giorno '
-      'passate.',
+  'Sem anúncios, dicas ilimitadas, marcar automático e todas as fases do dia anteriores.':
+      'Niente pubblicità, indizi illimitati, segna in automatico e tutte '
+      'le sfide del giorno passate.',
   'Sem anúncios': 'Senza pubblicità',
   'Compra única: nunca mais aparece anúncio entre as fases.':
       'Acquisto unico: mai più pubblicità tra un livello e l’altro.',
@@ -412,10 +419,13 @@ const Map<String, String> it = {
       'Non è stato possibile completare l’acquisto. Riprova.',
   'Este item não está disponível agora. Tente mais tarde.':
       'Questo articolo ora non è disponibile. Riprova più tardi.',
-  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
-      'Lo store non ha risposto. Gli articoli non disponibili tornano quando '
-      'sei online.',
-  '{produto}, indisponível agora': '{produto}, ora non disponibile',
+  'A loja não respondeu. Confira a conexão e tente de novo.':
+      'Lo store non ha risposto. Controlla la connessione e riprova.',
+  '{produto}, seu plano atual': '{produto}, il tuo piano attuale',
+  'Ver preço': 'Vedi prezzo',
+  'Conectando à loja…': 'Connessione allo store…',
+  'Seu plano atual': 'Il tuo piano attuale',
+  'Gerenciar assinatura': 'Gestisci abbonamento',
   'Aguarde…': 'Attendi…',
 
   // Anúncios de verdade (services/anuncios.dart).
