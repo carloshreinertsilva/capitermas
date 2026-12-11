@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../l10n/idioma.dart';
+import '../servicos.dart';
+import '../services/audio.dart';
 
 /// Cores e estilos do CapiFind!: quintal ao entardecer, madeira e blocos
 /// coloridos onde as capivaras se escondem.
@@ -216,6 +218,12 @@ class BotaoGrande extends StatefulWidget {
 class _BotaoGrandeState extends State<BotaoGrande> {
   bool _apertado = false;
 
+  /// O toque com o "toc" de botão (se o som estiver ligado).
+  void _tocar() {
+    Escopo.talvez(context)?.audio.tocar(Som.botao);
+    widget.aoTocar?.call();
+  }
+
   @override
   Widget build(BuildContext context) {
     final ativo = widget.aoTocar != null;
@@ -229,12 +237,12 @@ class _BotaoGrandeState extends State<BotaoGrande> {
       button: true,
       enabled: ativo,
       excludeSemantics: true,
-      onTap: widget.aoTocar,
+      onTap: ativo ? _tocar : null,
       child: GestureDetector(
         onTapDown: ativo ? (_) => setState(() => _apertado = true) : null,
         onTapCancel: () => setState(() => _apertado = false),
         onTapUp: (_) => setState(() => _apertado = false),
-        onTap: widget.aoTocar,
+        onTap: ativo ? _tocar : null,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 80),
           width: widget.largura,

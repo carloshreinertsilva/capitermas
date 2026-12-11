@@ -6,12 +6,13 @@ import 'package:flutter/widgets.dart';
 import 'core/calendario.dart';
 import 'core/puzzle.dart';
 import 'services/anuncios.dart';
+import 'services/audio.dart';
 import 'services/loja.dart';
 import 'services/progresso.dart';
 
 /// Versão do jogo mostrada nas configurações (a mesma do `pubspec.yaml`;
 /// um teste confere).
-const versaoDoJogo = '0.2.0';
+const versaoDoJogo = '0.3.0';
 
 /// As fases do jogo, lidas de `assets/fases.json`.
 class Fases {
@@ -43,7 +44,8 @@ class Servicos {
     required this.loja,
     required this.navegador,
     this.relogio = DateTime.now,
-  });
+    Audio? audio,
+  }) : audio = audio ?? Audio(progresso: progresso, motor: MotorMudo());
 
   final Fases fases;
   final Progresso progresso;
@@ -51,6 +53,9 @@ class Servicos {
   final ServicoDeLoja loja;
   final GlobalKey<NavigatorState> navegador;
   final DateTime Function() relogio;
+
+  /// Música e efeitos (mudo, se ninguém passar um de verdade: os testes).
+  final Audio audio;
 
   DateTime get hoje => soData(relogio());
 }
@@ -62,6 +67,11 @@ class Escopo extends InheritedWidget {
 
   static Servicos of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<Escopo>()!.servicos;
+
+  /// Os [Servicos], se houver (sem criar dependência): para widgets que
+  /// também aparecem fora do jogo, como o `BotaoGrande`.
+  static Servicos? talvez(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<Escopo>()?.servicos;
 
   @override
   bool updateShouldNotify(Escopo old) => old.servicos != servicos;

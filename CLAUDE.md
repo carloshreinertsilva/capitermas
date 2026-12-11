@@ -56,6 +56,13 @@ publicação do site: veja o `README.md`.
 - Mudou o gerador ou a curva de fases? `dart run tool/gerar_fases.dart`
   regenera `assets/fases.json` (toda fase com solução única, só lógica).
 - Ícone e abertura saem de `tool/gerar_icone.py`; não edite os PNGs à mão.
+- Áudio: as trilhas (`assets/audio/musica/menu.mp3` e `fases.mp3`) saem de
+  `tool/gerar_musica.py` e os efeitos (`assets/audio/*.wav`) de
+  `tool/gerar_sons.py` (Python com numpy e ffmpeg); são originais, não
+  edite nem troque os arquivos à mão. Quem toca é `lib/services/audio.dart`
+  (menu fora da partida, fases dentro; nos testes, o `MotorMudo`).
+- O app abre pela tela de carregamento (`lib/screens/carregamento.dart`),
+  no mesmo pêssego da abertura nativa.
 - **Nunca mude `com.capifind.app`** (Android e iOS) nem gere outra chave
   de envio do Android. Chaves e senhas nunca entram no repositório.
 

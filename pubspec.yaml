@@ -1,7 +1,7 @@
 name: capi_termas
 description: "CapiFind!: puzzle de lógica no tabuleiro com capivaras escondidas."
 publish_to: 'none'
-version: 0.2.0+6
+version: 0.3.0+7
 
 environment:
   sdk: ^3.13.5
@@ -19,6 +19,8 @@ dependencies:
   in_app_purchase: ^3.3.1
   in_app_purchase_android: ^0.5.5
   in_app_purchase_storekit: ^0.4.16
+  # Música e efeitos sonoros (só toca arquivos do próprio jogo).
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -32,6 +34,9 @@ flutter:
   assets:
     - assets/fases.json
     - assets/capi/
+    # Efeitos (tool/gerar_sons.py) e trilhas (tool/gerar_musica.py).
+    - assets/audio/
+    - assets/audio/musica/
   fonts:
     - family: Lilita
       fonts:

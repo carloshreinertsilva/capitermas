@@ -388,6 +388,16 @@ void main() {
             await tocar(tester, t(botao));
             conferir();
             if (botao == 'Configurações') {
+              // Na tela pequena, "Como jogar" fica mais abaixo na lista.
+              await tester.scrollUntilVisible(
+                find.bySemanticsLabel(t('Como jogar')),
+                200,
+                scrollable: find.byType(Scrollable).first,
+              );
+              await tester.ensureVisible(
+                find.bySemanticsLabel(t('Como jogar')),
+              );
+              await tester.pump();
               await tocar(tester, t('Como jogar'));
               expect(find.text(t('Como jogar')), findsWidgets);
               conferir();

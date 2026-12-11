@@ -148,6 +148,13 @@ const Map<String, String> it = {
       'fogliolina.',
   'Som': 'Suono',
   'Efeitos sonoros do jogo.': 'Effetti sonori del gioco.',
+  'Música': 'Musica',
+  'Música de fundo do jogo.': 'Musica di sottofondo del gioco.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'Impossibile caricare il gioco.',
+  'Tentar de novo': 'Riprova',
+  'Carregando o jogo': 'Caricamento del gioco',
   'Restaurar compras': 'Ripristina acquisti',
   'Termos de Uso': 'Termini d’uso',
   'Política de Privacidade': 'Informativa sulla privacy',

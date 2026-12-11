@@ -147,6 +147,13 @@ const Map<String, String> fr = {
       'feuille.',
   'Som': 'Son',
   'Efeitos sonoros do jogo.': 'Effets sonores du jeu.',
+  'Música': 'Musique',
+  'Música de fundo do jogo.': 'Musique de fond du jeu.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'Impossible de charger le jeu.',
+  'Tentar de novo': 'Réessayer',
+  'Carregando o jogo': 'Chargement du jeu',
   'Restaurar compras': 'Restaurer les achats',
   'Termos de Uso': 'Conditions d’utilisation',
   'Política de Privacidade': 'Politique de confidentialité',

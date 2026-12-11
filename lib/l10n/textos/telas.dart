@@ -143,6 +143,13 @@ const Map<String, String> enTelas = {
       'When you place a capybara, the squares it rules out get a leaf.',
   'Som': 'Sound',
   'Efeitos sonoros do jogo.': 'Game sound effects.',
+  'Música': 'Music',
+  'Música de fundo do jogo.': 'Background music.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'Couldn’t load the game.',
+  'Tentar de novo': 'Try again',
+  'Carregando o jogo': 'Loading the game',
   'Restaurar compras': 'Restore purchases',
   'Termos de Uso': 'Terms of Use',
   'Política de Privacidade': 'Privacy Policy',
@@ -298,6 +305,13 @@ const Map<String, String> esTelas = {
       'Al poner una capibara, las casillas que descarta reciben una hojita.',
   'Som': 'Sonido',
   'Efeitos sonoros do jogo.': 'Efectos de sonido del juego.',
+  'Música': 'Música',
+  'Música de fundo do jogo.': 'Música de fondo del juego.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'No se pudo cargar el juego.',
+  'Tentar de novo': 'Intentar de nuevo',
+  'Carregando o jogo': 'Cargando el juego',
   'Restaurar compras': 'Restaurar compras',
   'Termos de Uso': 'Términos de uso',
   'Política de Privacidade': 'Política de privacidad',

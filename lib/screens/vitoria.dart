@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../core/calendario.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
+import '../services/audio.dart';
 import '../services/progresso.dart';
 import '../ui/desenhos.dart';
 import '../ui/tema.dart';
@@ -35,9 +36,19 @@ class _TelaVitoriaState extends State<TelaVitoria>
     duration: const Duration(milliseconds: 1400),
   )..forward();
   bool _indo = false;
+  Audio? _audio;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // A vitória ainda é da partida: a trilha das fases segue tocando (e a
+    // próxima fase entra sem troca de música).
+    _audio ??= Escopo.of(context).audio..entrarNaPartida();
+  }
 
   @override
   void dispose() {
+    _audio?.sairDaPartida();
     _festa.dispose();
     super.dispose();
   }

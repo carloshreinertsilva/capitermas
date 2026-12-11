@@ -9,6 +9,8 @@ import '../core/partida.dart';
 import '../core/puzzle.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
+import '../core/solver.dart' show vazia;
+import '../services/audio.dart';
 import '../services/progresso.dart';
 import '../ui/desenhos.dart';
 import '../ui/tabuleiro.dart';
@@ -67,6 +69,13 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
   bool _cartaoSemGotas = false;
   int _errosVistos = 0;
 
+  /// Para o som de cada mudança: capivaras e folhinhas até agora, e quando
+  /// tocou a última folhinha (num arrasto, não vira uma metralhadora).
+  int _capisAntes = 0;
+  int _folhinhasAntes = 0;
+  DateTime _ultimaFolhinha = DateTime(2000);
+  late final Audio _audio;
+
   /// O jogador viu o anúncio premiado e liberou o Automático. Vale para
   /// esta tela inteira (inclusive se reiniciar ou recomeçar a fase), não
   /// para a próxima.
@@ -86,7 +95,10 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     super.didChangeDependencies();
     if (_iniciado) return;
     _iniciado = true;
-    final prog = Escopo.of(context).progresso;
+    final s = Escopo.of(context);
+    final prog = s.progresso;
+    // Dentro da partida toca a trilha das fases.
+    _audio = s.audio..entrarNaPartida();
     // A preferência salva só liga o Automático para quem tem direito a ele
     // nesta partida; ela mesma fica guardada como está.
     _partida = Partida(
@@ -106,6 +118,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     _relogio?.cancel();
     _partida.removeListener(_aoMudar);
     _partida.dispose();
+    _audio.sairDaPartida();
     super.dispose();
   }
 
@@ -200,6 +213,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
   // ---------- eventos da partida ----------
 
   void _aoMudar() {
+    _somDaMudanca();
     if (_dica != null) setState(() => _dica = null);
     if (_partida.venceu && !_terminou) {
       _terminou = true;
@@ -220,6 +234,28 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       _semGotas();
     }
     setState(() {});
+  }
+
+  /// Um som curto para o que acabou de mudar no tabuleiro: erro, capivara
+  /// colocada ou folhinha (posta ou tirada).
+  void _somDaMudanca() {
+    final capis = _partida.capivaras;
+    final folhinhas = _partida.marcas.where((m) => m == vazia).length;
+    if (_partida.venceu) {
+      // A última capivara: quem toca é o jingle da vitória.
+    } else if (_partida.eventoDeErro != _errosVistos) {
+      _audio.tocar(Som.erro);
+    } else if (capis > _capisAntes) {
+      _audio.tocar(Som.capivara);
+    } else if (folhinhas != _folhinhasAntes || capis != _capisAntes) {
+      final agora = DateTime.now();
+      if (agora.difference(_ultimaFolhinha).inMilliseconds > 70) {
+        _audio.tocar(Som.toque);
+        _ultimaFolhinha = agora;
+      }
+    }
+    _capisAntes = capis;
+    _folhinhasAntes = folhinhas;
   }
 
   /// Acabaram as lupas: anúncio (ou clube) para continuar, ou recomeçar.
@@ -253,6 +289,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
 
   Future<void> _vitoria() async {
     final s = Escopo.of(context);
+    s.audio.tocar(Som.vitoria);
     final tempo = _partida.tempo;
     final jogo = widget.jogo;
     final resultado = jogo.ehDiaria
@@ -303,6 +340,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       return;
     }
     prog.gastarDica();
+    s.audio.tocar(Som.dica);
     setState(() => _dica = d);
   }
 

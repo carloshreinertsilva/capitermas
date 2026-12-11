@@ -148,6 +148,13 @@ const Map<String, String> de = {
       'Blatt.',
   'Som': 'Sound',
   'Efeitos sonoros do jogo.': 'Soundeffekte im Spiel.',
+  'Música': 'Musik',
+  'Música de fundo do jogo.': 'Hintergrundmusik im Spiel.',
+
+  // Tela de carregamento (screens/carregamento.dart).
+  'Não deu para carregar o jogo.': 'Das Spiel konnte nicht geladen werden.',
+  'Tentar de novo': 'Nochmal versuchen',
+  'Carregando o jogo': 'Spiel wird geladen',
   'Restaurar compras': 'Käufe wiederherstellen',
   'Termos de Uso': 'Nutzungsbedingungen',
   'Política de Privacidade': 'Datenschutzerklärung',
