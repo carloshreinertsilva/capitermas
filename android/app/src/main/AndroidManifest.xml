@@ -32,10 +32,10 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- ID do app no AdMob (um ID inválido fecha o app ao abrir). Por
-             enquanto é o ID de app de TESTE do Google: troque pelo do
-             CapiFind! (docs/admob.md). `dart run tool/verificar_ids.dart`
-             falha enquanto ele estiver aqui. -->
+        <!-- ID do app CapiFind! no AdMob, o real do editor (um ID inválido
+             fecha o app ao abrir; docs/admob.md). `dart run
+             tool/verificar_ids.dart` confere que não é o de teste do
+             Google. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-2477171262502738~5237570021"/>

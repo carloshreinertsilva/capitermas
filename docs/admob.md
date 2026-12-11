@@ -71,8 +71,8 @@ Em **Privacidade e mensagens**, para os dois apps do CapiFind!:
 3. **IDFA (iOS)**: crie e publique a mensagem explicativa de rastreamento.
    É ela que mostra o pedido de rastreamento da Apple (ATT); o app não
    chama o ATT por conta própria (como o CapiBlocks). O texto do pedido do
-   sistema está no `Info.plist` (`NSUserTrackingUsageDescription`, em
-   português e inglês). Sem a mensagem de IDFA publicada, o pedido nunca
+   sistema está no `Info.plist` (`NSUserTrackingUsageDescription`, base em
+   inglês) e, por idioma, em `ios/Runner/<idioma>.lproj/InfoPlist.strings`. Sem a mensagem de IDFA publicada, o pedido nunca
    aparece e o iPhone nunca entrega o IDFA; nesse caso responda na App
    Store que o app **não** rastreia.
 
