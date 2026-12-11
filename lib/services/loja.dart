@@ -21,9 +21,10 @@ class Produto {
   final String nome;
   final String descricao;
 
-  /// Preço de reserva, em reais. O que o jogador vê é o que a loja
-  /// devolve ([ServicoDeLoja.preco]); este só aparece na web, nos testes e
-  /// enquanto a loja não respondeu.
+  /// Preço de referência, em reais. O que o jogador vê é o que a loja
+  /// devolve ([ServicoDeLoja.preco]); este só aparece na loja simulada
+  /// (testes e web em depuração). Com a loja de verdade, enquanto ela não
+  /// respondeu, a tela mostra "Ver preço" no lugar.
   final String preco;
   final TipoDeProduto tipo;
 
@@ -64,7 +65,8 @@ const List<Produto> catalogo = [
     id: 'clube_mensal',
     nome: 'Clube CapiFind · mensal',
     descricao:
-        'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.',
+        'Sem anúncios, dicas ilimitadas, marcar automático e todas as '
+        'fases do dia anteriores.',
     preco: r'R$ 9,90',
     tipo: TipoDeProduto.assinatura,
     periodo: 'mês',
@@ -73,7 +75,8 @@ const List<Produto> catalogo = [
     id: 'clube_anual',
     nome: 'Clube CapiFind · anual',
     descricao:
-        'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.',
+        'Sem anúncios, dicas ilimitadas, marcar automático e todas as '
+        'fases do dia anteriores.',
     preco: r'R$ 59,90',
     tipo: TipoDeProduto.assinatura,
     periodo: 'ano',
@@ -170,9 +173,14 @@ abstract class ServicoDeLoja extends ChangeNotifier {
   /// vez pelos produtos que não vieram.
   Future<void> iniciar() async {}
 
-  /// O preço que a loja devolve, já na moeda do jogador; o de reserva
-  /// enquanto ela não respondeu.
-  String preco(Produto produto) => produto.preco;
+  /// O preço que a loja devolve, já na moeda do jogador, ou null enquanto
+  /// ela não respondeu (a tela mostra "Ver preço": nunca um valor fixo em
+  /// reais num aparelho de verdade).
+  String? preco(Produto produto) => null;
+
+  /// A assinatura do Clube que a loja confirmou neste aparelho
+  /// (`clube_mensal` ou `clube_anual`), ou null se não se sabe qual é.
+  String? get planoAtivo => null;
 
   Future<ResultadoCompra> comprar(String id);
 
@@ -182,7 +190,8 @@ abstract class ServicoDeLoja extends ChangeNotifier {
 }
 
 /// Site de demonstração (web, lançamento): não há loja. Os produtos
-/// aparecem desabilitados, com um aviso; nada é entregue.
+/// aparecem, mas tocar neles só avisa que as compras são no app; nada é
+/// entregue.
 class SemLoja extends ServicoDeLoja {
   @override
   bool get existe => false;
@@ -206,9 +215,17 @@ class LojaSimulada extends ServicoDeLoja {
   final GlobalKey<NavigatorState> navegador;
   final Progresso progresso;
   var _compras = 0;
+  String? _plano;
 
   @override
   bool temProduto(String id) => true;
+
+  /// A loja simulada mostra os preços de referência.
+  @override
+  String? preco(Produto produto) => produto.preco;
+
+  @override
+  String? get planoAtivo => progresso.clube ? _plano : null;
 
   @override
   Future<ResultadoCompra> comprar(String id) async {
@@ -253,6 +270,7 @@ class LojaSimulada extends ServicoDeLoja {
     );
     if (ok != true) return ResultadoCompra.cancelada;
     entregarProduto(progresso, produto, compraId: 'simulada-${_compras++}');
+    if (produto.assinatura) _plano = produto.id;
     notifyListeners();
     return ResultadoCompra.ok;
   }

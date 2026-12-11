@@ -43,6 +43,11 @@ class LojaDasLojas extends ServicoDeLoja {
   /// fechou, antes de dar a compra por falha.
   static const esperaAppStore = Duration(seconds: 20);
 
+  /// Quanto a tela espera a loja responder pelos produtos antes de sair do
+  /// "Conectando à loja…" e avisar que ela não respondeu. Nada fica
+  /// carregando para sempre.
+  static const limiteDaConsulta = Duration(seconds: 20);
+
   final _iap = InAppPurchase.instance;
   final _detalhes = <String, ProductDetails>{};
   final _esperando = <String, Completer<ResultadoCompra>>{};
@@ -50,7 +55,9 @@ class LojaDasLojas extends ServicoDeLoja {
   StreamSubscription<List<PurchaseDetails>>? _assinatura;
   Future<void> _fila = Future.value();
   Future<void>? _consulta;
+  Future<int?>? _conferindo;
   bool _conferida = false;
+  String? _plano;
 
   /// Produtos não consumíveis e assinaturas que vieram numa conferência
   /// (null fora dela).
@@ -64,19 +71,28 @@ class LojaDasLojas extends ServicoDeLoja {
   @override
   bool temProduto(String id) => _detalhes.containsKey(id);
 
+  /// Sem resposta da loja, null: a tela mostra "Ver preço", nunca um valor
+  /// fixo em reais.
   @override
-  String preco(Produto produto) =>
-      _detalhes[produto.id]?.price ?? produto.preco;
+  String? preco(Produto produto) => _detalhes[produto.id]?.price;
+
+  @override
+  String? get planoAtivo => progresso.clube ? _plano : null;
 
   /// A loja pode não responder na abertura (sem conexão): a tela da loja
-  /// pergunta de novo ao abrir. Uma pergunta por vez.
+  /// pergunta de novo ao abrir, no "Tentar de novo" e ao tocar num produto
+  /// que não veio. Uma pergunta por vez, e a espera acaba em
+  /// [limiteDaConsulta] mesmo que a loja não responda (o que ela trouxer
+  /// depois ainda vale: [_consultar] avisa a tela ao terminar).
   @override
   Future<void> iniciar() {
     if (_completa && _conferida) return Future.value();
-    return _consulta ??= _consultar().whenComplete(() {
-      _consulta = null;
-      notifyListeners();
-    });
+    return _consulta ??= _consultar()
+        .timeout(limiteDaConsulta, onTimeout: () {})
+        .whenComplete(() {
+          _consulta = null;
+          notifyListeners();
+        });
   }
 
   Future<void> _consultar() async {
@@ -99,10 +115,14 @@ class LojaDasLojas extends ServicoDeLoja {
             _detalhes[d.id] = d;
           }
         }
+        // Os preços aparecem já, sem esperar a conferência das compras.
+        notifyListeners();
       }
       if (!_conferida) _conferida = await _conferir() != null;
     } catch (_) {
       // Fica como está; a loja pergunta de novo ao abrir.
+    } finally {
+      notifyListeners();
     }
   }
 
@@ -119,7 +139,12 @@ class LojaDasLojas extends ServicoDeLoja {
   /// Pergunta à loja pelas compras em vigor, entrega o que faltar e encerra
   /// o clube se a assinatura não veio. Devolve quantos produtos não
   /// consumíveis e assinaturas vieram, ou null se a loja não respondeu.
-  Future<int?> _conferir() async {
+  /// Uma conferência por vez (uma consulta que passou do tempo limite pode
+  /// ainda estar conferindo quando a tela pergunta de novo).
+  Future<int?> _conferir() =>
+      _conferindo ??= _conferirAgora().whenComplete(() => _conferindo = null);
+
+  Future<int?> _conferirAgora() async {
     final vistos = _vistos = <String>{};
     try {
       await _iap.restorePurchases();
@@ -131,7 +156,10 @@ class LojaDasLojas extends ServicoDeLoja {
         await fila;
       } while (!identical(fila, _fila));
       final clube = catalogo.any((p) => p.assinatura && vistos.contains(p.id));
-      if (!clube) progresso.encerrarClube();
+      if (!clube) {
+        progresso.encerrarClube();
+        _plano = null;
+      }
       return vistos.length;
     } catch (_) {
       return null;
@@ -194,6 +222,9 @@ class LojaDasLojas extends ServicoDeLoja {
     } catch (_) {
       return null;
     }
+    // Uma conferência que já estava andando começou antes da sincronização:
+    // espera ela e confere de novo.
+    await _conferindo;
     final n = await _conferir();
     if (n != null) _conferida = true;
     notifyListeners();
@@ -242,6 +273,7 @@ class LojaDasLojas extends ServicoDeLoja {
         final produto = produtoOuNulo(id);
         if (produto != null) {
           if (!produto.consumivel) _vistos?.add(id);
+          if (produto.assinatura) _plano = id;
           entregarProduto(progresso, produto, compraId: _idDaCompra(compra));
         }
         _terminar(id, ResultadoCompra.ok);

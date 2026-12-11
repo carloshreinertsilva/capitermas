@@ -348,8 +348,9 @@ const Map<String, String> fr = {
   // Catálogo (services/loja.dart).
   'Clube CapiFind · mensal': 'Club CapiFind · mensuel',
   'Clube CapiFind · anual': 'Club CapiFind · annuel',
-  'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
-      'Sans pub, indices illimités et tous les anciens défis du jour.',
+  'Sem anúncios, dicas ilimitadas, marcar automático e todas as fases do dia anteriores.':
+      'Sans pub, indices illimités, marquage auto et tous les anciens '
+      'défis du jour.',
   'Sem anúncios': 'Sans pub',
   'Compra única: nunca mais aparece anúncio entre as fases.':
       'Achat unique : plus jamais de pub entre les niveaux.',
@@ -417,10 +418,13 @@ const Map<String, String> fr = {
       'L’achat n’a pas abouti. Réessaie.',
   'Este item não está disponível agora. Tente mais tarde.':
       'Cet article n’est pas disponible pour le moment. Réessaie plus tard.',
-  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
-      'La boutique n’a pas répondu. Les articles indisponibles reviendront '
-      'une fois la connexion rétablie.',
-  '{produto}, indisponível agora': '{produto}, indisponible pour le moment',
+  'A loja não respondeu. Confira a conexão e tente de novo.':
+      'La boutique n’a pas répondu. Vérifie ta connexion et réessaie.',
+  '{produto}, seu plano atual': '{produto}, ton abonnement actuel',
+  'Ver preço': 'Voir le prix',
+  'Conectando à loja…': 'Connexion à la boutique…',
+  'Seu plano atual': 'Ton abonnement actuel',
+  'Gerenciar assinatura': 'Gérer l’abonnement',
   'Aguarde…': 'Patiente…',
 
   // Anúncios de verdade (services/anuncios.dart).

@@ -6,8 +6,8 @@ const Map<String, String> enLoja = {
   // Catálogo (services/loja.dart).
   'Clube CapiFind · mensal': 'CapiFind Club · monthly',
   'Clube CapiFind · anual': 'CapiFind Club · yearly',
-  'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
-      'No ads, unlimited hints and every past Daily Puzzle.',
+  'Sem anúncios, dicas ilimitadas, marcar automático e todas as fases do dia anteriores.':
+      'No ads, unlimited hints, auto-mark and every past Daily Puzzle.',
   'Sem anúncios': 'No ads',
   'Compra única: nunca mais aparece anúncio entre as fases.':
       'One-time purchase: no more ads between levels, ever.',
@@ -74,10 +74,13 @@ const Map<String, String> enLoja = {
       'The purchase couldn’t be completed. Please try again.',
   'Este item não está disponível agora. Tente mais tarde.':
       'This item isn’t available right now. Please try later.',
-  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
-      'The store didn’t answer. Unavailable items come back once you’re '
-      'online.',
-  '{produto}, indisponível agora': '{produto}, unavailable right now',
+  'A loja não respondeu. Confira a conexão e tente de novo.':
+      'The store didn’t answer. Check your connection and try again.',
+  '{produto}, seu plano atual': '{produto}, your current plan',
+  'Ver preço': 'See price',
+  'Conectando à loja…': 'Connecting to the store…',
+  'Seu plano atual': 'Your current plan',
+  'Gerenciar assinatura': 'Manage subscription',
   'Aguarde…': 'Please wait…',
 
   // Anúncios de verdade (services/anuncios.dart).
@@ -91,9 +94,9 @@ const Map<String, String> esLoja = {
   // Catálogo (services/loja.dart).
   'Clube CapiFind · mensal': 'Club CapiFind · mensual',
   'Clube CapiFind · anual': 'Club CapiFind · anual',
-  'Sem anúncios, dicas ilimitadas e todas as fases do dia anteriores.':
-      'Sin anuncios, pistas ilimitadas y todos los niveles del día '
-      'anteriores.',
+  'Sem anúncios, dicas ilimitadas, marcar automático e todas as fases do dia anteriores.':
+      'Sin anuncios, pistas ilimitadas, marcado automático y todos los '
+      'niveles del día anteriores.',
   'Sem anúncios': 'Sin anuncios',
   'Compra única: nunca mais aparece anúncio entre as fases.':
       'Pago único: nunca más verás anuncios entre niveles.',
@@ -158,10 +161,13 @@ const Map<String, String> esLoja = {
       'No se pudo completar la compra. Inténtalo de nuevo.',
   'Este item não está disponível agora. Tente mais tarde.':
       'Este artículo no está disponible ahora. Inténtalo más tarde.',
-  'A loja não respondeu. Os itens indisponíveis voltam quando houver conexão.':
-      'La tienda no respondió. Los artículos no disponibles vuelven cuando '
-      'haya conexión.',
-  '{produto}, indisponível agora': '{produto}, no disponible ahora',
+  'A loja não respondeu. Confira a conexão e tente de novo.':
+      'La tienda no respondió. Revisa la conexión e inténtalo de nuevo.',
+  '{produto}, seu plano atual': '{produto}, tu plan actual',
+  'Ver preço': 'Ver precio',
+  'Conectando à loja…': 'Conectando con la tienda…',
+  'Seu plano atual': 'Tu plan actual',
+  'Gerenciar assinatura': 'Gestionar suscripción',
   'Aguarde…': 'Espera…',
 
   // Anúncios de verdade (services/anuncios.dart).
