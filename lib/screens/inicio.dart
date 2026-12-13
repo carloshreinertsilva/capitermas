@@ -11,6 +11,7 @@ import 'diaria.dart';
 import 'fases.dart';
 import 'jogo.dart';
 import 'loja.dart';
+import 'mais_jogos.dart';
 
 class TelaInicio extends StatefulWidget {
   const TelaInicio({super.key});
@@ -73,6 +74,14 @@ class _TelaInicioState extends State<TelaInicio>
                             valor: prog.clube ? '∞' : '${prog.dicas}',
                           ),
                           const Spacer(),
+                          // Discreto, ao lado da engrenagem: não disputa
+                          // com o Jogar.
+                          BotaoRedondo(
+                            rotulo: rotuloDoMaisJogos(),
+                            icone: iconeDoMaisJogos,
+                            aoTocar: () => mostrarMaisJogos(context),
+                          ),
+                          const SizedBox(width: 8),
                           BotaoRedondo(
                             rotulo: tr('Configurações'),
                             icone: Icons.settings_rounded,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/calendario.dart';
+import '../core/mais_jogos.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
 import '../services/audio.dart';
@@ -12,6 +13,7 @@ import '../ui/desenhos.dart';
 import '../ui/tema.dart';
 import 'fases.dart';
 import 'jogo.dart';
+import 'mais_jogos.dart';
 
 class TelaVitoria extends StatefulWidget {
   const TelaVitoria({
@@ -38,12 +40,34 @@ class _TelaVitoriaState extends State<TelaVitoria>
   bool _indo = false;
   Audio? _audio;
 
+  /// O convite para outro jogo, decidido uma vez ao montar a tela.
+  OutroJogo? _convite;
+  bool _conviteDecidido = false;
+
+  /// O convite ainda está na tela (some com "Agora não" ou "Conhecer").
+  bool _conviteVisivel = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final s = Escopo.of(context);
     // A vitória ainda é da partida: a trilha das fases segue tocando (e a
     // próxima fase entra sem troca de música).
-    _audio ??= Escopo.of(context).audio..entrarNaPartida();
+    _audio ??= s.audio..entrarNaPartida();
+    if (!_conviteDecidido) {
+      _conviteDecidido = true;
+      final convite = conviteDeHoje(s);
+      if (convite != null) {
+        _convite = convite;
+        _conviteVisivel = true;
+        // "Mostrado hoje" já conta, mesmo que a pessoa não toque em nada.
+        // Depois do quadro: avisar o progresso agora redesenharia outras
+        // telas no meio da montagem desta.
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => s.progresso.registrarConviteMostrado(convite, s.hoje),
+        );
+      }
+    }
   }
 
   @override
@@ -59,7 +83,9 @@ class _TelaVitoriaState extends State<TelaVitoria>
     final s = Escopo.of(context);
     final fase = widget.jogo.fase!;
     // O intersticial, se a política deixar, aparece só aqui: entre fases.
-    await s.anuncios.talvezMostrarIntersticial(fase);
+    // Nunca junto com o convite: se ele apareceu nesta vitória, não há
+    // anúncio nesta passagem.
+    if (_convite == null) await s.anuncios.talvezMostrarIntersticial(fase);
     if (!mounted) return;
     await abrirFase(context, fase + 1, trocar: true);
   }
@@ -262,6 +288,26 @@ class _TelaVitoriaState extends State<TelaVitoria>
                               Navigator.of(context)
                                   .popUntil((rota) => rota.isFirst),
                         ),
+                        // Abaixo dos botões principais, para não
+                        // atrapalhar quem só quer seguir jogando.
+                        if (_convite case final convite?
+                            when _conviteVisivel) ...[
+                          const SizedBox(height: 20),
+                          CartaoDeConvite(
+                            jogo: convite,
+                            aoConhecer: () {
+                              setState(() => _conviteVisivel = false);
+                              abrirJogo(context, convite);
+                            },
+                            aoRecusar: () {
+                              setState(() => _conviteVisivel = false);
+                              Escopo.of(context).progresso
+                                  .registrarConviteRecusado(
+                                    Escopo.of(context).hoje,
+                                  );
+                            },
+                          ),
+                        ],
                       ],
                     ),
                   ),

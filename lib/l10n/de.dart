@@ -436,4 +436,21 @@ const Map<String, String> de = {
   'Nenhum vídeo disponível agora. Tente de novo daqui a pouco.':
       'Gerade ist kein Video verfügbar. Versuch es gleich noch mal.',
   'Ganhar 1 dica': '1 Tipp holen',
+
+  // Mais jogos (screens/mais_jogos.dart e core/mais_jogos.dart).
+  'Mais jogos': 'Mehr Spiele',
+  'Siga o Capi': 'Folge Capi',
+  'Já conhece nossos outros jogos?': 'Kennst du schon unsere anderen Spiele?',
+  'Baixar': 'Installieren',
+  'Baixar {jogo}': '{jogo} installieren',
+  'Conhecer': 'Ansehen',
+  'Conhecer {jogo}': '{jogo} ansehen',
+  'Abrir o Instagram do Capi': 'Capis Instagram öffnen',
+  'Abrir o TikTok do Capi': 'Capis TikTok öffnen',
+  'Encaixe blocos, faça combos e desafie os amigos':
+      'Blöcke einpassen, Combos landen und Freunde herausfordern',
+  'Uma lagoa nova por dia, igual para todo mundo':
+      'Jeden Tag eine neue Lagune, für alle dieselbe',
+  '200 fases de desviar. Até qual você chega?':
+      '200 Level voller Ausweichmanöver. Wie weit kommst du?',
 };

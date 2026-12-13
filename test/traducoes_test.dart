@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:capi_termas/core/mais_jogos.dart';
 import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
 import 'package:capi_termas/screens/jogo.dart';
+import 'package:capi_termas/screens/vitoria.dart';
 import 'package:capi_termas/ui/tema.dart';
 import 'package:capi_termas/l10n/de.dart';
 import 'package:capi_termas/l10n/en.dart';
@@ -78,9 +80,11 @@ String _desescapar(String s) => s
     .replaceAll(r'\\', r'\');
 
 /// Textos traduzidos por variável (não literal no `tr`): o catálogo da
-/// loja, os blocos de fases, os dias da semana e os nomes das cores.
+/// loja, os blocos de fases, os dias da semana, os nomes das cores e as
+/// frases dos outros jogos.
 Set<String> textosPorVariavel() => {
   for (final p in catalogo) ...[p.nome, p.descricao],
+  for (final j in outrosJogos) j.frase,
   for (final b in blocos) ...[b.titulo, b.subtitulo],
   ...['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'],
   ...nomesDasCores,
@@ -509,6 +513,51 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(textosCortados(tester), isEmpty);
+      await tester.pumpWidget(const SizedBox());
+    });
+  }
+  // A folha "Mais jogos" e o cartão de convite em todos os idiomas.
+  for (final idioma in Idioma.values) {
+    testWidgets('"Mais jogos" e convite em ${idioma.name} cabem em 360×640', (
+      tester,
+    ) async {
+      final s = await montar(tester, const Size(360, 640));
+      Lingua.atual.value = idioma;
+      await tester.pump();
+      await tocar(tester, tr('Mais jogos'));
+      expect(find.text(tr('Já conhece nossos outros jogos?')), findsOneWidget);
+      expect(textosCortados(tester), isEmpty);
+      await tocar(tester, tr('Fechar'));
+
+      // Convite: segundo dia de uso e cinco fases.
+      s.progresso.primeiroDia = s.hoje.subtract(const Duration(days: 1));
+      for (var f = 1; f <= 5; f++) {
+        s.progresso.registrarFase(f, const Duration(seconds: 30), 0);
+      }
+      s.navegador.currentState!.push(
+        MaterialPageRoute<void>(
+          builder: (_) => TelaVitoria(
+            jogo: Jogo.fase(s.fases.campanha[5], 6),
+            resultado: const ResultadoDaVitoria(
+              estrelas: 3,
+              laranjasGanhas: 30,
+              melhorTempo: Duration(seconds: 30),
+              novoRecorde: false,
+            ),
+            tempo: const Duration(seconds: 30),
+          ),
+        ),
+      );
+      for (var i = 0; i < 16; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      final conhecer = find.bySemanticsLabel(
+        tr('Conhecer {jogo}', {'jogo': 'CapiBlocks'}),
+      );
+      await tester.ensureVisible(conhecer);
+      await tester.pump();
+      expect(conhecer, findsOneWidget);
       expect(textosCortados(tester), isEmpty);
       await tester.pumpWidget(const SizedBox());
     });
