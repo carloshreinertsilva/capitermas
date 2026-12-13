@@ -12,7 +12,7 @@ import 'services/progresso.dart';
 
 /// Versão do jogo mostrada nas configurações (a mesma do `pubspec.yaml`;
 /// um teste confere).
-const versaoDoJogo = '0.3.0';
+const versaoDoJogo = '0.3.1';
 
 /// As fases do jogo, lidas de `assets/fases.json`.
 class Fases {

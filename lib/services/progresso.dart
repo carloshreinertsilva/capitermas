@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/calendario.dart';
+import '../core/mais_jogos.dart';
 
 /// Resultado de uma fase concluída.
 class Recorde {
@@ -70,6 +71,11 @@ class Progresso extends ChangeNotifier {
   static const _kVersaoCompras = 'versao_compras';
   static const _kTutoriais = 'tutoriais';
   static const _kIdioma = 'idioma';
+  static const _kPrimeiroDia = 'primeiro_dia';
+  static const _kConviteMostrado = 'convite_mostrado';
+  static const _kConviteRecusado = 'convite_recusado';
+  static const _kJogosTocados = 'jogos_tocados';
+  static const _kRodizio = 'convite_rodizio';
 
   /// Dicas com que o jogador começa.
   static const dicasIniciais = 3;
@@ -130,6 +136,27 @@ class Progresso extends ChangeNotifier {
   /// Cartões de explicação já vistos ('regras', 'pedra', 'laranja').
   final Set<String> tutoriais = {};
 
+  // ---------- mais jogos (core/mais_jogos.dart) ----------
+
+  /// Dia do primeiro uso. Quem já jogava antes de este dado existir ganha
+  /// o dia da primeira leitura (o convite espera um dia a partir dele).
+  late DateTime primeiroDia;
+
+  /// Último dia em que o cartão de convite apareceu.
+  DateTime? conviteMostradoEm;
+
+  /// Último dia em que a pessoa tocou em "Agora não" no convite.
+  DateTime? conviteRecusadoEm;
+
+  /// Jogos em que a pessoa já tocou ("Conhecer" ou "Baixar"), pelo id.
+  final Set<String> jogosTocados = {};
+
+  /// Posição do rodízio de jogos do convite.
+  int rodizioDoConvite = 0;
+
+  /// Fases jogadas até o fim: campanha e fases do dia.
+  int get fasesJogadas => fases.length + diarias.length;
+
   void _ler() {
     final f = _prefs.getString(_kFases);
     if (f != null) {
@@ -164,6 +191,25 @@ class Progresso extends ChangeNotifier {
     }
     tutoriais.addAll(_prefs.getStringList(_kTutoriais) ?? const []);
     idioma = _prefs.getString(_kIdioma) ?? 'auto';
+    final primeiro = _lerDia(_prefs.getString(_kPrimeiroDia));
+    if (primeiro == null) {
+      primeiroDia = soData(relogio());
+      _prefs.setString(_kPrimeiroDia, chaveDoDia(primeiroDia));
+    } else {
+      primeiroDia = primeiro;
+    }
+    conviteMostradoEm = _lerDia(_prefs.getString(_kConviteMostrado));
+    conviteRecusadoEm = _lerDia(_prefs.getString(_kConviteRecusado));
+    jogosTocados.addAll(_prefs.getStringList(_kJogosTocados) ?? const []);
+    rodizioDoConvite = _prefs.getInt(_kRodizio) ?? 0;
+  }
+
+  /// Lê um dia guardado como "2026-12-08" (null se faltar ou não der).
+  static DateTime? _lerDia(String? chave) {
+    if (chave == null) return null;
+    final p = chave.split('-').map(int.tryParse).toList();
+    if (p.length != 3 || p.contains(null)) return null;
+    return DateTime.utc(p[0]!, p[1]!, p[2]!);
   }
 
   Future<void> _salvar() async {
@@ -186,6 +232,13 @@ class Progresso extends ChangeNotifier {
       _prefs.setStringList(_kEntregues, comprasEntregues),
       _prefs.setStringList(_kTutoriais, tutoriais.toList()),
       _prefs.setString(_kIdioma, idioma),
+      _prefs.setString(_kPrimeiroDia, chaveDoDia(primeiroDia)),
+      if (conviteMostradoEm case final d?)
+        _prefs.setString(_kConviteMostrado, chaveDoDia(d)),
+      if (conviteRecusadoEm case final d?)
+        _prefs.setString(_kConviteRecusado, chaveDoDia(d)),
+      _prefs.setStringList(_kJogosTocados, jogosTocados.toList()),
+      _prefs.setInt(_kRodizio, rodizioDoConvite),
     ]);
   }
 
@@ -361,5 +414,24 @@ class Progresso extends ChangeNotifier {
 
   void marcarTutorial(String t) {
     if (tutoriais.add(t)) _mudou();
+  }
+
+  /// O cartão de convite de [jogo] apareceu [hoje]: conta para o "um por
+  /// dia" e anda o rodízio.
+  void registrarConviteMostrado(OutroJogo jogo, DateTime hoje) {
+    conviteMostradoEm = soData(hoje);
+    rodizioDoConvite = PoliticaDeConvite.proximoRodizio(jogo);
+    _mudou();
+  }
+
+  /// "Agora não" no convite: ele só volta daqui a uma semana.
+  void registrarConviteRecusado(DateTime hoje) {
+    conviteRecusadoEm = soData(hoje);
+    _mudou();
+  }
+
+  /// A pessoa tocou em "Conhecer" ou "Baixar": o jogo sai do convite.
+  void marcarJogoTocado(String id) {
+    if (jogosTocados.add(id)) _mudou();
   }
 }

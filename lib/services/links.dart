@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/mais_jogos.dart';
 import '../l10n/idioma.dart';
 import '../ui/tema.dart';
 
@@ -23,7 +24,26 @@ abstract final class Links {
           defaultTargetPlatform == TargetPlatform.macOS
       ? assinaturasApple
       : assinaturasGoogle;
+
+  /// Redes do Capi (todos os jogos).
+  static const instagram = 'https://www.instagram.com/playcapigames/';
+  static const tiktok = 'https://www.tiktok.com/@playcapigames';
+
+  /// A página de [pacote] na Google Play, marcando que a visita veio do
+  /// "Mais jogos" do CapiFind!.
+  static String naPlay(String pacote) =>
+      'https://play.google.com/store/apps/details?id=$pacote'
+      '&referrer=utm_source%3Dcapifind%26utm_medium%3Dapp'
+      '%26utm_campaign%3Dmais_jogos';
 }
+
+/// A loja deste aparelho: App Store no iPhone e no Mac (também no site
+/// aberto neles); Google Play no resto.
+LojaDoAparelho get lojaDoAparelho =>
+    defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS
+    ? LojaDoAparelho.appStore
+    : LojaDoAparelho.play;
 
 /// Abre [url] no navegador. Se não der, avisa o jogador.
 Future<void> abrirLink(BuildContext context, String url) async {

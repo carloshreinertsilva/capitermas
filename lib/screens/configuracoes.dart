@@ -7,6 +7,7 @@ import '../services/links.dart';
 import '../ui/desenhos.dart';
 import '../ui/tema.dart';
 import 'loja.dart';
+import 'mais_jogos.dart';
 
 /// Marcador das regras em "Como jogar".
 const _marcador = Padding(
@@ -217,6 +218,18 @@ class TelaConfiguracoes extends StatelessWidget {
                           altura: 60,
                           tamanhoTexto: 22,
                           aoTocar: () => _comoJogar(context),
+                        ),
+                        const SizedBox(height: 14),
+                        BotaoGrande(
+                          rotulo: rotuloDoMaisJogos(),
+                          texto: rotuloDoMaisJogos(),
+                          icone: iconeDoMaisJogos,
+                          cor: Tema.madeira,
+                          corBorda: Tema.madeiraEscura,
+                          largura: double.infinity,
+                          altura: 60,
+                          tamanhoTexto: 22,
+                          aoTocar: () => mostrarMaisJogos(context),
                         ),
                         const SizedBox(height: 14),
                         BotaoGrande(

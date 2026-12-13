@@ -159,6 +159,23 @@ const Map<String, String> enTelas = {
   '{titulo} desligado': '{titulo} off',
   'Idioma': 'Language',
   'Idioma: {nome}': 'Language: {nome}',
+
+  // Mais jogos (screens/mais_jogos.dart e core/mais_jogos.dart).
+  'Mais jogos': 'More games',
+  'Siga o Capi': 'Follow Capi',
+  'Já conhece nossos outros jogos?': 'Have you met our other games?',
+  'Baixar': 'Download',
+  'Baixar {jogo}': 'Download {jogo}',
+  'Conhecer': 'Check it out',
+  'Conhecer {jogo}': 'Check out {jogo}',
+  'Abrir o Instagram do Capi': 'Open Capi’s Instagram',
+  'Abrir o TikTok do Capi': 'Open Capi’s TikTok',
+  'Encaixe blocos, faça combos e desafie os amigos':
+      'Fit blocks, make combos and challenge your friends',
+  'Uma lagoa nova por dia, igual para todo mundo':
+      'A new lagoon every day, the same for everyone',
+  '200 fases de desviar. Até qual você chega?':
+      '200 dodging levels. How far can you get?',
 };
 
 const Map<String, String> esTelas = {
@@ -321,4 +338,21 @@ const Map<String, String> esTelas = {
   '{titulo} desligado': '{titulo} desactivado',
   'Idioma': 'Idioma',
   'Idioma: {nome}': 'Idioma: {nome}',
+
+  // Mais jogos (screens/mais_jogos.dart e core/mais_jogos.dart).
+  'Mais jogos': 'Más juegos',
+  'Siga o Capi': 'Sigue a Capi',
+  'Já conhece nossos outros jogos?': '¿Ya conoces nuestros otros juegos?',
+  'Baixar': 'Descargar',
+  'Baixar {jogo}': 'Descargar {jogo}',
+  'Conhecer': 'Conocer',
+  'Conhecer {jogo}': 'Conocer {jogo}',
+  'Abrir o Instagram do Capi': 'Abrir el Instagram de Capi',
+  'Abrir o TikTok do Capi': 'Abrir el TikTok de Capi',
+  'Encaixe blocos, faça combos e desafie os amigos':
+      'Encaja bloques, haz combos y desafía a tus amigos',
+  'Uma lagoa nova por dia, igual para todo mundo':
+      'Una laguna nueva cada día, igual para todos',
+  '200 fases de desviar. Até qual você chega?':
+      '200 niveles de esquivar. ¿Hasta cuál llegas?',
 };
