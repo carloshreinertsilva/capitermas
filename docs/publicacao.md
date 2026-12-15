@@ -100,6 +100,13 @@ developer.apple.com → Certificates (os de nome "CapiTermas CI" ou
 "CapiBlocks CI" que não estejam em uso). Evite rodar o TestFlight do
 CapiBlocks e do CapiTermas ao mesmo tempo.
 
+### 1.5 Ficha da App Store (textos e capturas)
+
+Os textos e as capturas da página da App Store vão pelo workflow **iOS:
+ficha da App Store** (`fastlane deliver`, sem binário e sem enviar para
+revisão), com a mesma chave do TestFlight. Como usar e o que continua à
+mão: `docs/loja/app-store.md`, seção "Envio da ficha pelo GitHub Actions".
+
 ---
 
 ## 2. Google Play (teste interno)
@@ -203,9 +210,9 @@ leva a versão que está no teste interno para produção, sem compilar de novo.
 
 | Secret | Usado por | Origem |
 |---|---|---|
-| `ASC_ISSUER_ID` | iOS: TestFlight | App Store Connect → Integrações → API (igual ao CapiBlocks) |
-| `ASC_KEY_ID` | iOS: TestFlight | idem |
-| `ASC_KEY_P8` | iOS: TestFlight | arquivo `.p8` da chave (igual ao CapiBlocks) |
+| `ASC_ISSUER_ID` | iOS: TestFlight e iOS: ficha da App Store | App Store Connect → Integrações → API (igual ao CapiBlocks) |
+| `ASC_KEY_ID` | iOS: TestFlight e iOS: ficha da App Store | idem |
+| `ASC_KEY_P8` | iOS: TestFlight e iOS: ficha da App Store | arquivo `.p8` da chave (igual ao CapiBlocks) |
 | `PLAY_SERVICE_ACCOUNT_JSON` | Android: Play Store | JSON da conta de serviço (pode ser a do CapiBlocks, com acesso ao CapiTermas) |
 | `CAPI_KEYSTORE_BASE64` | CI e Android: Play Store | `tool/gerar_chave_android.ps1` (chave **nova**, do CapiTermas) |
 | `CAPI_KEYSTORE_PASSWORD` | CI e Android: Play Store | a senha escolhida |

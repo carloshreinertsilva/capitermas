@@ -31,6 +31,12 @@ fora.
 Opções: --idiomas pt-BR,de-DE (só esses; padrão: os seis), --sem-build (usa
 o build/web que já existe), --so-compor (só refaz a montagem a partir das
 telas cruas de build/capturas/).
+
+--revisao: em vez das capturas das lojas, tira só a tela da Loja em inglês,
+crua (sem moldura nem frase), em tamanho de iPhone 6,9" (1290 x 2796), para
+o campo "Captura de tela para a revisão" das compras no App Store Connect.
+Sai em docs/loja/capturas/revisao/loja-en-US.png; as outras capturas não
+mudam. No build com TESTE=true a loja é a simulada (preços de exemplo).
 """
 
 import argparse
@@ -49,6 +55,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 RAIZ = Path(__file__).resolve().parent.parent
 BRUTAS = RAIZ / 'build' / 'capturas'
 DESTINO = RAIZ / 'docs' / 'loja' / 'capturas'
+REVISAO = DESTINO / 'revisao' / 'loja-en-US.png'
 # Fases cujos passos lógicos montam o tabuleiro no meio do caminho
 # (tool/capturas_navegador.js): a 26 na partida e a 3 na legenda dos
 # toques. A vitória (fase 39) é jogada pela solução.
@@ -149,7 +156,8 @@ def rodar(cmd, **kw):
     subprocess.run(cmd, check=True, cwd=RAIZ, shell=os.name == 'nt', **kw)
 
 
-def capturar(playwright, sem_build, idiomas):
+def capturar(playwright, sem_build, idiomas, revisao=None):
+    """Tira as telas cruas; com [revisao] (arquivo .png), só a da Loja."""
     BRUTAS.mkdir(parents=True, exist_ok=True)
     for fase in FASES:
         with open(BRUTAS / f'passos-{fase}.json', 'w', encoding='utf-8') as f:
@@ -166,6 +174,8 @@ def capturar(playwright, sem_build, idiomas):
     fio.start()
     try:
         env = dict(os.environ, NODE_PATH=str(Path(playwright) / 'node_modules'))
+        if revisao:
+            env['REVISAO'] = str(revisao)
         subprocess.run(
             [
                 'node',
@@ -343,7 +353,18 @@ def main():
     ap.add_argument('--so-compor', action='store_true', help='só monta as imagens finais')
     ap.add_argument('--idiomas', default=','.join(IDIOMAS),
                     help='pastas de idioma separadas por vírgula (padrão: as seis)')
+    ap.add_argument('--revisao', action='store_true',
+                    help='só a tela da Loja em inglês, crua, para a revisão das compras')
     args = ap.parse_args()
+    if args.revisao:
+        if not args.playwright:
+            sys.exit('Informe --playwright <pasta> (ou PLAYWRIGHT_DIR). Veja o topo deste arquivo.')
+        capturar(args.playwright, args.sem_build, ['en-US'], revisao=REVISAO)
+        with Image.open(REVISAO) as img:
+            if img.size != TAMANHOS['app-store']:
+                sys.exit(f'{REVISAO}: {img.size[0]}x{img.size[1]}, esperado 1290x2796')
+        print('  ', REVISAO.relative_to(RAIZ).as_posix(), '1290x2796')
+        return
     idiomas = [i.strip() for i in args.idiomas.split(',') if i.strip()]
     for i in idiomas:
         if i not in IDIOMAS:

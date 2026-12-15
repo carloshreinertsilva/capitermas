@@ -1,7 +1,9 @@
 # Ficha da App Store — CapiFind!
 
 > Textos para o App Store Connect (**App → Informações do app** e a página
-> da versão). Limites contados caractere por caractere; as palavras-chave
+> da versão). Esta é a fonte do workflow **iOS: ficha da App Store**
+> (seção "Envio da ficha pelo GitHub Actions", no fim): mantenha os
+> títulos das seções, os rótulos em negrito e os blocos `text`. Limites contados caractere por caractere; as palavras-chave
 > também ficam abaixo de 100 *bytes* (acentos contam 2), por segurança.
 > Idioma principal: **Português (Brasil)**. Acrescente **Inglês (EUA)**,
 > **Espanhol (México)**, **Espanhol (Espanha)**, **Francês (França)**,
@@ -402,3 +404,45 @@ CapiFind (benefícios: sem anúncios, dicas ilimitadas, marcar automático e
 todas as fases do dia anteriores). O preço de cada plano aparece no app,
 na moeda do jogador, vindo da própria loja. Mudou um benefício? Mude nos
 seis blocos, no `docs/compras.md` e na tela da loja.
+
+## Envio da ficha pelo GitHub Actions
+
+Workflow **iOS: ficha da App Store** (Actions → Run workflow), que roda
+`tool/gerar_ficha_app_store.py` e, no modo `enviar`, o `fastlane deliver`:
+
+- **`verificar`** (padrão): monta a ficha a partir deste arquivo e confere
+  os limites (nome e subtítulo até 30, texto promocional até 170,
+  palavras-chave até 100 caracteres, descrição até 4.000, notas da revisão
+  até 4.000), os seis idiomas e as 6 capturas 1290 × 2796 de cada um. Não
+  fala com a Apple; a ficha montada fica nos artefatos da execução. O CI
+  roda a mesma validação em todo PR. No computador:
+  `python tool/gerar_ficha_app_store.py --verificar` (ou sem a opção, para
+  gerar em `build/ficha-app-store/`).
+- **`enviar`**: envia para a versão do `pubspec.yaml` (a parte antes do
+  `+`; o deliver renomeia a versão em preparação para esse número), em
+  pt-BR, en-US, es-MX, es-ES, fr-FR, de-DE e it: nome, subtítulo, texto
+  promocional, palavras-chave, descrição, URLs de privacidade, suporte e
+  marketing, direitos autorais, categorias (Jogos › Quebra-cabeça e
+  Casual), as notas da revisão (`docs/loja/formularios.md`) e as capturas
+  (substitui as que já estiverem lá). Não envia binário, "novidades" (é a
+  primeira versão), preço, classificação etária nem build, e **não envia
+  para revisão**.
+
+Continua à mão no App Store Connect, antes de enviar para revisão:
+privacidade do app (respostas em `docs/loja/formularios.md`),
+classificação etária, preço e disponibilidade, contato da revisão (nome,
+telefone e e-mail), escolher a build da versão, as compras e o grupo de
+assinaturas com a captura de revisão de cada uma (abaixo) e, por fim,
+**Enviar para revisão** (só com a confirmação do Carlos no chat).
+
+## Captura da Loja para a revisão das compras
+
+Cada compra (e cada assinatura) no App Store Connect pede uma "Captura de
+tela para a revisão" mostrando o item no app. Use
+`docs/loja/capturas/revisao/loja-en-US.png`: a tela da Loja em inglês,
+crua (sem moldura nem frase), em tamanho de iPhone 6,9" (1290 × 2796),
+com o Clube (mensal e anual), "No ads" e os pacotes de 5 e 20 dicas. Ela
+sai do build de teste, com a loja simulada: os preços são os de exemplo
+(em reais), não os da App Store. Para refazer:
+`python tool/gerar_capturas.py --revisao --playwright <pasta do Playwright>`
+(não mexe nas capturas da loja).
