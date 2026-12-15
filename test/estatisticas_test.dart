@@ -36,6 +36,12 @@ class _Entrega implements EntregaDeAnuncios {
       ResultadoDoPremiado.assistiu;
   @override
   Future<bool> mostrarIntersticial() async => temIntersticial;
+
+  // O PR 13 (revisão da madrugada) acrescenta este membro à interface:
+  // assim o teste compila antes e depois de ele entrar. Depois, vale pôr
+  // o @override e tirar esta linha.
+  // ignore: annotate_overrides
+  bool get intersticialPronto => temIntersticial;
 }
 
 /// Um destino que demora a obedecer, como o Firebase de verdade.
