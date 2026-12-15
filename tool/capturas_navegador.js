@@ -98,13 +98,28 @@ function progresso(idioma, ate) {
   };
 }
 
-async function novaPagina(navegador, aparelho, idioma, ate) {
+// Navegador de iPhone: o Flutter na web decide a plataforma
+// (defaultTargetPlatform) pelo navigator.platform e pelo userAgent; assim a
+// loja mostra os textos da Apple, não os do Google Play.
+const SAFARI_IPHONE =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 ' +
+  '(KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+
+async function novaPagina(navegador, aparelho, idioma, ate, iphone = false) {
   const ctx = await navegador.newContext({
     viewport: APARELHOS[aparelho],
     deviceScaleFactor: 3,
     isMobile: true,
     hasTouch: false,
+    ...(iphone ? { userAgent: SAFARI_IPHONE } : {}),
   });
+  if (iphone) {
+    await ctx.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, 'platform', {
+        get: () => 'iPhone',
+      });
+    });
+  }
   const dados = progresso(idioma, ate);
   await ctx.addInitScript((dados) => {
     // Progresso pré-carregado só na primeira abertura.
@@ -304,12 +319,45 @@ const CENAS = [
   ],
 ];
 
+// Botão da loja no início (rótulo de tr('Loja') nos seis idiomas).
+const LOJA = /^(Loja|Shop|Tienda|Boutique|Negozio)$/;
+
+/**
+ * Captura crua da tela da Loja (sem moldura nem frase), para a revisão das
+ * compras na App Store: iPhone de 6,9" (1290×2796), no idioma [pasta].
+ * Num build com TESTE=true a loja é a simulada, com os preços de exemplo.
+ */
+async function capturarLoja(navegador, pasta, arquivo) {
+  const { ctx, page } = await novaPagina(
+    navegador,
+    'app-store',
+    CODIGOS[pasta],
+    FASE,
+    true,
+  );
+  try {
+    await botao(page, LOJA).click();
+    await espera(2500);
+    fs.mkdirSync(path.dirname(arquivo), { recursive: true });
+    await capturar(page, arquivo);
+  } finally {
+    await ctx.close();
+  }
+}
+
 (async () => {
   const navegador = await chromium.launch();
+  // Só a tela da Loja para a revisão: REVISAO=<arquivo .png> (o idioma é
+  // o primeiro da lista).
+  const revisao = process.env.REVISAO;
   // Para refazer só uma parte: CENA=02-toques APARELHO=play.
   const soCena = process.env.CENA;
   const soAparelho = process.env.APARELHO;
   try {
+    if (revisao) {
+      await capturarLoja(navegador, IDIOMAS[0], revisao);
+      return;
+    }
     for (const aparelho of Object.keys(APARELHOS)) {
       if (soAparelho && soAparelho !== aparelho) continue;
       for (const pasta of IDIOMAS) {

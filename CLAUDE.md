@@ -23,6 +23,9 @@ publicação do site: veja o `README.md`.
 - Cada envio à Play precisa de um número novo depois do `+` no
   `pubspec.yaml`; o build do TestFlight é o número da execução do
   workflow. Passo a passo e secrets: `docs/publicacao.md`.
+- Textos e capturas da App Store: workflow `iOS: ficha da App Store`
+  (`fastlane deliver`, nunca envia para revisão), a partir de
+  `docs/loja/app-store.md`; detalhes no fim desse arquivo.
 
 ## Pontos de atenção
 

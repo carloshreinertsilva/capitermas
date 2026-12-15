@@ -45,6 +45,9 @@ jobs:
         run: flutter analyze
       - name: Testes
         run: flutter test
+      # Limites de texto e capturas da ficha da App Store (docs/loja/).
+      - name: Ficha da App Store
+        run: python3 tool/gerar_ficha_app_store.py --verificar
       - name: Versão web
         run: flutter build web --release --no-web-resources-cdn
       - uses: actions/upload-artifact@v4

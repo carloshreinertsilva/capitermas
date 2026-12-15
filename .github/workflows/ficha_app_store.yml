@@ -1,0 +1,114 @@
+# Envia a FICHA da App Store (textos e capturas de tela) ao App Store
+# Connect: Actions → "iOS: ficha da App Store" → Run workflow.
+#
+# - modo "verificar" (padrão): só monta a ficha com
+#   tool/gerar_ficha_app_store.py e valida limites e capturas; não fala com
+#   a Apple. A ficha montada fica nos artefatos da execução.
+# - modo "enviar": monta, valida e envia com `fastlane deliver` para a versão
+#   do pubspec.yaml (a parte antes do "+"). Sem binário, sem preço, sem
+#   classificação etária, sem escolher build e SEM enviar para revisão.
+#
+# Fonte dos textos: docs/loja/app-store.md e, para as notas da revisão,
+# docs/loja/formularios.md. O que continua à mão no App Store Connect:
+# docs/loja/app-store.md, seção "Envio da ficha pelo GitHub Actions".
+# Chave: os mesmos secrets do TestFlight (ASC_ISSUER_ID, ASC_KEY_ID e
+# ASC_KEY_P8), num arquivo temporário apagado no fim.
+name: 'iOS: ficha da App Store'
+
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'verificar (só monta e valida) ou enviar (fastlane deliver, sem enviar para revisão)'
+        type: choice
+        options: [verificar, enviar]
+        default: verificar
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ficha-app-store
+  cancel-in-progress: false
+
+jobs:
+  verificar:
+    name: Monta e valida a ficha
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valida a ficha
+        run: python3 tool/gerar_ficha_app_store.py --verificar
+      - name: Monta a ficha
+        run: python3 tool/gerar_ficha_app_store.py --saida build/ficha-app-store
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ficha-app-store
+          path: build/ficha-app-store
+          retention-days: 7
+
+  enviar:
+    name: Envia ao App Store Connect (fastlane deliver)
+    needs: verificar
+    if: ${{ inputs.modo == 'enviar' }}
+    # O fastlane já vem instalado na imagem macOS do GitHub.
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      FASTLANE_SKIP_UPDATE_CHECK: '1'
+      FASTLANE_HIDE_CHANGELOG: '1'
+      FASTLANE_DISABLE_COLORS: '1'
+      LC_ALL: en_US.UTF-8
+      LANG: en_US.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Monta a ficha
+        run: python3 tool/gerar_ficha_app_store.py --saida build/ficha-app-store
+      - name: Versão (pubspec.yaml)
+        run: |
+          VERSAO=$(sed -n 's/^version:[[:space:]]*\([0-9][0-9.]*\)+.*/\1/p' pubspec.yaml)
+          test -n "$VERSAO" || { echo "::error::Não achei a versão no pubspec.yaml"; exit 1; }
+          echo "Versão da App Store: $VERSAO"
+          echo "VERSAO=$VERSAO" >> "$GITHUB_ENV"
+      - name: fastlane
+        run: fastlane --version
+      # O JSON da chave fica fora do repositório e nunca é impresso.
+      - name: Chave da API do App Store Connect
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          test -n "$ASC_ISSUER_ID" && test -n "$ASC_KEY_ID" && test -n "$ASC_KEY_P8" \
+            || { echo "::error::Faltam os secrets ASC_ISSUER_ID, ASC_KEY_ID ou ASC_KEY_P8"; exit 1; }
+          umask 077
+          python3 - "$RUNNER_TEMP/asc_api_key.json" <<'PY'
+          import json, os, sys
+          with open(sys.argv[1], 'w', encoding='utf-8') as f:
+              json.dump({
+                  'key_id': os.environ['ASC_KEY_ID'],
+                  'issuer_id': os.environ['ASC_ISSUER_ID'],
+                  'key': os.environ['ASC_KEY_P8'].strip() + '\n',
+                  'in_house': False,
+              }, f)
+          PY
+          echo "ASC_API_KEY_PATH=$RUNNER_TEMP/asc_api_key.json" >> "$GITHUB_ENV"
+      - name: Envia textos e capturas (sem binário, sem revisão)
+        run: |
+          fastlane deliver \
+            --api_key_path "$ASC_API_KEY_PATH" \
+            --app_identifier com.capifind.app \
+            --platform ios \
+            --app_version "$VERSAO" \
+            --metadata_path build/ficha-app-store/metadata \
+            --screenshots_path build/ficha-app-store/screenshots \
+            --skip_binary_upload true \
+            --submit_for_review false \
+            --force true \
+            --overwrite_screenshots true \
+            --run_precheck_before_submit false \
+            --precheck_include_in_app_purchases false
+      - name: Apaga a chave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/asc_api_key.json"
