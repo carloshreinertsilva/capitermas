@@ -61,3 +61,8 @@ key.properties
 .env*
 .vercel
 secrets_para_github.txt
+
+# Arquivos baixados do console do Firebase: só os valores entram no
+# repositório, em lib/services/firebase_config.dart (docs/estatisticas.md).
+google-services.json
+GoogleService-Info.plist

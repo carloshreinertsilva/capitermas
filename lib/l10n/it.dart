@@ -147,6 +147,9 @@ const Map<String, String> it = {
       'Quando metti un capibara, le caselle che esclude ricevono una '
       'fogliolina.',
   'Som': 'Suono',
+  'Estatísticas de uso': 'Statistiche di utilizzo',
+  'Anônimas: ajudam a achar as fases em que as pessoas travam.':
+      'Anonime: aiutano a trovare i livelli in cui le persone si bloccano.',
   'Efeitos sonoros do jogo.': 'Effetti sonori del gioco.',
   'Música': 'Musica',
   'Música de fundo do jogo.': 'Musica di sottofondo del gioco.',

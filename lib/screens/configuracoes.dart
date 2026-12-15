@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/automatico.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
+import '../services/estatisticas.dart';
 import '../services/links.dart';
 import '../ui/desenhos.dart';
 import '../ui/tema.dart';
@@ -196,6 +197,20 @@ class TelaConfiguracoes extends StatelessWidget {
                                 valor: prog.som,
                                 aoMudar: prog.definirSom,
                               ),
+                              // Só onde há estatísticas (Android e iPhone,
+                              // com o Firebase configurado): ligada até a
+                              // pessoa desligar, como no CapiHard.
+                              if (Estatisticas.existe) ...[
+                                const Divider(color: Tema.madeiraClara),
+                                _Interruptor(
+                                  titulo: tr('Estatísticas de uso'),
+                                  subtitulo: tr(
+                                    'Anônimas: ajudam a achar as fases em que as pessoas travam.',
+                                  ),
+                                  valor: prog.estatisticas,
+                                  aoMudar: prog.definirEstatisticas,
+                                ),
+                              ],
                             ],
                           ),
                         ),

@@ -21,6 +21,11 @@ dependencies:
   in_app_purchase_storekit: ^0.4.16
   # Música e efeitos sonoros (só toca arquivos do próprio jogo).
   audioplayers: ^6.8.1
+  # Estatísticas anônimas de uso (Firebase Analytics), nas mesmas versões
+  # do CapiHard. Sem a configuração do Firebase não medem nada: veja
+  # docs/estatisticas.md.
+  firebase_core: 5.1.0
+  firebase_analytics: 13.0.1
 
 dev_dependencies:
   flutter_test:

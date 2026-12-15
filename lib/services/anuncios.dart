@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/idioma.dart';
 import '../ui/tema.dart';
+import 'estatisticas.dart';
 
 /// Regras de quando um anúncio pode aparecer. Pura: o tempo entra por
 /// parâmetro, então dá para testar sem relógio de verdade.
@@ -211,6 +212,7 @@ class AnunciosReais extends ServicoDeAnuncios {
       return;
     }
     if (await emTelaCheia(entrega.mostrarIntersticial)) {
+      Estatisticas.evento('interstitial_ad');
       politica.registrarTelaCheia(relogio());
     }
   }
@@ -293,6 +295,7 @@ class AnunciosSimulados extends ServicoDeAnuncios {
     );
     if (!pode) return;
     await _mostrar(premiado: false);
+    Estatisticas.evento('interstitial_ad');
     politica.registrarTelaCheia(relogio());
   }
 

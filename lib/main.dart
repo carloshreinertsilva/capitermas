@@ -11,6 +11,7 @@ import 'servicos.dart';
 import 'services/admob.dart';
 import 'services/anuncios.dart';
 import 'services/audio.dart';
+import 'services/estatisticas.dart';
 import 'services/loja.dart';
 import 'services/loja_plataforma.dart';
 import 'services/progresso.dart';
@@ -21,6 +22,7 @@ import 'ui/tema.dart';
 const bool modoTeste = bool.fromEnvironment('TESTE');
 
 Future<void> main() async {
+  final relogio = Stopwatch()..start();
   WidgetsFlutterBinding.ensureInitialized();
   if (modoTeste) {
     SemanticsBinding.instance.ensureSemantics();
@@ -37,6 +39,13 @@ Future<void> main() async {
       // Depois do primeiro quadro da tela inicial: o consentimento (UMP)
       // aparece por cima do jogo, e só depois dele algum anúncio é pedido.
       aoAbrir: (s) {
+        Estatisticas.evento('abertura', {
+          'ms': relogio.elapsedMilliseconds,
+          'primeira': !s.progresso.viuTutorial('regras'),
+        });
+        // A escolha do jogador (Configurações → Estatísticas de uso): com
+        // ela desligada, nem a abertura acima é registrada.
+        unawaited(Estatisticas.iniciar(ligada: s.progresso.estatisticas));
         unawaited(s.anuncios.iniciar());
         unawaited(s.loja.iniciar());
       },
