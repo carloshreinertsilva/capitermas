@@ -133,10 +133,10 @@ segue declarada como obrigatória, porque o AdMob coleta os mesmos tipos.
 | Tipo de dado | Uso | Vinculado à identidade? | Usado para rastrear? |
 |---|---|---|---|
 | Identificadores › ID do dispositivo (IDFA, só se o jogador permitir no pedido do iPhone; **(estatísticas)** e o identificador da instalação, para análise) | Publicidade de terceiros, **Análise (estatísticas)** | Não | **Sim** (só a parte de publicidade) |
-| Localização › Aproximada (IP) | Publicidade de terceiros | Não | Sim |
+| Localização › Aproximada (IP) | Publicidade de terceiros, **Análise (estatísticas)** | Não | Sim (só a parte de publicidade) |
 | Uso › Interação com o produto / Dados de publicidade (**(estatísticas)** a interação com o produto também é coletada pelo próprio jogo) | Publicidade de terceiros, Análise | Não | Sim (só a parte de publicidade) |
 | Diagnóstico › Dados de falhas e desempenho | Análise | Não | Não |
-| Compras › Histórico de compras | Funcionalidade do app | Não | Não |
+| Compras › Histórico de compras | Funcionalidade do app, **Análise (estatísticas)** | Não | Não |
 
 "Rastreamento = Sim" vale **se a mensagem de IDFA estiver publicada no
 AdMob** (é ela que mostra o pedido de rastreamento; o `Info.plist` já tem

@@ -15,6 +15,8 @@
        jogo registra a interação com o produto (fases, tempo, erros,
        dicas), ligada a um identificador da instalação, só para análise,
        sem vincular a uma identidade, sem rastrear e nunca para anúncios.
+       O Firebase também deduz a região pelo IP e registra os eventos de
+       compra (produto e preço), para a mesma análise.
        O jogador desliga em Configurações → Estatísticas de uso.
      * API "com motivo declarado": o UserDefaults, onde shared_preferences
        guarda o progresso no próprio aparelho (motivo CA92.1).
@@ -62,6 +64,19 @@
 			<key>NSPrivacyCollectedDataTypePurposes</key>
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
 			</array>
 		</dict>
 	</array>
