@@ -241,6 +241,11 @@ class MotorAudioplayers implements MotorDeAudio {
   final _volumes = <Trilha, double>{};
   final _rampas = <Trilha, Timer>{};
   final _voltas = <Trilha, Timer>{};
+
+  /// Trilhas que este motor mandou pausar. O estado do tocador só muda
+  /// quando o aparelho responde: quem pausa e retoma em seguida ainda o vê
+  /// "tocando", e sem isto a trilha ficava parada com o volume alto.
+  final _pausadas = <Trilha>{};
   final _efeitos = <Som, List<AudioPlayer>>{};
   final _proximo = <Som, int>{};
   Future<void>? _preparando;
@@ -306,7 +311,7 @@ class MotorAudioplayers implements MotorDeAudio {
       try {
         final p = await _musica(trilha);
         if (p == null) return;
-        if (p.state != PlayerState.playing) {
+        if (_pausadas.remove(trilha) || p.state != PlayerState.playing) {
           await p.setVolume(_volumes[trilha] ?? 0);
           await p.resume();
         }
@@ -320,7 +325,17 @@ class MotorAudioplayers implements MotorDeAudio {
   @override
   void sumir(Trilha trilha, Duration em) {
     _voltas.remove(trilha)?.cancel();
-    _rampa(trilha, 0, em, depois: () => _seguro(_musicas[trilha]?.pause()));
+    _rampa(
+      trilha,
+      0,
+      em,
+      depois: () {
+        final p = _musicas[trilha];
+        if (p == null) return;
+        _pausadas.add(trilha);
+        _seguro(p.pause());
+      },
+    );
   }
 
   @override

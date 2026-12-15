@@ -175,6 +175,10 @@ class EntregaAdMob implements EntregaDeAnuncios {
   }
 
   @override
+  bool get intersticialPronto =>
+      _intersticial != null && _novo(_intersticialEm);
+
+  @override
   Future<bool> mostrarIntersticial() async {
     final ad = _intersticial;
     if (ad == null || !_novo(_intersticialEm)) {
