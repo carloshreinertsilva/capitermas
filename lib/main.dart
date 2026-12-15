@@ -43,29 +43,14 @@ Future<void> main() async {
           'ms': relogio.elapsedMilliseconds,
           'primeira': !s.progresso.viuTutorial('regras'),
         });
-        unawaited(abrirAnunciosEEstatisticas(s.anuncios));
+        // A escolha do jogador (Configurações → Estatísticas de uso): com
+        // ela desligada, nem a abertura acima é registrada.
+        unawaited(Estatisticas.iniciar(ligada: s.progresso.estatisticas));
+        unawaited(s.anuncios.iniciar());
         unawaited(s.loja.iniciar());
       },
     ),
   );
-}
-
-/// Primeiro o consentimento dos anúncios (UMP); as estatísticas só abrem
-/// depois dele, e só medem onde ele não é exigido. O que aconteceu até lá
-/// fica na fila de [Estatisticas] e sai, ou é jogado fora, conforme a
-/// resposta. Sem o Firebase configurado, nada é medido de qualquer jeito.
-Future<void> abrirAnunciosEEstatisticas(
-  ServicoDeAnuncios anuncios, {
-  Future<DestinoEstatisticas?> Function()? criar,
-}) async {
-  try {
-    await anuncios.iniciar();
-  } finally {
-    final ligada = anuncios.medicaoPermitida;
-    await (criar == null
-        ? Estatisticas.iniciar(ligada: ligada)
-        : Estatisticas.iniciar(ligada: ligada, criar: criar));
-  }
 }
 
 /// Carrega as fases e o progresso e monta os serviços (anúncios, loja,

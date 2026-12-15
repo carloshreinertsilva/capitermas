@@ -366,8 +366,6 @@ class _EntregaQueConta implements EntregaDeAnuncios {
   @override
   bool get opcoesDePrivacidade => false;
   @override
-  bool get medicaoPermitida => true;
-  @override
   Future<void> mostrarOpcoesDePrivacidade() async {}
   @override
   bool get premiadoPronto => true;

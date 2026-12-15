@@ -147,6 +147,9 @@ const Map<String, String> de = {
       'Setzt du ein Capybara, bekommen die Felder, die es ausschließt, ein '
       'Blatt.',
   'Som': 'Sound',
+  'Estatísticas de uso': 'Nutzungsstatistik',
+  'Anônimas: ajudam a achar as fases em que as pessoas travam.':
+      'Anonym: Sie zeigen uns, bei welchen Leveln Leute hängen bleiben.',
   'Efeitos sonoros do jogo.': 'Soundeffekte im Spiel.',
   'Música': 'Musik',
   'Música de fundo do jogo.': 'Hintergrundmusik im Spiel.',

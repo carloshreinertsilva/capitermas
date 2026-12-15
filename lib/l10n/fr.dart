@@ -146,6 +146,9 @@ const Map<String, String> fr = {
       'Quand tu poses un capybara, les cases qu’il exclut reçoivent une '
       'feuille.',
   'Som': 'Son',
+  'Estatísticas de uso': 'Statistiques d’utilisation',
+  'Anônimas: ajudam a achar as fases em que as pessoas travam.':
+      'Anonymes : elles aident à repérer les niveaux où les gens bloquent.',
   'Efeitos sonoros do jogo.': 'Effets sonores du jeu.',
   'Música': 'Musique',
   'Música de fundo do jogo.': 'Musique de fond du jeu.',

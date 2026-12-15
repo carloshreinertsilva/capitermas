@@ -7,9 +7,9 @@ configurar.
 
 > **Hoje nada é medido.** O CapiFind! ainda não tem app registrado no
 > Firebase, e `lib/services/firebase_config.dart` está vazio de propósito.
-> Enquanto estiver assim, o Firebase nem abre: o jogo compila, roda e
-> passa nos testes igual. Para ligar, siga "Como ligar", abaixo. Não
-> precisa de código novo.
+> Enquanto estiver assim, o Firebase nem abre e a chave das Configurações
+> não aparece: o jogo compila, roda e passa nos testes igual. Para ligar,
+> siga "Como ligar", abaixo. Não precisa de código novo.
 
 ## Eventos
 
@@ -41,23 +41,32 @@ aparelho.
 texto (dimensões), com sim/não como `1`/`0`. Nenhum evento leva nome,
 e-mail, localização nem identificador da pessoa.
 
-## Consentimento
+## A chave "Estatísticas de uso"
 
+A regra é a do CapiHard, sem diferença por país:
+
+- **Configurações → Estatísticas de uso** (`lib/screens/configuracoes.dart`),
+  uma chave com o subtítulo "Anônimas: ajudam a achar as fases em que as
+  pessoas travam.", nos seis idiomas. Rótulo de acessibilidade:
+  "Estatísticas de uso ligado" / "desligado".
+- **Nasce ligada** (`Progresso.estatisticas`, guardada em
+  `shared_preferences` na chave `estatisticas`). Quem desliga não é mais
+  medido, e a escolha vale nas próximas aberturas.
+- **Europa:** igual ao resto do mundo. A chave nasce ligada no Espaço
+  Econômico Europeu, no Reino Unido e na Suíça também, e a mensagem de
+  consentimento do Google (UMP) **não** liga nem desliga as estatísticas:
+  ela cuida só dos anúncios. É a mesma escolha do CapiHard (coleta por
+  padrão, com saída nos Ajustes e na política de privacidade); se um dia for preciso pedir antes na Europa, é aqui que
+  muda (`main.dart`, onde `Estatisticas.iniciar` recebe `ligada`).
+- A chave **só aparece onde há para onde mandar** (`Estatisticas.existe`):
+  Android e iPhone com o Firebase configurado. Na web, nos testes e
+  enquanto `firebase_config.dart` estiver vazio, ela não aparece.
 - A coleta nasce **desligada** no Android (`AndroidManifest.xml`) e no
-  iPhone (`Info.plist`), e os sinais de anúncio ficam sempre negados: as
-  estatísticas nunca alimentam anúncios.
-- O jogo só liga a coleta **depois** da mensagem de consentimento do Google
-  (UMP, a mesma dos anúncios), e **só onde ela não é exigida**
-  (`medicaoPermitidaCom`, em `lib/services/admob_sdk.dart`). No Espaço
-  Econômico Europeu, no Reino Unido, na Suíça e onde mais houver mensagem
-  configurada no AdMob, **nada é medido**, qualquer que seja a resposta.
-  O que aconteceu antes de o consentimento responder espera numa fila e
-  sai, ou é jogado fora, conforme a resposta.
-- Motivo: o CapiFind! não tem a chave "Estatísticas de uso" que o CapiHard
-  e o CapiBlocks têm nos Ajustes, então a pessoa não teria como recusar.
-  Consequência: **Portugal e o resto da Europa ficam fora dos números**.
-  Para medir lá também, o caminho é criar a chave nas configurações (texto
-  novo, em seis idiomas) e trocar a regra.
+  iPhone (`Info.plist`): nada sai antes de o jogo ler a escolha do
+  jogador (`aoAbrir`, em `lib/main.dart`). O que aconteceu até ali espera
+  numa fila de no máximo 50 eventos e é jogado fora se a chave estiver
+  desligada. Os sinais de anúncio ficam sempre negados: as estatísticas
+  nunca alimentam anúncios.
 
 ## Como ligar (Carlos)
 
@@ -79,26 +88,36 @@ qualquer app publicado. O CI não muda.
 
 ### 2. Copiar os valores
 
-Em `lib/services/firebase_config.dart`:
+São **seis valores**: dois do projeto e, para cada plataforma, uma chave de
+API e um ID do app. Todos entram em `lib/services/firebase_config.dart`;
+os quatro do Android entram também no `firebase.xml`.
 
-| Campo | No `google-services.json` (Android) | No `GoogleService-Info.plist` (iOS) |
-|---|---|---|
-| `_numero` | `project_info.project_number` | `GCM_SENDER_ID` |
-| `_projeto` | `project_info.project_id` | `PROJECT_ID` |
-| `apiKey` | `client[0].api_key[0].current_key` | `API_KEY` |
-| `appId` | `client[0].client_info.mobilesdk_app_id` | `GOOGLE_APP_ID` |
+| # | Valor | Onde achar | Entra em `lib/services/firebase_config.dart` |
+|---|---|---|---|
+| 1 | Número do projeto | `google-services.json` → `project_info.project_number` (igual a `GCM_SENDER_ID` no `GoogleService-Info.plist`) | linha 15, `_numero` |
+| 2 | ID do projeto | `google-services.json` → `project_info.project_id` (igual a `PROJECT_ID` no plist) | linha 18, `_projeto` |
+| 3 | Chave de API do Android | `google-services.json` → `client[0].api_key[0].current_key` | linha 22, `apiKey` de `android` |
+| 4 | ID do app Android | `google-services.json` → `client[0].client_info.mobilesdk_app_id` (formato `1:<número>:android:<hex>`) | linha 24, `appId` de `android` |
+| 5 | Chave de API do iOS | `GoogleService-Info.plist` → `API_KEY` | linha 31, `apiKey` de `ios` |
+| 6 | ID do app iOS | `GoogleService-Info.plist` → `GOOGLE_APP_ID` (formato `1:<número>:ios:<hex>`) | linha 33, `appId` de `ios` |
 
-Depois crie `android/app/src/main/res/values/firebase.xml` com os valores
-do **Android** (o Analytics do Android lê daqui ao abrir, antes do Dart;
-sem o `google_app_id` ele se desliga sem avisar):
+Confira antes de copiar: no `google-services.json`,
+`client[0].client_info.android_client_info.package_name` tem de ser
+`com.capifind.app`; no plist, `BUNDLE_ID` também (a linha 36,
+`iosBundleId`, já está certa e não muda). Os valores 1 e 2 são os mesmos
+nos dois arquivos.
+
+Depois crie `android/app/src/main/res/values/firebase.xml` (arquivo novo)
+com os valores do **Android**: o Analytics do Android lê daqui ao abrir,
+antes do Dart, e sem o `google_app_id` ele se desliga sem avisar.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="google_app_id" translatable="false">(appId do Android)</string>
-    <string name="gcm_defaultSenderId" translatable="false">(_numero)</string>
-    <string name="project_id" translatable="false">(_projeto)</string>
-    <string name="google_api_key" translatable="false">(apiKey do Android)</string>
+    <string name="google_app_id" translatable="false">(valor 4)</string>
+    <string name="gcm_defaultSenderId" translatable="false">(valor 1)</string>
+    <string name="project_id" translatable="false">(valor 2)</string>
+    <string name="google_api_key" translatable="false">(valor 3)</string>
 </resources>
 ```
 
@@ -106,21 +125,26 @@ Esses dois arquivos **vão para o git**, por pull request. O teste
 `test/estatisticas_test.dart` confere que o `firebase.xml` bate com o
 `firebase_config.dart` (e que ele não existe enquanto a configuração
 estiver vazia). O iPhone não precisa de arquivo: recebe os valores pelo
-Dart.
+Dart. Nada mais muda: `AndroidManifest.xml`, `Info.plist`, Gradle e o CI
+já estão prontos (o plugin `google-services` do Gradle não é usado).
 
 ### 3. Antes de enviar a versão às lojas
 
-Ligar as estatísticas muda o que o app coleta. No mesmo pull request:
+O que o app declara já está pronto para as estatísticas ligadas:
 
-- `web/privacidade/index.html`: a seção 3 diz "Não usamos ferramentas de
-  estatística próprias", nos três idiomas. Passa a ser falso: descrever o
-  Firebase Analytics (eventos anônimos de uso, sem anúncios, fora dos
-  lugares onde há mensagem de consentimento).
-- `ios/Runner/PrivacyInfo.xcprivacy`: acrescentar "interação com o
-  produto" para análise, sem vínculo com a identidade e sem rastreamento.
-- `docs/loja/formularios.md` e os formulários das lojas (Segurança dos
-  dados, na Play; Privacidade do app, na App Store): as interações no app
-  passam a ser coletadas também pelo próprio jogo, para análise.
+- `web/privacidade/index.html`, seção 5 (português, inglês e espanhol):
+  o que o Firebase Analytics registra e como desligar. A página publica
+  com a `main`; confira que está no ar antes de enviar a versão.
+- `ios/Runner/PrivacyInfo.xcprivacy`: interação com o produto e ID do
+  dispositivo, para análise, sem vínculo com a identidade e sem
+  rastreamento.
+- `docs/loja/formularios.md`: o que muda em Segurança dos dados (Play) e
+  em Privacidade do app (App Store), marcado com "(estatísticas)". **Os
+  formulários das lojas são preenchidos à mão**, na Play Console e no App
+  Store Connect, antes de a versão com o Firebase configurado ir à
+  produção.
+- Notas da versão (`distribution/whatsnew/`): a chave nova aparece para o
+  jogador; vale uma linha quando a versão for fechada.
 
 ### 4. Conferir que está medindo
 
@@ -147,5 +171,6 @@ confira o `firebase.xml`.
 
 Nos testes, um destino falso (`EstatisticasDeTeste`) guarda os eventos:
 `Estatisticas.iniciar(ligada: true, criar: () async => destino)`.
-`test/estatisticas_test.dart` confere cada evento no ponto certo, a regra
-do consentimento e que sem configuração nada quebra.
+`test/estatisticas_test.dart` confere cada evento no ponto certo, a chave
+das Configurações (padrão, persistência, os seis idiomas) e que sem
+configuração nada quebra.

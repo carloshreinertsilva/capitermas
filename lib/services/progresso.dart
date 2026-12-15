@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/calendario.dart';
 import '../core/mais_jogos.dart';
+import 'estatisticas.dart';
 
 /// Resultado de uma fase concluída.
 class Recorde {
@@ -64,6 +65,7 @@ class Progresso extends ChangeNotifier {
   static const _kAuto = 'marcar_automatico';
   static const _kSom = 'som';
   static const _kMusica = 'musica';
+  static const _kEstatisticas = 'estatisticas';
   static const _kSemAnuncios = 'sem_anuncios';
   static const _kClube = 'clube';
   static const _kClubeAte = 'clube_ate';
@@ -112,6 +114,9 @@ class Progresso extends ChangeNotifier {
 
   /// Música de fundo (Configurações → Música).
   bool musica = true;
+
+  /// Estatísticas anônimas de uso (Configurações → Estatísticas de uso).
+  bool estatisticas = true;
   bool semAnuncios = false;
 
   /// Até quando o Clube CapiFind vale sem conferir de novo com a loja
@@ -175,6 +180,7 @@ class Progresso extends ChangeNotifier {
     marcarAutomatico = _prefs.getBool(_kAuto) ?? false;
     som = _prefs.getBool(_kSom) ?? true;
     musica = _prefs.getBool(_kMusica) ?? true;
+    estatisticas = _prefs.getBool(_kEstatisticas) ?? true;
     semAnuncios = _prefs.getBool(_kSemAnuncios) ?? false;
     final ate = _prefs.getInt(_kClubeAte);
     clubeAte = ate == null ? null : DateTime.fromMillisecondsSinceEpoch(ate);
@@ -224,6 +230,7 @@ class Progresso extends ChangeNotifier {
       _prefs.setBool(_kAuto, marcarAutomatico),
       _prefs.setBool(_kSom, som),
       _prefs.setBool(_kMusica, musica),
+      _prefs.setBool(_kEstatisticas, estatisticas),
       _prefs.setBool(_kSemAnuncios, semAnuncios),
       if (clubeAte case final ate?)
         _prefs.setInt(_kClubeAte, ate.millisecondsSinceEpoch)
@@ -362,6 +369,13 @@ class Progresso extends ChangeNotifier {
 
   void definirMusica(bool v) {
     musica = v;
+    _mudou();
+  }
+
+  /// A escolha fica guardada e vale na hora (services/estatisticas.dart).
+  void definirEstatisticas(bool v) {
+    estatisticas = v;
+    Estatisticas.ligar(v);
     _mudou();
   }
 

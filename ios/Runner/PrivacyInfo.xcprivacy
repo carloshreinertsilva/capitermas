@@ -11,6 +11,11 @@
      * O app recebe da App Store o histórico de compras, só para entregar e
        restaurar o que foi comprado (funcionalidade do app), sem vincular a
        uma identidade e sem rastrear.
+     * Estatísticas de uso (Firebase Analytics, docs/estatisticas.md): o
+       jogo registra a interação com o produto (fases, tempo, erros,
+       dicas), ligada a um identificador da instalação, só para análise,
+       sem vincular a uma identidade, sem rastrear e nunca para anúncios.
+       O jogador desliga em Configurações → Estatísticas de uso.
      * API "com motivo declarado": o UserDefaults, onde shared_preferences
        guarda o progresso no próprio aparelho (motivo CA92.1).
      As respostas da "Privacidade do app" no App Store Connect estão em
@@ -23,6 +28,30 @@
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>

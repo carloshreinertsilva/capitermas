@@ -142,6 +142,9 @@ const Map<String, String> enTelas = {
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'When you place a capybara, the squares it rules out get a leaf.',
   'Som': 'Sound',
+  'Estatísticas de uso': 'Usage statistics',
+  'Anônimas: ajudam a achar as fases em que as pessoas travam.':
+      'Anonymous: they help us find the levels where people get stuck.',
   'Efeitos sonoros do jogo.': 'Game sound effects.',
   'Música': 'Music',
   'Música de fundo do jogo.': 'Background music.',
@@ -321,6 +324,9 @@ const Map<String, String> esTelas = {
   'Ao pôr uma capivara, as casas que ela descarta ganham folhinha.':
       'Al poner una capibara, las casillas que descarta reciben una hojita.',
   'Som': 'Sonido',
+  'Estatísticas de uso': 'Estadísticas de uso',
+  'Anônimas: ajudam a achar as fases em que as pessoas travam.':
+      'Anónimas: ayudan a encontrar los niveles donde la gente se atasca.',
   'Efeitos sonoros do jogo.': 'Efectos de sonido del juego.',
   'Música': 'Música',
   'Música de fundo do jogo.': 'Música de fondo del juego.',

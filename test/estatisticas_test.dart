@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:capi_termas/main.dart';
 import 'package:capi_termas/screens/jogo.dart';
 import 'package:capi_termas/servicos.dart';
-import 'package:capi_termas/services/admob_sdk.dart' show medicaoPermitidaCom;
 import 'package:capi_termas/services/anuncios.dart';
+import 'package:capi_termas/l10n/idioma.dart';
 import 'package:capi_termas/services/estatisticas.dart';
 import 'package:capi_termas/services/estatisticas_firebase.dart'
     show criarFirebase;
@@ -15,31 +15,18 @@ import 'package:capi_termas/services/progresso.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart' show ConsentStatus;
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// O SDK de anúncios de mentira: o consentimento responde o que o teste
-/// mandar, e o intersticial aparece ou não.
+/// O SDK de anúncios de mentira: o intersticial aparece ou não.
 class _Entrega implements EntregaDeAnuncios {
   bool temIntersticial = true;
-  bool iniciou = false;
-
-  /// O que o consentimento vai responder (só vale depois de [iniciar]).
-  bool resposta = true;
-  bool _permitida = false;
 
   @override
-  Future<void> iniciar() async {
-    iniciou = true;
-    _permitida = resposta;
-  }
-
+  Future<void> iniciar() async {}
   @override
   bool get opcoesDePrivacidade => true;
   @override
-  bool get medicaoPermitida => _permitida;
-  @override
-  Future<void> mostrarOpcoesDePrivacidade() async => _permitida = resposta;
+  Future<void> mostrarOpcoesDePrivacidade() async {}
   @override
   bool get premiadoPronto => true;
   @override
@@ -51,10 +38,17 @@ class _Entrega implements EntregaDeAnuncios {
   Future<bool> mostrarIntersticial() async => temIntersticial;
 }
 
-/// Anúncios que falham ao abrir (sem rede, SDK quebrado).
-class _AnunciosQuebrados extends AnunciosDesligados {
+/// Um destino que demora a obedecer, como o Firebase de verdade.
+class _DestinoLento extends EstatisticasDeTeste {
+  final pedidos = <Completer<void>>[];
+
   @override
-  Future<void> iniciar() async => throw StateError('sem anúncios');
+  Future<void> ligar(bool sim) async {
+    final c = Completer<void>();
+    pedidos.add(c);
+    await c.future;
+    ligada = sim;
+  }
 }
 
 AnunciosReais _reais(_Entrega entrega, {DateTime? agora}) {
@@ -271,7 +265,7 @@ void main() {
     });
   });
 
-  group('consentimento', () {
+  group('no aparelho', () {
     test('a coleta só começa quando o jogo liga, e nunca para anúncios', () {
       final manifesto = File('android/app/src/main/AndroidManifest.xml')
           .readAsStringSync();
@@ -292,53 +286,110 @@ void main() {
         );
       }
     });
+  });
 
-    test('só mede onde a mensagem de consentimento não é exigida', () {
-      expect(medicaoPermitidaCom(ConsentStatus.notRequired), isTrue);
-      expect(medicaoPermitidaCom(ConsentStatus.required), isFalse);
-      expect(medicaoPermitidaCom(ConsentStatus.obtained), isFalse);
-      expect(medicaoPermitidaCom(ConsentStatus.unknown), isFalse);
-    });
-
-    test('as estatísticas abrem depois do consentimento: permitido', () async {
-      final entrega = _Entrega();
-      Estatisticas.evento('abertura');
-      await abrirAnunciosEEstatisticas(_reais(entrega), criar: () async => d);
-      expect(entrega.iniciou, isTrue);
+  group('a chave "Estatísticas de uso"', () {
+    test('nasce ligada; desligar vale na hora e fica guardado', () async {
+      SharedPreferences.setMockInitialValues({});
+      final progresso = await Progresso.carregar();
+      expect(progresso.estatisticas, isTrue);
+      await Estatisticas.iniciar(
+        ligada: progresso.estatisticas,
+        criar: () async => d,
+      );
       expect(d.ligada, isTrue);
-      expect(nomes(), ['abertura']);
-    });
 
-    test('consentimento exigido: nada é medido, nem o que esperava', () async {
-      final entrega = _Entrega()..resposta = false;
-      final anuncios = _reais(entrega);
-      Estatisticas.evento('abertura');
-      await abrirAnunciosEEstatisticas(anuncios, criar: () async => d);
+      progresso.definirEstatisticas(false);
       Estatisticas.evento('level_start', {'level': 1});
       expect(d.ligada, isFalse);
       expect(d.eventos, isEmpty);
+      await Future<void>.delayed(Duration.zero);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool('estatisticas'), isFalse);
 
-      // A resposta muda nas "Opções de privacidade": acompanha na hora.
-      entrega.resposta = true;
-      await anuncios.mostrarOpcoesDePrivacidade();
-      Estatisticas.evento('level_start', {'level': 2});
-      expect(d.ligada, isTrue);
-      expect(d.eventos.single['level'], '2');
-
-      entrega.resposta = false;
-      await anuncios.mostrarOpcoesDePrivacidade();
-      Estatisticas.evento('level_start', {'level': 3});
-      expect(d.ligada, isFalse);
-      expect(d.eventos, hasLength(1));
-    });
-
-    test('anúncios que falham ao abrir não travam as estatísticas', () async {
-      await expectLater(
-        abrirAnunciosEEstatisticas(_AnunciosQuebrados(), criar: () async => d),
-        throwsStateError,
+      // Na próxima abertura o jogo lê a escolha antes de abrir o Firebase:
+      // nem o que esperava na fila é registrado.
+      Estatisticas.reiniciar();
+      final outro = EstatisticasDeTeste();
+      final relido = await Progresso.carregar();
+      expect(relido.estatisticas, isFalse);
+      Estatisticas.evento('abertura');
+      await Estatisticas.iniciar(
+        ligada: relido.estatisticas,
+        criar: () async => outro,
       );
-      expect(Estatisticas.existe, isTrue);
+      expect(outro.ligada, isFalse);
+      expect(outro.eventos, isEmpty);
     });
+
+    test('mudar a chave enquanto o Firebase abre: vale a última', () async {
+      final lento = _DestinoLento();
+      final abrindo = Estatisticas.iniciar(
+        ligada: true,
+        criar: () async => lento,
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(lento.pedidos, hasLength(1));
+      unawaited(Estatisticas.ligar(false));
+      lento.pedidos[0].complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(lento.pedidos, hasLength(2));
+      lento.pedidos[1].complete();
+      await abrindo;
+      expect(lento.ligada, isFalse);
+      Estatisticas.evento('level_start');
+      expect(lento.eventos, isEmpty);
+    });
+
+    testWidgets('sem ter para onde mandar, a chave não aparece', (
+      tester,
+    ) async {
+      await Estatisticas.iniciar(ligada: true, criar: () async => null);
+      await _montar(tester);
+      await _tocar(tester, 'Configurações');
+      expect(find.bySemanticsLabel('Som ligado'), findsOneWidget);
+      expect(find.text('Estatísticas de uso'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    for (final idioma in Idioma.values) {
+      testWidgets('nas Configurações, em ${idioma.name}: liga e desliga', (
+        tester,
+      ) async {
+        addTearDown(() => Lingua.atual.value = Idioma.pt);
+        await Estatisticas.iniciar(ligada: true, criar: () async => d);
+        final s = await _montar(tester);
+        await _tocar(tester, 'Configurações');
+        Lingua.atual.value = idioma;
+        await tester.pump();
+
+        final titulo = tr('Estatísticas de uso');
+        final ligado = tr('{titulo} ligado', {'titulo': titulo});
+        final desligado = tr('{titulo} desligado', {'titulo': titulo});
+        if (idioma != Idioma.pt) {
+          expect(titulo, isNot('Estatísticas de uso'));
+        }
+        expect(find.text(titulo), findsOneWidget);
+        expect(
+          find.text(
+            tr('Anônimas: ajudam a achar as fases em que as pessoas travam.'),
+          ),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+
+        await _tocar(tester, ligado);
+        expect(find.bySemanticsLabel(desligado), findsOneWidget);
+        expect(s.progresso.estatisticas, isFalse);
+        expect(d.ligada, isFalse);
+
+        await _tocar(tester, desligado);
+        expect(find.bySemanticsLabel(ligado), findsOneWidget);
+        expect(s.progresso.estatisticas, isTrue);
+        expect(d.ligada, isTrue);
+        await tester.pumpWidget(const SizedBox());
+      });
+    }
   });
 
   group('anúncios', () {

@@ -7,9 +7,26 @@ Google), compras e assinaturas pelas lojas (`in_app_purchase`), sem
 conta, sem permissões pedidas ao jogador, progresso só no
 aparelho (`shared_preferences`). Veja `docs/admob.md` e `docs/compras.md`.
 
-O Firebase Analytics está no app, mas **desligado** (sem configuração, não
-coleta nada). No dia em que for ligado, estas respostas mudam: veja
-`docs/estatisticas.md`, "Antes de enviar a versão às lojas".
+**Estatísticas de uso (Firebase Analytics, `docs/estatisticas.md`):** as
+respostas abaixo já contam com elas, e valem a partir da versão em que o
+Firebase for configurado (até lá o app não coleta nada por conta própria,
+e as respostas antigas continuam certas). O que muda nos formulários está
+marcado com **(estatísticas)**. Resumo:
+
+- **Play, Segurança dos dados:** os tipos de dados são os mesmos que o
+  AdMob já obrigava a declarar; muda a origem e a finalidade. "Interações
+  no app" e "ID do dispositivo ou outros IDs" passam a ser coletados também
+  pelo próprio jogo, para **Análise**: confira se "Análise" está marcada
+  nos dois. Continuam "obrigatórios": a chave Configurações → Estatísticas
+  de uso desliga o Firebase, mas o AdMob coleta os mesmos tipos (como no
+  CapiHard). A pergunta sobre exclusão de dados ganha a chave e o e-mail.
+- **App Store, Privacidade do app:** em "Identificadores › ID do
+  dispositivo" e "Uso › Interação com o produto", marcar também a
+  finalidade **Análise** (Analytics), não vinculada à identidade; a parte
+  de análise não é rastreamento. O `PrivacyInfo.xcprivacy` já declara as
+  duas.
+- **Política de privacidade** (`web/privacidade`, seção 5): publicada no
+  site antes de a versão chegar às lojas.
 
 > Antes de enviar uma versão de produção: `dart run tool/verificar_ids.dart`
 > (os IDs do AdMob) e as páginas `web/privacidade` e `web/termos`
@@ -26,10 +43,10 @@ coleta nada). No dia em que for ligado, estas respostas mudam: veja
 | Coleta ou compartilha algum dos tipos de dados exigidos? | **Sim** |
 | Todos os dados são criptografados em trânsito? | **Sim** |
 | O app permite criar conta? | **Não** (sem conta e sem login com contas externas) |
-| Oferece um jeito de pedir a exclusão dos dados? (opcional) | **Não**: o jogo não tem conta nem servidor próprio; desinstalar apaga os dados do jogo, e os dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) e em Configurações → Opções de privacidade, no jogo |
+| Oferece um jeito de pedir a exclusão dos dados? (opcional) | **Não**: o jogo não tem conta nem servidor próprio; desinstalar apaga os dados do jogo, e os dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) e em Configurações → Opções de privacidade, no jogo. **(estatísticas)** As estatísticas de uso são desligadas em Configurações → Estatísticas de uso, e a exclusão das já registradas pode ser pedida a contato@chstech.dev.br (a política de privacidade diz isso) |
 | Localização aproximada | Coletada e compartilhada · Publicidade ou marketing, Prevenção de fraudes · obrigatória (não opcional) · processada temporariamente: não |
-| ID do dispositivo ou outros IDs (ID de publicidade) | Coletado e compartilhado · Publicidade ou marketing, Análise, Prevenção de fraudes · obrigatório |
-| Interações no app (atividade no app) | Coletadas e compartilhadas · Publicidade ou marketing, Análise · obrigatórias |
+| ID do dispositivo ou outros IDs (ID de publicidade; **(estatísticas)** e o identificador da instalação que o Firebase usa) | Coletado e compartilhado · Publicidade ou marketing, Análise, Prevenção de fraudes · obrigatório |
+| Interações no app (atividade no app; **(estatísticas)** também as fases, o tempo, os erros e as dicas que o próprio jogo registra) | Coletadas e compartilhadas · Publicidade ou marketing, Análise · obrigatórias |
 | Registros de falhas e Diagnóstico (informações e desempenho do app) | Coletados e compartilhados · Análise, Prevenção de fraudes · obrigatórios |
 | Histórico de compras (informações financeiras) | Coletado (não compartilhado) · Funcionalidade do app (entregar e restaurar compras) · obrigatório |
 
@@ -38,6 +55,13 @@ o histórico de compras vem do Google Play Billing, no aparelho. Fonte
 oficial do Google:
 https://developers.google.com/admob/android/privacy/play-data-disclosure
 (confira na hora de enviar: o Google atualiza essa lista).
+
+**(estatísticas)** As interações no app e o identificador da instalação
+vão também para o Firebase Analytics, só para análise (nunca para
+anúncios). A lista do Google para o Firebase:
+https://firebase.google.com/docs/android/play-data-disclosure (confira na
+hora de enviar). O jogador pode desligar as estatísticas, mas a coleta
+segue declarada como obrigatória, porque o AdMob coleta os mesmos tipos.
 
 ### Classificação de conteúdo (questionário IARC)
 
@@ -106,9 +130,9 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 
 | Tipo de dado | Uso | Vinculado à identidade? | Usado para rastrear? |
 |---|---|---|---|
-| Identificadores › ID do dispositivo (IDFA, só se o jogador permitir no pedido do iPhone) | Publicidade de terceiros | Não | **Sim** |
+| Identificadores › ID do dispositivo (IDFA, só se o jogador permitir no pedido do iPhone; **(estatísticas)** e o identificador da instalação, para análise) | Publicidade de terceiros, **Análise (estatísticas)** | Não | **Sim** (só a parte de publicidade) |
 | Localização › Aproximada (IP) | Publicidade de terceiros | Não | Sim |
-| Uso › Interação com o produto / Dados de publicidade | Publicidade de terceiros, Análise | Não | Sim |
+| Uso › Interação com o produto / Dados de publicidade (**(estatísticas)** a interação com o produto também é coletada pelo próprio jogo) | Publicidade de terceiros, Análise | Não | Sim (só a parte de publicidade) |
 | Diagnóstico › Dados de falhas e desempenho | Análise | Não | Não |
 | Compras › Histórico de compras | Funcionalidade do app | Não | Não |
 
@@ -116,8 +140,10 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 AdMob** (é ela que mostra o pedido de rastreamento; o `Info.plist` já tem
 `NSUserTrackingUsageDescription` e os `SKAdNetworkItems` do Google). Sem a
 mensagem de IDFA, o app nunca recebe o IDFA: responda que **não** rastreia.
-O `ios/Runner/PrivacyInfo.xcprivacy` declara o histórico de compras; os
-dados de anúncio vêm no manifesto do próprio SDK do Google.
+O `ios/Runner/PrivacyInfo.xcprivacy` declara o histórico de compras e,
+**(estatísticas)** para análise, a interação com o produto e o ID do
+dispositivo (sem vínculo com a identidade e sem rastreamento); os dados de
+anúncio vêm no manifesto do próprio SDK do Google.
 
 ### Classificação etária (Age Rating)
 

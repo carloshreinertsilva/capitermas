@@ -9,14 +9,6 @@ import 'config_anuncios.dart';
 EntregaDeAnuncios? criarEntregaAdMob() =>
     Platform.isAndroid || Platform.isIOS ? EntregaAdMob() : null;
 
-/// As estatísticas de uso só são medidas onde a mensagem de consentimento
-/// do Google não é exigida (como a medição de campanhas do CapiBlocks).
-/// Onde ela é exigida (Espaço Econômico Europeu, Reino Unido, Suíça...), ou
-/// enquanto o UMP não respondeu, nada é medido: o jogo não tem uma chave
-/// de estatísticas para a pessoa escolher.
-bool medicaoPermitidaCom(ConsentStatus status) =>
-    status == ConsentStatus.notRequired;
-
 /// Anúncios do Google AdMob (como no CapiBlocks).
 ///
 /// Primeiro a mensagem de consentimento do Google (UMP): onde a lei exige
@@ -33,7 +25,6 @@ class EntregaAdMob implements EntregaDeAnuncios {
   bool _podePedir = false;
   bool _sdkIniciado = false;
   bool _opcoesDePrivacidade = false;
-  bool _medicaoPermitida = false;
 
   RewardedAd? _premiado;
   DateTime? _premiadoEm;
@@ -45,9 +36,6 @@ class EntregaAdMob implements EntregaDeAnuncios {
 
   @override
   bool get opcoesDePrivacidade => _opcoesDePrivacidade;
-
-  @override
-  bool get medicaoPermitida => _medicaoPermitida;
 
   @override
   Future<void> iniciar() async {
@@ -74,7 +62,6 @@ class EntregaAdMob implements EntregaDeAnuncios {
     _opcoesDePrivacidade =
         await info.getPrivacyOptionsRequirementStatus() ==
         PrivacyOptionsRequirementStatus.required;
-    _medicaoPermitida = medicaoPermitidaCom(await info.getConsentStatus());
     _podePedir = await info.canRequestAds();
     if (!_podePedir) return;
     if (!_sdkIniciado) {

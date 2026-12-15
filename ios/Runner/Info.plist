@@ -35,8 +35,8 @@
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-2477171262502738~6421165890</string>
 	<!-- Firebase Analytics (docs/estatisticas.md): nada é coletado até o
-	     jogo ligar, depois do consentimento dos anúncios, e nunca para
-	     anúncios. Sem o app configurado no Firebase, nem liga. -->
+	     jogo ler a escolha do jogador (Configurações → Estatísticas de
+	     uso), e nunca para anúncios. Sem o app configurado no Firebase, nem liga. -->
 	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
 	<false/>
 	<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE</key>

@@ -11,20 +11,19 @@ abstract interface class DestinoEstatisticas {
 /// Estatísticas anônimas de uso: em que fase as pessoas param, quanto
 /// demoram, quantas voltam. Vão para o Firebase Analytics no Android e no
 /// iPhone, depois que o Firebase estiver configurado
-/// (`firebase_config.dart`) e só onde a mensagem de consentimento do Google
-/// não é exigida (veja `medicaoPermitida` em `anuncios.dart`). Na web, sem
-/// configuração ou sem permissão, não vão a lugar nenhum. Nunca levam nome,
-/// e-mail nem localização. A lista dos eventos está em docs/estatisticas.md.
+/// (`firebase_config.dart`). Na web, sem configuração ou com a chave
+/// desligada (Configurações → Estatísticas de uso), não vão a lugar nenhum.
+/// Nunca levam nome, e-mail nem localização. A lista dos eventos está em
+/// docs/estatisticas.md.
 abstract final class Estatisticas {
   static DestinoEstatisticas? _destino;
   static bool _ligada = true;
 
-  /// O que aconteceu antes de o Firebase abrir (e de o consentimento
-  /// responder).
+  /// O que aconteceu antes de o Firebase abrir.
   static List<(String, Map<String, Object>)>? _espera = [];
   static const _maxEspera = 50;
 
-  /// Há para onde mandar.
+  /// Há para onde mandar (as Configurações só então mostram a chave).
   static bool get existe => _destino != null;
 
   static Future<void> iniciar({
@@ -33,8 +32,15 @@ abstract final class Estatisticas {
   }) async {
     _ligada = ligada;
     final d = await criar();
-    // [ligar] pode ter mudado enquanto o Firebase abria.
-    await d?.ligar(_ligada);
+    // [ligar] pode ter mudado enquanto o Firebase abria, ou enquanto a
+    // escolha chegava a ele: vale sempre a última.
+    if (d != null) {
+      bool aplicada;
+      do {
+        aplicada = _ligada;
+        await d.ligar(aplicada);
+      } while (aplicada != _ligada);
+    }
     _destino = d;
     final fila = _espera ?? const [];
     _espera = null;
