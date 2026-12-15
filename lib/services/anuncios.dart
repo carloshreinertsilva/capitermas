@@ -134,6 +134,9 @@ abstract class EntregaDeAnuncios {
 
   Future<ResultadoDoPremiado> mostrarPremiado();
 
+  /// Há um intersticial carregado e dentro da validade.
+  bool get intersticialPronto;
+
   /// true = o intersticial apareceu. Sem um carregado, não espera: só
   /// pede outro para a próxima vez e devolve false.
   Future<bool> mostrarIntersticial();
@@ -199,7 +202,14 @@ class AnunciosReais extends ServicoDeAnuncios {
       clube: livre.clube,
     );
     if (!pode) return;
-    // Sem anúncio pronto (rede, sem preenchimento): simplesmente não aparece.
+    // Sem anúncio pronto (rede, sem preenchimento): simplesmente não aparece,
+    // e a entrega só pede outro para a próxima vez. Nada abre em tela cheia,
+    // então a música nem é avisada: pausar e retomar no mesmo instante a
+    // deixava muda pelo resto da fase.
+    if (!entrega.intersticialPronto) {
+      await entrega.mostrarIntersticial();
+      return;
+    }
     if (await emTelaCheia(entrega.mostrarIntersticial)) {
       politica.registrarTelaCheia(relogio());
     }

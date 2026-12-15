@@ -375,6 +375,8 @@ class _EntregaQueConta implements EntregaDeAnuncios {
   Future<ResultadoDoPremiado> mostrarPremiado() async =>
       ResultadoDoPremiado.assistiu;
   @override
+  bool get intersticialPronto => true;
+  @override
   Future<bool> mostrarIntersticial() async {
     aoMostrar();
     return true;
