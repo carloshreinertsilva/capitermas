@@ -8,9 +8,10 @@ configurar.
 > **Configurado em 15/12/2026:** projeto `capifind` no Firebase (apps
 > Android e iOS `com.capifind.app`), propriedade 570023179 no Google
 > Analytics. Passa a medir na primeira versão publicada com esta
-> configuração. Antes de enviá-la à produção, falta a etapa 3 de "Como
-> ligar" (formulários das lojas) e as definições personalizadas da etapa 5.
-> As etapas 1 e 2 já foram feitas e ficam como referência.
+> configuração (0.3.2). As etapas 1, 2, 3 e 5 de "Como ligar" estão feitas
+> e conferidas em 15/12/2026 (formulários das lojas, política no ar,
+> definições personalizadas e acesso do painel diário) e ficam como
+> referência. Falta a etapa 4: ver os eventos chegando.
 
 ## Eventos
 
@@ -134,8 +135,9 @@ já estão prontos (o plugin `google-services` do Gradle não é usado).
 O que o app declara já está pronto para as estatísticas ligadas:
 
 - `web/privacidade/index.html`, seção 5 (português, inglês e espanhol):
-  o que o Firebase Analytics registra e como desligar. A página publica
-  com a `main`; confira que está no ar antes de enviar a versão.
+  o que o Firebase Analytics registra e como desligar. A página
+  **não** é publicada sozinha com a `main`: publique o site (README, "Site
+  (Vercel)") e confira que está no ar antes de enviar a versão.
 - `ios/Runner/PrivacyInfo.xcprivacy`: interação com o produto e ID do
   dispositivo, para análise, sem vínculo com a identidade e sem
   rastreamento.
