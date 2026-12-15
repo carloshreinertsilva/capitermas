@@ -12,6 +12,7 @@ class _EntregaFalsa implements EntregaDeAnuncios {
   ResultadoDoPremiado resultado = ResultadoDoPremiado.assistiu;
   int premiados = 0;
   int intersticiais = 0;
+  int pedidosDeIntersticial = 0;
   int esperas = 0;
 
   @override
@@ -36,7 +37,11 @@ class _EntregaFalsa implements EntregaDeAnuncios {
   }
 
   @override
+  bool get intersticialPronto => temIntersticial;
+
+  @override
   Future<bool> mostrarIntersticial() async {
+    pedidosDeIntersticial++;
     if (!temIntersticial) return false;
     intersticiais++;
     return true;
@@ -124,6 +129,24 @@ void main() {
         expect(entrega.intersticiais, 1);
       },
     );
+  });
+
+  test('sem intersticial carregado, a música não é pausada à toa', () async {
+    // "Próxima fase" sem internet: nada abre em tela cheia. Avisar a música
+    // (pausa e volta no mesmo instante) a deixava muda pelo resto da fase.
+    final avisos = <bool>[];
+    anuncios.aoTelaCheia = avisos.add;
+    agora = inicio.add(const Duration(minutes: 10));
+    entrega.temIntersticial = false;
+    await anuncios.talvezMostrarIntersticial(10);
+    expect(avisos, isEmpty);
+    // A entrega ainda é chamada, para pedir outro para a próxima vez.
+    expect(entrega.pedidosDeIntersticial, 1);
+    // Com um carregado, a música abaixa e volta em torno do anúncio.
+    entrega.temIntersticial = true;
+    await anuncios.talvezMostrarIntersticial(11);
+    expect(avisos, [true, false]);
+    expect(entrega.intersticiais, 1);
   });
 
   testWidgets('premiado assistido até o fim dá a recompensa e zera o relógio', (
