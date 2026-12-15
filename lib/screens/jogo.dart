@@ -11,6 +11,7 @@ import '../l10n/idioma.dart';
 import '../servicos.dart';
 import '../core/solver.dart' show vazia;
 import '../services/audio.dart';
+import '../services/estatisticas.dart';
 import '../services/progresso.dart';
 import '../ui/desenhos.dart';
 import '../ui/tabuleiro.dart';
@@ -110,10 +111,42 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     });
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) => _tutorial());
+    Estatisticas.evento('level_start', _dadosDaFase);
+  }
+
+  // ---------- estatísticas (docs/estatisticas.md) ----------
+
+  /// Que fase é esta: a do dia não tem número.
+  Map<String, Object> get _dadosDaFase => {
+    'mode': widget.jogo.ehDiaria ? 'diaria' : 'campanha',
+    'level': ?widget.jogo.fase,
+  };
+
+  /// A tentativa acabou: [fim] é `venceu`, `recomecou` (sem lupas, do
+  /// zero) ou `saiu` (voltou sem terminar).
+  void _fimDaFase(String fim) => Estatisticas.evento('level_end', {
+    ..._dadosDaFase,
+    'success': fim == 'venceu',
+    'fim': fim,
+    'seconds': _partida.tempo.inSeconds,
+    'erros': _partida.erros,
+    'dicas': _partida.dicasUsadas,
+  });
+
+  /// O vídeo premiado que o jogador pediu, contado ([onde]: `lupa`, `dica`
+  /// ou `automatico`). Onde não há vídeos (o site), a recompensa vem
+  /// direto e nada é contado.
+  Future<bool> _premiado(Servicos s, String onde, {String? premio}) async {
+    final ok = await s.anuncios.mostrarPremiado(premio: premio);
+    if (s.anuncios.temVideos) {
+      Estatisticas.evento('reward_ad', {'onde': onde, 'success': ok});
+    }
+    return ok;
   }
 
   @override
   void dispose() {
+    if (!_terminou) _fimDaFase('saiu');
     WidgetsBinding.instance.removeObserver(this);
     _relogio?.cancel();
     _partida.removeListener(_aoMudar);
@@ -193,6 +226,9 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
           null,
         ),
     ];
+    // As regras, da primeira vez: quantos começam e quantos chegam ao fim.
+    final regras = cartoes.any((c) => c.$1 == 'regras');
+    if (regras) Estatisticas.evento('tutorial_begin');
     for (final (_, titulo, texto, desenho) in cartoes) {
       if (!mounted) return;
       _partida.pausar();
@@ -208,6 +244,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     for (final (id, _, _, _) in cartoes) {
       prog.marcarTutorial(id);
     }
+    if (regras) Estatisticas.evento('tutorial_complete');
   }
 
   // ---------- eventos da partida ----------
@@ -275,13 +312,16 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       if (!mounted) return;
       if (escolha == 'continuar') {
         if (!s.progresso.clube) {
-          final ok = await s.anuncios.mostrarPremiado(premio: tr('1 lupa'));
+          final ok = await _premiado(s, 'lupa', premio: tr('1 lupa'));
           if (!mounted) return;
           if (!ok) continue;
         }
         _partida.continuar();
       } else if (escolha == 'recomecar') {
+        // Do zero (tempo, erros e lupas): conta como outra tentativa.
+        _fimDaFase('recomecou');
         _partida.recomecar();
+        Estatisticas.evento('level_start', _dadosDaFase);
       }
     }
     _cartaoSemGotas = false;
@@ -292,6 +332,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     s.audio.tocar(Som.vitoria);
     final tempo = _partida.tempo;
     final jogo = widget.jogo;
+    _fimDaFase('venceu');
     final resultado = jogo.ehDiaria
         ? s.progresso.registrarDiaria(
             jogo.dia!,
@@ -401,7 +442,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     if (!mounted) return false;
     if (escolha == 'anuncio') {
       _partida.pausar();
-      final ok = await s.anuncios.mostrarPremiado();
+      final ok = await _premiado(s, 'dica');
       _partida.retomar();
       if (ok) s.progresso.ganharDicas(1);
       return ok;
@@ -445,7 +486,9 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       // Premiado pedido pelo jogador: a política permite durante a
       // partida. Sem vídeo, o próprio serviço avisa.
       _partida.pausar();
-      final ok = await s.anuncios.mostrarPremiado(
+      final ok = await _premiado(
+        s,
+        'automatico',
         premio: tr('o Automático nesta fase'),
       );
       _partida.retomar();

@@ -4,8 +4,12 @@ Respostas sugeridas para os questionários da Play Console e do App Store
 Connect, baseadas no que o app faz **desde a versão 0.2.0**: anúncios do
 Google AdMob (premiado e intersticial, com a mensagem de consentimento do
 Google), compras e assinaturas pelas lojas (`in_app_purchase`), sem
-Firebase, sem conta, sem permissões pedidas ao jogador, progresso só no
+conta, sem permissões pedidas ao jogador, progresso só no
 aparelho (`shared_preferences`). Veja `docs/admob.md` e `docs/compras.md`.
+
+O Firebase Analytics está no app, mas **desligado** (sem configuração, não
+coleta nada). No dia em que for ligado, estas respostas mudam: veja
+`docs/estatisticas.md`, "Antes de enviar a versão às lojas".
 
 > Antes de enviar uma versão de produção: `dart run tool/verificar_ids.dart`
 > (os IDs do AdMob) e as páginas `web/privacidade` e `web/termos`

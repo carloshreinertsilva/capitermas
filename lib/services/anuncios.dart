@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/idioma.dart';
 import '../ui/tema.dart';
+import 'estatisticas.dart';
 
 /// Regras de quando um anúncio pode aparecer. Pura: o tempo entra por
 /// parâmetro, então dá para testar sem relógio de verdade.
@@ -73,6 +74,11 @@ abstract class ServicoDeAnuncios {
   /// consentimento de anúncios, onde a lei exige).
   bool get opcoesDePrivacidade => false;
 
+  /// As estatísticas de uso (services/estatisticas.dart) podem ser medidas:
+  /// só onde a mensagem de consentimento do Google não é exigida. Vale
+  /// depois de [iniciar]. Onde não há essa mensagem (web, testes), sim.
+  bool get medicaoPermitida => true;
+
   /// Prepara os anúncios depois que o app abre: consentimento, SDK e os
   /// primeiros anúncios pré-carregados.
   Future<void> iniciar() async {}
@@ -126,6 +132,10 @@ abstract class EntregaDeAnuncios {
   bool get opcoesDePrivacidade;
   Future<void> mostrarOpcoesDePrivacidade();
 
+  /// O consentimento já respondeu e não é exigido neste lugar: as
+  /// estatísticas de uso podem ser medidas.
+  bool get medicaoPermitida;
+
   /// Há um premiado carregado e dentro da validade.
   bool get premiadoPronto;
 
@@ -165,11 +175,17 @@ class AnunciosReais extends ServicoDeAnuncios {
   bool get opcoesDePrivacidade => entrega.opcoesDePrivacidade;
 
   @override
+  bool get medicaoPermitida => entrega.medicaoPermitida;
+
+  @override
   Future<void> iniciar() => entrega.iniciar();
 
   @override
-  Future<void> mostrarOpcoesDePrivacidade() =>
-      entrega.mostrarOpcoesDePrivacidade();
+  Future<void> mostrarOpcoesDePrivacidade() async {
+    await entrega.mostrarOpcoesDePrivacidade();
+    // A resposta pode ter mudado: as estatísticas acompanham.
+    await Estatisticas.ligar(entrega.medicaoPermitida);
+  }
 
   @override
   Future<bool> mostrarPremiado({String? premio}) async {
@@ -201,6 +217,7 @@ class AnunciosReais extends ServicoDeAnuncios {
     if (!pode) return;
     // Sem anúncio pronto (rede, sem preenchimento): simplesmente não aparece.
     if (await emTelaCheia(entrega.mostrarIntersticial)) {
+      Estatisticas.evento('interstitial_ad');
       politica.registrarTelaCheia(relogio());
     }
   }
@@ -283,6 +300,7 @@ class AnunciosSimulados extends ServicoDeAnuncios {
     );
     if (!pode) return;
     await _mostrar(premiado: false);
+    Estatisticas.evento('interstitial_ad');
     politica.registrarTelaCheia(relogio());
   }
 

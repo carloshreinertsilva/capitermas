@@ -21,6 +21,9 @@ class _EntregaFalsa implements EntregaDeAnuncios {
   bool get opcoesDePrivacidade => false;
 
   @override
+  bool medicaoPermitida = true;
+
+  @override
   Future<void> mostrarOpcoesDePrivacidade() async {}
 
   @override

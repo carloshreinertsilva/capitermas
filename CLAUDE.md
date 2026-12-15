@@ -53,6 +53,10 @@ publicação do site: veja o `README.md`.
   `web/privacidade/`, `web/termos/`, `ios/Runner/PrivacyInfo.xcprivacy` e
   `docs/loja/formularios.md`. Não acrescente SDKs nem permissões que o
   jogo não usa.
+- Estatísticas de uso (Firebase Analytics): `Estatisticas.evento(...)`, em
+  `lib/services/estatisticas.dart`; eventos, consentimento e como ligar em
+  `docs/estatisticas.md`. Sem a configuração do Firebase nada é medido.
+  Evento novo entra na tabela de lá.
 - Mudou o gerador ou a curva de fases? `dart run tool/gerar_fases.dart`
   regenera `assets/fases.json` (toda fase com solução única, só lógica).
 - Ícone e abertura saem de `tool/gerar_icone.py`; não edite os PNGs à mão.

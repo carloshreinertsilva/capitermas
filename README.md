@@ -33,7 +33,9 @@ duas se encostem (nem na diagonal).
   UMP) e compras das lojas (`in_app_purchase`) desde a 0.2.0: veja
   `docs/admob.md` e `docs/compras.md`. A política de quando um anúncio pode
   aparecer está em `PoliticaDeAnuncios` (`lib/services/anuncios.dart`). No
-  site (web) não há anúncios nem loja. Sem Firebase.
+  site (web) não há anúncios nem loja. Estatísticas de uso (Firebase
+  Analytics) prontas, mas desligadas até o Firebase ser configurado:
+  `docs/estatisticas.md`.
 
 ## Rodar
 

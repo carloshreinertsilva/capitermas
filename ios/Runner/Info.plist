@@ -34,6 +34,17 @@
 	     em lib/services/config_anuncios.dart. -->
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-2477171262502738~6421165890</string>
+	<!-- Firebase Analytics (docs/estatisticas.md): nada é coletado até o
+	     jogo ligar, depois do consentimento dos anúncios, e nunca para
+	     anúncios. Sem o app configurado no Firebase, nem liga. -->
+	<key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+	<false/>
+	<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE</key>
+	<false/>
+	<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA</key>
+	<false/>
+	<key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS</key>
+	<false/>
 	<!-- Pedido de rastreamento (ATT). Quem o mostra é a mensagem de IDFA do
 	     AdMob (Privacidade e mensagens), junto com o consentimento. Este é
 	     o texto base, em inglês; cada idioma tem o seu em

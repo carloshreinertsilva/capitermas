@@ -11,6 +11,7 @@ import 'servicos.dart';
 import 'services/admob.dart';
 import 'services/anuncios.dart';
 import 'services/audio.dart';
+import 'services/estatisticas.dart';
 import 'services/loja.dart';
 import 'services/loja_plataforma.dart';
 import 'services/progresso.dart';
@@ -21,6 +22,7 @@ import 'ui/tema.dart';
 const bool modoTeste = bool.fromEnvironment('TESTE');
 
 Future<void> main() async {
+  final relogio = Stopwatch()..start();
   WidgetsFlutterBinding.ensureInitialized();
   if (modoTeste) {
     SemanticsBinding.instance.ensureSemantics();
@@ -37,11 +39,33 @@ Future<void> main() async {
       // Depois do primeiro quadro da tela inicial: o consentimento (UMP)
       // aparece por cima do jogo, e só depois dele algum anúncio é pedido.
       aoAbrir: (s) {
-        unawaited(s.anuncios.iniciar());
+        Estatisticas.evento('abertura', {
+          'ms': relogio.elapsedMilliseconds,
+          'primeira': !s.progresso.viuTutorial('regras'),
+        });
+        unawaited(abrirAnunciosEEstatisticas(s.anuncios));
         unawaited(s.loja.iniciar());
       },
     ),
   );
+}
+
+/// Primeiro o consentimento dos anúncios (UMP); as estatísticas só abrem
+/// depois dele, e só medem onde ele não é exigido. O que aconteceu até lá
+/// fica na fila de [Estatisticas] e sai, ou é jogado fora, conforme a
+/// resposta. Sem o Firebase configurado, nada é medido de qualquer jeito.
+Future<void> abrirAnunciosEEstatisticas(
+  ServicoDeAnuncios anuncios, {
+  Future<DestinoEstatisticas?> Function()? criar,
+}) async {
+  try {
+    await anuncios.iniciar();
+  } finally {
+    final ligada = anuncios.medicaoPermitida;
+    await (criar == null
+        ? Estatisticas.iniciar(ligada: ligada)
+        : Estatisticas.iniciar(ligada: ligada, criar: criar));
+  }
 }
 
 /// Carrega as fases e o progresso e monta os serviços (anúncios, loja,
