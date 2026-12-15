@@ -94,8 +94,12 @@ jobs:
               }, f)
           PY
           echo "ASC_API_KEY_PATH=$RUNNER_TEMP/asc_api_key.json" >> "$GITHUB_ENV"
+      # Sem um Deliverfile o deliver pergunta se quer criar um, e no CI não
+      # há a quem perguntar: um arquivo vazio basta (as opções vão na linha
+      # de comando).
       - name: Envia textos e capturas (sem binário, sem revisão)
         run: |
+          touch Deliverfile
           fastlane deliver \
             --api_key_path "$ASC_API_KEY_PATH" \
             --app_identifier com.capifind.app \
