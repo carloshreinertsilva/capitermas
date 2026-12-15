@@ -44,11 +44,11 @@ marcado com **(estatísticas)**. Resumo:
 | Todos os dados são criptografados em trânsito? | **Sim** |
 | O app permite criar conta? | **Não** (sem conta e sem login com contas externas) |
 | Oferece um jeito de pedir a exclusão dos dados? (opcional) | **Não**: o jogo não tem conta nem servidor próprio; desinstalar apaga os dados do jogo, e os dados de anúncios são geridos na conta Google (Configurações → Google → Anúncios) e em Configurações → Opções de privacidade, no jogo. **(estatísticas)** As estatísticas de uso são desligadas em Configurações → Estatísticas de uso, e a exclusão das já registradas pode ser pedida a contato@chstech.dev.br (a política de privacidade diz isso) |
-| Localização aproximada | Coletada e compartilhada · Publicidade ou marketing, Prevenção de fraudes · obrigatória (não opcional) · processada temporariamente: não |
+| Localização aproximada | Coletada e compartilhada · Publicidade ou marketing, Prevenção de fraudes e, só na coleta, Análise **(estatísticas**: o Firebase deduz a região pelo IP**)** · obrigatória (não opcional) · processada temporariamente: não |
 | ID do dispositivo ou outros IDs (ID de publicidade; **(estatísticas)** e o identificador da instalação que o Firebase usa) | Coletado e compartilhado · Publicidade ou marketing, Análise, Prevenção de fraudes · obrigatório |
 | Interações no app (atividade no app; **(estatísticas)** também as fases, o tempo, os erros e as dicas que o próprio jogo registra) | Coletadas e compartilhadas · Publicidade ou marketing, Análise · obrigatórias |
 | Registros de falhas e Diagnóstico (informações e desempenho do app) | Coletados e compartilhados · Análise, Prevenção de fraudes · obrigatórios |
-| Histórico de compras (informações financeiras) | Coletado (não compartilhado) · Funcionalidade do app (entregar e restaurar compras) · obrigatório |
+| Histórico de compras (informações financeiras) | Coletado (não compartilhado) · Funcionalidade do app (entregar e restaurar compras) e Análise **(estatísticas**: o Firebase registra sozinho os eventos de compra**)** · obrigatório |
 
 Tudo o que é "coletado e compartilhado" vem do SDK do Google Mobile Ads;
 o histórico de compras vem do Google Play Billing, no aparelho. Fonte
@@ -60,7 +60,9 @@ https://developers.google.com/admob/android/privacy/play-data-disclosure
 vão também para o Firebase Analytics, só para análise (nunca para
 anúncios). A lista do Google para o Firebase:
 https://firebase.google.com/docs/android/play-data-disclosure (confira na
-hora de enviar). O jogador pode desligar as estatísticas, mas a coleta
+hora de enviar); a do Analytics fica em
+https://support.google.com/analytics/answer/11582702. Formulário da Play
+atualizado com tudo isto em 15/12/2026. O jogador pode desligar as estatísticas, mas a coleta
 segue declarada como obrigatória, porque o AdMob coleta os mesmos tipos.
 
 ### Classificação de conteúdo (questionário IARC)
