@@ -34,8 +34,7 @@ duas se encostem (nem na diagonal).
   `docs/admob.md` e `docs/compras.md`. A política de quando um anúncio pode
   aparecer está em `PoliticaDeAnuncios` (`lib/services/anuncios.dart`). No
   site (web) não há anúncios nem loja. Estatísticas de uso (Firebase
-  Analytics) prontas, mas sem medir nada até o Firebase ser configurado;
-  o jogador desliga em Configurações → Estatísticas de uso:
+  Analytics), a partir da versão seguinte à 0.3.1; o jogador desliga em Configurações → Estatísticas de uso:
   `docs/estatisticas.md`.
 
 ## Rodar

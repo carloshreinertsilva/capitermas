@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- O app "com.capifind.app" do projeto CapiFind no Firebase: os mesmos
+     valores de lib/services/firebase_config.dart. O Analytics do Android lê
+     daqui ao abrir, antes do Dart; sem o google_app_id ele se desliga. São
+     identificadores, não segredos. -->
+<resources>
+    <string name="google_app_id" translatable="false">1:50851959205:android:9a5ef70e0f063f608b984c</string>
+    <string name="gcm_defaultSenderId" translatable="false">50851959205</string>
+    <string name="project_id" translatable="false">capifind</string>
+    <string name="google_api_key" translatable="false">AIzaSyBSLb4dxt01PJwtjQPPQz1-IkUDWMz7uTY</string>
+</resources>

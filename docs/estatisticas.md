@@ -5,11 +5,12 @@ saber onde as pessoas param, quanto demoram e se voltam. O padrão é o do
 CapiHard: os mesmos nomes de eventos, o mesmo serviço e a mesma forma de
 configurar.
 
-> **Hoje nada é medido.** O CapiFind! ainda não tem app registrado no
-> Firebase, e `lib/services/firebase_config.dart` está vazio de propósito.
-> Enquanto estiver assim, o Firebase nem abre e a chave das Configurações
-> não aparece: o jogo compila, roda e passa nos testes igual. Para ligar,
-> siga "Como ligar", abaixo. Não precisa de código novo.
+> **Configurado em 15/12/2026:** projeto `capifind` no Firebase (apps
+> Android e iOS `com.capifind.app`), propriedade 570023179 no Google
+> Analytics. Passa a medir na primeira versão publicada com esta
+> configuração. Antes de enviá-la à produção, falta a etapa 3 de "Como
+> ligar" (formulários das lojas) e as definições personalizadas da etapa 5.
+> As etapas 1 e 2 já foram feitas e ficam como referência.
 
 ## Eventos
 
