@@ -340,11 +340,13 @@ void main() {
       pt.desfazer(); // tira a onda de b
       pt.tocar(a);
       expect(pt.marcas[a], desconhecida);
+      esperar(1000);
 
       pt.tocar(a);
       pt.comecarArrasto();
       pt.tocar(a);
       expect(pt.marcas[a], desconhecida);
+      esperar(1000);
 
       pt.tocar(a);
       pt.pedirDica();
@@ -352,16 +354,43 @@ void main() {
       expect(pt.marcas[a], desconhecida);
     });
 
-    test('onda que já existia: dois toques rápidos tiram e põem de novo', () {
+    test('folhinha que já existia: toque duplo acha a capivara', () {
       final pt = nova();
       final c = certa(f1, 0);
       pt.tocar(c);
       esperar(1000);
-      pt.tocar(c); // tira
-      pt.tocar(c); // põe de novo (não é capivara)
+      pt.tocar(c);
+      esperar(200);
+      pt.tocar(c);
+      expect(pt.marcas[c], capivara);
+      expect(pt.gotas, gotasIniciais);
+      // Um só passo: volta à folhinha.
+      pt.desfazer();
       expect(pt.marcas[c], vazia);
+      // Devagar, os dois toques só tiram e põem a folhinha.
       esperar(1000);
-      // Já a onda pintada por arrasto sai com um toque.
+      pt.tocar(c);
+      esperar(1000);
+      pt.tocar(c);
+      expect(pt.marcas[c], vazia);
+      // Em casa sem capivara é erro, e custa uma lupa.
+      final e = erradas(f1).first;
+      pt.tocar(e);
+      esperar(1000);
+      pt.tocar(e);
+      pt.tocar(e);
+      expect(pt.marcas[e], vazia);
+      expect(pt.vaziasDeErro, {e});
+      expect(pt.gotas, gotasIniciais - 1);
+      esperar(1000);
+      // Tirar uma capivara e tocar de novo não a põe de volta.
+      final f = certa(f1, 2);
+      pt.porCapivara(f);
+      pt.tocar(f);
+      pt.tocar(f);
+      expect(pt.marcas[f], vazia);
+      esperar(1000);
+      // A folhinha pintada por arrasto sai com um toque.
       final d = certa(f1, 1);
       pt.comecarArrasto();
       pt.pintarVazia(d);

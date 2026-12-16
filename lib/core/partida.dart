@@ -176,33 +176,33 @@ class Partida extends ChangeNotifier {
 
   // ---------- ações do jogador ----------
 
-  // Último toque que transformou uma casa livre em onda (para o toque duplo).
-  int? _ondaDoToque;
-  DateTime? _ondaEm;
+  // Último toque numa casa livre ou com folhinha (para o toque duplo).
+  int? _casaDoToque;
+  DateTime? _toqueEm;
 
   /// Esquece o último toque: o próximo não conta como toque duplo.
   void _esquecerToque() {
-    _ondaDoToque = null;
-    _ondaEm = null;
+    _casaDoToque = null;
+    _toqueEm = null;
   }
 
   /// Toque numa casa: livre → vazia (onda); vazia → livre; capivara → livre.
   ///
-  /// Toque duplo: se o toque chega até [janelaDoToqueDuplo] depois do toque
-  /// que pôs a onda nesta mesma casa, a onda vira capivara. O par custa um
-  /// só passo de desfazer (volta a casa a livre). Capivara fora da solução
-  /// não fica: vira erro (ver [_errar]).
+  /// Toque duplo: se o toque chega até [janelaDoToqueDuplo] depois de outro
+  /// nesta mesma casa, ela vira capivara, estivesse livre ou já com
+  /// folhinha (posta com o dedo ou automática). O par custa um só passo de
+  /// desfazer (a casa volta a ser o que era antes dos dois toques).
+  /// Capivara fora da solução não fica: vira erro (ver [_errar]).
   void tocar(int c) {
     if (_venceu || travada || vaziasDeErro.contains(c)) {
       return;
     }
     final agora = _relogio();
-    final ondaEm = _ondaEm;
+    final toqueEm = _toqueEm;
     final duplo =
-        _ondaDoToque == c &&
-        ondaEm != null &&
-        marcas[c] == vazia &&
-        agora.difference(ondaEm) <= janelaDoToqueDuplo;
+        _casaDoToque == c &&
+        toqueEm != null &&
+        agora.difference(toqueEm) <= janelaDoToqueDuplo;
     _esquecerToque();
     if (duplo) {
       if (!p.ehCapivaraDaSolucao(c)) {
@@ -212,19 +212,18 @@ class Partida extends ChangeNotifier {
         _errar(c);
         return;
       }
-      // Reaproveita a foto do primeiro toque: desfazer volta a livre.
+      // Reaproveita a foto do primeiro toque: desfazer volta ao que era.
       _definir(c, capivara);
       _depoisDeMudar();
       return;
     }
     _fotografar();
-    if (marcas[c] == desconhecida) {
-      _definir(c, vazia);
-      _ondaDoToque = c;
-      _ondaEm = agora;
-    } else {
-      _definir(c, desconhecida);
+    // Tirar uma capivara não abre um toque duplo.
+    if (marcas[c] != capivara) {
+      _casaDoToque = c;
+      _toqueEm = agora;
     }
+    _definir(c, marcas[c] == desconhecida ? vazia : desconhecida);
     _depoisDeMudar();
   }
 
