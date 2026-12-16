@@ -243,7 +243,7 @@ void main() {
     expect(dataNoIdioma(DateTime(2026, 12, 8)), '08.12.2026');
     expect(diaDaSemana(DateTime.monday), 'Montag');
     Lingua.atual.value = Idioma.it;
-    expect(trN(3, '{n} laranja', '{n} laranjas'), '3 arance');
+    expect(trN(3, '{n} estrela', '{n} estrelas'), '3 stelle');
     expect(dataNoIdioma(DateTime(2026, 12, 8)), '08/12/2026');
     expect(diaDaSemana(DateTime.monday), 'lunedì');
   });
@@ -420,7 +420,6 @@ void main() {
           await tocar(tester, find.text(t('Jogar a de hoje')));
           expect(find.text(t('Cadê as capivaras?')), findsOneWidget);
           conferir();
-          // A fase de hoje pode ter laranjas: mais um cartão.
           while (find.text(t('Entendi!')).evaluate().isNotEmpty) {
             conferir();
             await tocar(tester, find.text(t('Entendi!')));
@@ -515,9 +514,7 @@ void main() {
       tester,
     ) async {
       final s = await montar(tester, const Size(360, 640));
-      for (final t in ['regras', 'laranja']) {
-        s.progresso.marcarTutorial(t);
-      }
+      s.progresso.marcarTutorial('regras');
       for (var f = 1; f < 6; f++) {
         s.progresso.registrarFase(f, const Duration(seconds: 30), 0, erros: 0);
       }
@@ -564,7 +561,7 @@ void main() {
             jogo: Jogo.fase(s.fases.campanha[5], 6),
             resultado: const ResultadoDaVitoria(
               estrelas: 3,
-              laranjasGanhas: 30,
+              premio: Ajuda.capi,
               melhorTempo: Duration(seconds: 30),
               novoRecorde: false,
             ),

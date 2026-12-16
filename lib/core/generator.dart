@@ -12,7 +12,6 @@ class Receita {
     required this.esforcoMax,
     this.tecnicaMax = 3,
     this.maxCoresDeUmaCasa = 0,
-    this.laranjas = 0,
   });
 
   final int n;
@@ -29,11 +28,6 @@ class Receita {
 
   /// Cores de uma casa só entregam uma capivara de graça.
   final int maxCoresDeUmaCasa;
-
-  /// Até quantas laranjas (0 = fase sem laranja). Pedindo laranja, a fase
-  /// tem ao menos uma, e sem elas haveria mais de uma solução: a laranja é
-  /// uma pista que precisa ser usada, nunca enfeite.
-  final int laranjas;
 }
 
 /// Quanto raciocínio a fase pede: cada passo pesa pela técnica usada. É o
@@ -56,55 +50,23 @@ Puzzle? _tentar(String id, Receita rc, Random rnd) {
   final sol = _solucaoAleatoria(n, rnd);
   if (sol == null) return null;
   final regioes = _crescerPiscinas(n, sol, rnd);
-  final laranjas = <int, int>{};
 
-  Puzzle montar() => Puzzle(
-    id: id,
-    n: n,
-    regioes: regioes,
-    solucao: sol,
-    laranjas: laranjas,
-    nivel: rc.nivel,
-  );
+  Puzzle montar() =>
+      Puzzle(id: id, n: n, regioes: regioes, solucao: sol, nivel: rc.nivel);
 
-  int emVolta(Puzzle p, int casa, List<int> s) =>
-      p.vizinhas(casa).where((v) => s[v ~/ n] == v % n).length;
-
-  // Enquanto houver outra solução, muda o contorno das cores (ou põe uma
-  // laranja, quando já restam poucas soluções) para acabar com ela.
-  const poucas = 5;
+  // Enquanto houver outra solução, muda o contorno das cores para acabar
+  // com ela.
   var unica = false;
   for (var passo = 0; passo < 60; passo++) {
-    final p = montar();
-    final sols = resolverTudo(p, limite: poucas);
+    final sols = resolverTudo(montar());
     if (sols.length == 1) {
       unica = true;
       break;
     }
     final outra = sols.firstWhere((s) => !_iguais(s, sol));
-    if (laranjas.length < rc.laranjas && sols.length < poucas) {
-      final cand = [
-        for (var c = 0; c < n * n; c++)
-          if (!p.ehCapivaraDaSolucao(c) &&
-              !p.bloqueada(c) &&
-              emVolta(p, c, sol) > 0 &&
-              emVolta(p, c, sol) != emVolta(p, c, outra))
-            c,
-      ];
-      if (cand.isNotEmpty) {
-        final c = cand[rnd.nextInt(cand.length)];
-        laranjas[c] = emVolta(p, c, sol);
-        continue;
-      }
-    }
     if (!_mudarContorno(n, regioes, sol, outra, rnd)) return null;
   }
   if (!unica) return null;
-  if (rc.laranjas > 0) {
-    if (laranjas.isEmpty) return null;
-    final semLaranjas = Puzzle(id: id, n: n, regioes: regioes, solucao: sol);
-    if (resolverTudo(semLaranjas).length == 1) return null;
-  }
 
   final tamanhos = List<int>.filled(n, 0);
   for (final r in regioes) {

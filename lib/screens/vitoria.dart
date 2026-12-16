@@ -223,11 +223,17 @@ class _TelaVitoriaState extends State<TelaVitoria>
                                   texto: tr('Novo recorde!'),
                                   valor: '',
                                 ),
-                              _Linha(
-                                icone: const IconeLaranja(),
-                                texto: tr('Laranjas ganhas'),
-                                valor: '+${r.laranjasGanhas}',
-                              ),
+                              if (r.premio case final premio?)
+                                _Linha(
+                                  icone: const Icon(
+                                    Icons.card_giftcard_rounded,
+                                    color: Tema.desafio,
+                                  ),
+                                  texto: tr('Prêmio: {ajuda}', {
+                                    'ajuda': tr(premio.nome),
+                                  }),
+                                  valor: '+1',
+                                ),
                               if (jogo.ehDiaria)
                                 _Linha(
                                   icone: const Icon(

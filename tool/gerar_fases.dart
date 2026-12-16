@@ -17,21 +17,20 @@ enum Ritmo { respiro, media, desafio }
 
 /// A campanha anda em ondas de cinco fases: um respiro, três médias de
 /// tamanhos variados e um desafio. O tamanho sobe e desce de propósito, e
-/// cada onda é um pouco mais alta que a anterior. Uma linha por onda; `*` =
-/// com laranjas (a partir da fase 21).
+/// cada onda é um pouco mais alta que a anterior. Uma linha por onda.
 const _ondas = [
   '5r 5r 5r 6m 6d', // 1 a 5
   '5r 6m 7m 6m 7d', // 6 a 10
   '6r 7m 6m 7m 8d', // 11 a 15
   '6r 7m 8m 7m 8d', // 16 a 20
-  '6r* 7m* 8m 7m* 9d', // 21 a 25
-  '7r 8m* 7m 8m 9d*', // 26 a 30
-  '7r* 8m 9m 8m* 9d', // 31 a 35
-  '7r 8m* 9m 8m 10d', // 36 a 40
-  '7r* 9m 8m* 9m 10d', // 41 a 45
-  '8r 10m 8m* 9m 10d*', // 46 a 50
-  '7r* 9m 10m 8m 10d', // 51 a 55
-  '8r 10m* 9m 10m 10d*', // 56 a 60
+  '6r 7m 8m 7m 9d', // 21 a 25
+  '7r 8m 7m 8m 9d', // 26 a 30
+  '7r 8m 9m 8m 9d', // 31 a 35
+  '7r 8m 9m 8m 10d', // 36 a 40
+  '7r 9m 8m 9m 10d', // 41 a 45
+  '8r 10m 8m 9m 10d', // 46 a 50
+  '7r 9m 10m 8m 10d', // 51 a 55
+  '8r 10m 9m 10m 10d', // 56 a 60
 ];
 
 /// A fase 1 não é sorteada: é a do tutorial, e os testes de tela jogam nela
@@ -43,11 +42,10 @@ final _fase1 = Puzzle(
   solucao: [2, 0, 4, 1, 3],
 );
 
-Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
+Receita _receita(int n, Ritmo ritmo, {int onda = 5}) {
   // A primeira onda ensina: passos diretos nos respiros e nada de exigir
   // a técnica "e se a capi ficasse aqui?".
   final tecnica = onda < 1 ? 2 : 3;
-  final l = laranjas ? (n >= 8 ? 3 : 2) : 0;
   switch (ritmo) {
     case Ritmo.respiro:
       return Receita(
@@ -57,7 +55,6 @@ Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
         esforcoMax: n + 6,
         tecnicaMax: onda < 1 ? 1 : 2,
         maxCoresDeUmaCasa: n <= 5 ? 2 : 1,
-        laranjas: l,
       );
     case Ritmo.media:
       return Receita(
@@ -71,7 +68,6 @@ Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
             : const {6: 24, 7: 30, 8: 38, 9: 46, 10: 56}[n]!,
         tecnicaMax: tecnica,
         maxCoresDeUmaCasa: onda < 1 ? 1 : 0,
-        laranjas: l,
       );
     case Ritmo.desafio:
       // As últimas ondas são as mais puxadas.
@@ -82,7 +78,6 @@ Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
         esforcoMin: const {6: 18, 7: 36, 8: 50, 9: 60, 10: 70}[n]! + extra,
         esforcoMax: const {6: 24, 7: 55, 8: 80, 9: 95, 10: 110}[n]! + extra * 2,
         tecnicaMax: tecnica,
-        laranjas: l,
       );
   }
 }
@@ -98,17 +93,16 @@ Receita receitaDaFase(int f) {
         : s.contains('m')
         ? Ritmo.media
         : Ritmo.desafio,
-    laranjas: s.endsWith('*'),
     onda: onda,
   );
 }
 
-/// A fase do dia alterna média e desafio, com e sem laranjas.
+/// A fase do dia alterna média e desafio.
 Receita receitaDoDia(int i) => switch (i % 4) {
-  0 => _receita(7, Ritmo.media, laranjas: true),
+  0 => _receita(7, Ritmo.media),
   1 => _receita(8, Ritmo.desafio),
   2 => _receita(8, Ritmo.media),
-  _ => _receita(9, Ritmo.desafio, laranjas: true),
+  _ => _receita(9, Ritmo.desafio),
 };
 
 void main() {
@@ -151,12 +145,12 @@ void main() {
       }),
     );
 
-  stdout.writeln('fase  n  nivel laranjas passos(1/2/3) esforço');
+  stdout.writeln('fase  n  nivel passos(1/2/3) esforço');
   for (final p in fases) {
     final a = Logica(p).avaliar()!;
     final passos = '${a.passos[1]}/${a.passos[2]}/${a.passos[3]}';
     stdout.writeln(
-      '${p.id.padRight(5)} ${p.n}  ${p.nivel}     ${p.laranjas.length}        '
+      '${p.id.padRight(5)} ${p.n}  ${p.nivel}     '
       '${passos.padRight(13)} ${esforcoLogico(a.passos)}',
     );
   }

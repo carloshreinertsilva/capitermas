@@ -53,8 +53,7 @@ const janelaDoToqueDuplo = Duration(milliseconds: 350);
 /// Estado de uma partida. Não depende de nada da interface.
 ///
 /// As marcas usam as constantes do solver: [desconhecida] (casa livre),
-/// [capivara] e [vazia] (marca de "aqui não tem capivara"). Casas com
-/// laranja ficam sempre como [desconhecida] e não aceitam marca.
+/// [capivara] e [vazia] (marca de "aqui não tem capivara").
 ///
 /// Erro acusado na hora: pôr capivara fora da solução custa uma lupa, a
 /// capivara não fica e a casa ganha a marca de vazia (fixa). Sem gotas, a
@@ -74,7 +73,6 @@ class Partida extends ChangeNotifier {
         {
           for (var o = 0; o < p.casas; o++)
             if (o != c &&
-                !p.bloqueada(o) &&
                 (p.linha(o) == p.linha(c) ||
                     p.coluna(o) == p.coluna(c) ||
                     p.regioes[o] == p.regioes[c] ||
@@ -91,7 +89,7 @@ class Partida extends ChangeNotifier {
   final DateTime Function() _relogio;
   late final Logica _logica;
 
-  /// Casas que uma capivara em cada casa descarta (sem as laranjas).
+  /// Casas que uma capivara em cada casa descarta.
   late final List<Set<int>> _alcance;
 
   /// Marca do jogador em cada casa.
@@ -137,7 +135,7 @@ class Partida extends ChangeNotifier {
 
   Set<int> _conflitos = {};
 
-  /// Casas em conflito pelas regras (capivaras e laranjas).
+  /// Casas em conflito pelas regras (capivaras que brigam).
   Set<int> get conflitos => _conflitos;
 
   bool _venceu = false;
@@ -176,10 +174,6 @@ class Partida extends ChangeNotifier {
     return true;
   }
 
-  /// Quantas capivaras estão em volta da laranja [c].
-  int capivarasEmVolta(int c) =>
-      p.vizinhas(c).where((v) => marcas[v] == capivara).length;
-
   // ---------- ações do jogador ----------
 
   // Último toque que transformou uma casa livre em onda (para o toque duplo).
@@ -199,7 +193,7 @@ class Partida extends ChangeNotifier {
   /// só passo de desfazer (volta a casa a livre). Capivara fora da solução
   /// não fica: vira erro (ver [_errar]).
   void tocar(int c) {
-    if (_venceu || travada || p.bloqueada(c) || vaziasDeErro.contains(c)) {
+    if (_venceu || travada || vaziasDeErro.contains(c)) {
       return;
     }
     final agora = _relogio();
@@ -239,7 +233,6 @@ class Partida extends ChangeNotifier {
   void porCapivara(int c) {
     if (_venceu ||
         travada ||
-        p.bloqueada(c) ||
         vaziasDeErro.contains(c) ||
         marcas[c] == capivara) {
       return;
@@ -263,7 +256,7 @@ class Partida extends ChangeNotifier {
 
   /// Arrastar o dedo pinta marcas de vazia nas casas livres.
   void pintarVazia(int c) {
-    if (_venceu || travada || p.bloqueada(c) || marcas[c] != desconhecida) {
+    if (_venceu || travada || marcas[c] != desconhecida) {
       return;
     }
     _esquecerToque();
@@ -335,9 +328,7 @@ class Partida extends ChangeNotifier {
   Dica? pedirDica() {
     if (_venceu || travada) return null;
     _esquecerToque();
-    final doJogador = [
-      for (var c = 0; c < p.casas; c++) p.bloqueada(c) ? vazia : marcas[c],
-    ];
+    final doJogador = [for (var c = 0; c < p.casas; c++) marcas[c]];
     final passo = _logica.dica(doJogador);
     if (passo == null) return null;
     dicasUsadas++;
@@ -396,10 +387,7 @@ class Partida extends ChangeNotifier {
     if (_venceu || travada) return 0;
     final livres = [
       for (var c = 0; c < p.casas; c++)
-        if (!p.bloqueada(c) &&
-            marcas[c] == desconhecida &&
-            !p.ehCapivaraDaSolucao(c))
-          c,
+        if (marcas[c] == desconhecida && !p.ehCapivaraDaSolucao(c)) c,
     ]..shuffle(sorteio);
     if (livres.isEmpty) return 0;
     _esquecerToque();
@@ -507,16 +495,7 @@ class Partida extends ChangeNotifier {
         if (briga) conf.addAll([a, b]);
       }
     }
-    var laranjasCertas = true;
-    for (final e in p.laranjas.entries) {
-      final volta = [
-        for (final v in p.vizinhas(e.key))
-          if (marcas[v] == capivara) v,
-      ];
-      if (volta.length > e.value) conf.addAll([e.key, ...volta]);
-      if (volta.length != e.value) laranjasCertas = false;
-    }
     _conflitos = conf;
-    _venceu = capis.length == n && conf.isEmpty && laranjasCertas;
+    _venceu = capis.length == n && conf.isEmpty;
   }
 }

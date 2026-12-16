@@ -1,28 +1,26 @@
 /// Ajudas de consumo da partida, além da dica que explica o raciocínio.
 ///
-/// Cada uma tem um estoque. Sem estoque, o jogador troca laranjas ou vê um
-/// anúncio premiado; o Clube usa sem limite e sem anúncio.
+/// Cada uma tem um estoque. Sem estoque, o jogador vê um anúncio premiado;
+/// o Clube usa sem limite e sem anúncio. Vencer um Desafio da campanha pela
+/// primeira vez dá uma ajuda ([premioDoDesafio]).
 library;
 
 import 'solver.dart' show textoTr;
 
 enum Ajuda {
   /// Põe no tabuleiro uma das capivaras que faltam.
-  capi(inicial: 1, laranjas: 150),
+  capi(inicial: 1),
 
   /// Deixa folhinhas em casas sem capivara.
-  folhas(inicial: 2, laranjas: 60),
+  folhas(inicial: 2),
 
   /// Apaga um erro: a lupa volta e ele não conta nas estrelas.
-  volta(inicial: 1, laranjas: 100);
+  volta(inicial: 1);
 
-  const Ajuda({required this.inicial, required this.laranjas});
+  const Ajuda({required this.inicial});
 
   /// Estoque de quem começa a jogar.
   final int inicial;
-
-  /// Preço em laranjas.
-  final int laranjas;
 
   /// Textos em português: são as chaves da tradução.
   String get nome => switch (this) {
@@ -53,3 +51,8 @@ enum Ajuda {
     volta => textoTr('a sua lupa de volta'),
   };
 }
+
+/// O prêmio do Desafio da [fase]: uma só ajuda, em rodízio. Folhinhas na
+/// fase 5, Voltar erro na 10, Achar capi na 15, e recomeça.
+Ajuda premioDoDesafio(int fase) =>
+    const [Ajuda.folhas, Ajuda.volta, Ajuda.capi][(fase ~/ 5 - 1) % 3];

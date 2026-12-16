@@ -35,7 +35,7 @@ Onde cada um sai no código:
 `level_end` não sai se o celular fechar o app no meio da fase: a
 desistência é `level_start` sem `level_end`, mais os `saiu`. "Reiniciar"
 (limpar o tabuleiro, com o tempo correndo) não conta como outra tentativa.
-O cartão das laranjas não conta como tutorial. O Firebase
+O Firebase
 mede sozinho a primeira abertura, as sessões, a retenção, o país e o
 aparelho.
 

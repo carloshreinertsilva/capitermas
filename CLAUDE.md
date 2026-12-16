@@ -47,9 +47,12 @@ publicação do site: veja o `README.md`.
   `ultimaFaseComAutomaticoGratis`; fora isso, anúncio premiado libera só
   naquela partida; "Sem anúncios" sozinho não dá direito; fase do dia não
   é grátis).
-- Ajudas de consumo (Achar capi, Folhinhas, Voltar erro): regra, estoque
-  inicial e preço em laranjas em `lib/core/ajudas.dart`. Sem estoque, o
-  jogador vê um vídeo premiado ou troca laranjas; o Clube usa sem limite.
+- Ajudas de consumo (Achar capi, Folhinhas, Voltar erro): regra e
+  estoque inicial em `lib/core/ajudas.dart`. Sem estoque, o jogador vê um
+  vídeo premiado; o Clube usa sem limite. Vencer um Desafio pela primeira
+  vez dá uma só ajuda, em rodízio. Não há moeda no jogo, e o tabuleiro
+  nunca começa com casas entregues (sem pedras nem laranjas): decisão do
+  Carlos.
   Achar capi e Folhinhas contam como dica nas estrelas. Desfazer é livre.
 - Anúncios (AdMob) e compras (`in_app_purchase`) são de verdade desde a
   0.2.0 (`docs/admob.md`, `docs/compras.md`); a versão simulada fica só

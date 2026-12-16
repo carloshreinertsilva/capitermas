@@ -26,7 +26,7 @@ void main() {
   /// Casas livres fora da solução, na ordem do tabuleiro.
   List<int> erradas(Puzzle p) => [
     for (var c = 0; c < p.casas; c++)
-      if (!p.bloqueada(c) && !p.ehCapivaraDaSolucao(c)) c,
+      if (!p.ehCapivaraDaSolucao(c)) c,
   ];
 
   group('erro acusado na hora', () {
@@ -381,13 +381,6 @@ void main() {
       expect(pt.automaticas.contains(auto), isFalse);
       expect(pt.gotas, gotasIniciais);
     });
-  });
-
-  test('laranja não aceita marca', () {
-    final p = fases.campanha.firstWhere((f) => f.laranjas.isNotEmpty);
-    final pt = Partida(p);
-    pt.tocar(p.laranjas.keys.first);
-    expect(pt.marcas[p.laranjas.keys.first], desconhecida);
   });
 
   group('marcar automático', () {

@@ -118,7 +118,6 @@ void main() {
       }
       expect(find.text('Achou todos!'), findsOneWidget);
       expect(s.progresso.fases[1]!.estrelas, 2);
-      expect(s.progresso.laranjas, 20);
       expect(find.bySemanticsLabel('Próxima fase'), findsOneWidget);
 
       // Fase 2 (sem intersticial: antes da fase 6).
@@ -146,7 +145,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('ajudas: explica, usa, e sem estoque oferece vídeo e laranjas', (
+  testWidgets('ajudas: explica, usa, e sem estoque só oferece o vídeo', (
     tester,
   ) async {
     final s = await montar(tester, const Size(360, 640));
@@ -165,10 +164,8 @@ void main() {
     await tocar(tester, 'Achar capi, 1 em estoque');
     await tocar(tester, 'Usar agora');
     expect(find.bySemanticsLabel(RegExp('^casa .* capivara')), findsOneWidget);
-    // Sem estoque e sem laranjas: só o vídeo funciona.
+    // Sem estoque: vídeo.
     await tocar(tester, 'Achar capi, 0 em estoque');
-    await tocar(tester, 'Trocar 150 laranjas');
-    expect(find.text('Você tem 0'), findsOneWidget);
     await tocar(tester, 'Ver anúncio e usar');
     for (var i = 0; i < 35; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -177,15 +174,6 @@ void main() {
     expect(
       find.bySemanticsLabel(RegExp('^casa .* capivara')),
       findsNWidgets(2),
-    );
-    // Com laranjas, troca e usa na hora.
-    s.progresso.laranjas = 160;
-    await tocar(tester, 'Achar capi, 0 em estoque');
-    await tocar(tester, 'Trocar 150 laranjas');
-    expect(s.progresso.laranjas, 10);
-    expect(
-      find.bySemanticsLabel(RegExp('^casa .* capivara')),
-      findsNWidgets(3),
     );
     await tester.pumpWidget(const SizedBox());
   });
@@ -462,9 +450,7 @@ void main() {
   group('marcar automático do Clube', () {
     /// Libera as fases até [fase] e já mostra os tutoriais.
     void prepararAte(Servicos s, int fase) {
-      for (final t in ['regras', 'laranja']) {
-        s.progresso.marcarTutorial(t);
-      }
+      s.progresso.marcarTutorial('regras');
       for (var f = 1; f < fase; f++) {
         s.progresso.registrarFase(f, const Duration(seconds: 30), 0, erros: 0);
       }

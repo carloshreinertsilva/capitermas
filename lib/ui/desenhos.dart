@@ -60,97 +60,6 @@ void pintarBlocos(
   }
 }
 
-/// Laranja com folhinha e o número no meio.
-class LaranjaDesenho extends StatelessWidget {
-  const LaranjaDesenho({
-    super.key,
-    required this.numero,
-    this.conflito = false,
-  });
-  final int numero;
-  final bool conflito;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (_, c) {
-        final lado = c.biggest.shortestSide;
-        return Stack(
-          alignment: Alignment.center,
-          children: [
-            CustomPaint(
-              size: Size.square(lado),
-              painter: const _LaranjaPintor(),
-            ),
-            Padding(
-              padding: EdgeInsets.only(top: lado * .1),
-              child: Text(
-                '$numero',
-                style:
-                    Tema.titulo(
-                      lado * .42,
-                      cor: conflito ? Tema.conflito : Colors.white,
-                    ).copyWith(
-                      shadows: const [
-                        Shadow(
-                          color: Tema.laranjaEscura,
-                          offset: Offset(0, 1.5),
-                        ),
-                      ],
-                    ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _LaranjaPintor extends CustomPainter {
-  const _LaranjaPintor();
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final w = s.width;
-    final centro = Offset(w * .5, w * .57);
-    final r = w * .37;
-    canvas.drawCircle(
-      centro + Offset(0, w * .04),
-      r,
-      Paint()..color = Colors.black.withValues(alpha: 0.15),
-    );
-    canvas.drawCircle(
-      centro,
-      r,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-.35, -.4),
-          colors: const [Color(0xFFFFB054), Tema.laranja, Tema.laranjaEscura],
-          stops: const [0, .6, 1],
-        ).createShader(Rect.fromCircle(center: centro, radius: r)),
-    );
-    // Folhinha.
-    final folha = Path()
-      ..moveTo(w * .5, w * .25)
-      ..quadraticBezierTo(w * .6, w * .08, w * .76, w * .14)
-      ..quadraticBezierTo(w * .66, w * .3, w * .5, w * .25)
-      ..close();
-    canvas.drawPath(folha, Paint()..color = Tema.folha);
-    canvas.drawLine(
-      Offset(w * .5, w * .25),
-      Offset(w * .48, w * .18),
-      Paint()
-        ..color = Tema.madeiraEscura
-        ..strokeWidth = max(1.2, w * .03)
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
-}
-
 /// Marca de "aqui não tem capivara": uma folhinha pequena e discreta, como
 /// quem deixa um sinal de "já olhei aqui". Sem X, para não parecer erro.
 ///
@@ -237,17 +146,6 @@ class AcheiPintor extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant AcheiPintor old) => old.t != t;
-}
-
-/// Ícone de laranja (moeda) sem número.
-class IconeLaranja extends StatelessWidget {
-  const IconeLaranja({super.key});
-  @override
-  Widget build(BuildContext context) => const SizedBox(
-    width: 26,
-    height: 26,
-    child: CustomPaint(painter: _LaranjaPintor()),
-  );
 }
 
 /// Ícone de dica: lâmpada amarela.

@@ -52,11 +52,9 @@ const PROXIMA =
   /^(Próxima fase|Next level|Siguiente nivel|Niveau suivant|Nächstes Level|Livello successivo)/;
 
 // Fase da campanha usada na vitória e no progresso das outras telas: 8×8
-// média, com laranjas na vizinhança. As anteriores aparecem como concluídas.
+// média. As anteriores aparecem como concluídas.
 const FASE = 39;
-// Fase da partida em andamento: 7×7 média. Sem laranjas porque, no
-// celular de 360 pontos, o lembrete da regra das laranjas não cabe em
-// francês e alemão e termina em reticências.
+// Fase da partida em andamento: 7×7 média.
 const FASE_PARTIDA = 28;
 // Fase da legenda dos toques (ela só aparece nas fases 1 a 3).
 const FASE_TOQUES = 3;
@@ -89,9 +87,8 @@ function progresso(idioma, ate) {
   return {
     'flutter.fases': js(js(concluidas)),
     'flutter.diarias': js(js(diarias)),
-    'flutter.laranjas': '960',
     'flutter.dicas': '3',
-    'flutter.tutoriais': js(['regras', 'laranja']),
+    'flutter.tutoriais': js(['regras']),
     'flutter.idioma': js(idioma),
     'flutter.marcar_automatico': 'false',
     'flutter.som': 'false',
@@ -184,8 +181,6 @@ async function abrirFase(page) {
  */
 function jogadaParcial(p, passos, k) {
   const n = p.n;
-  const bloqueada = (x) =>
-    (p.l || []).some((l) => l[0] === x);
   const capis = new Set();
   const folhas = new Set();
   for (const passo of passos.slice(0, k)) {
@@ -209,7 +204,7 @@ function jogadaParcial(p, passos, k) {
   return {
     capis: [...capis].map(lc),
     folhas: [...folhas]
-      .filter((x) => !capis.has(x) && !bloqueada(x))
+      .filter((x) => !capis.has(x))
       .sort((a, b) => a - b)
       .map(lc),
   };

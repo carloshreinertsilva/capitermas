@@ -14,16 +14,11 @@ import 'tema.dart';
 String rotuloDaCasa(Partida partida, int c) {
   final p = partida.p;
   final base = 'casa L${p.linha(c) + 1} C${p.coluna(c) + 1}';
-  final String estado;
-  if (p.laranjas.containsKey(c)) {
-    estado = 'laranja ${p.laranjas[c]}';
-  } else {
-    estado = switch (partida.marcas[c]) {
-      capivara => 'capivara',
-      vazia => 'vazia',
-      _ => 'livre',
-    };
-  }
+  final estado = switch (partida.marcas[c]) {
+    capivara => 'capivara',
+    vazia => 'vazia',
+    _ => 'livre',
+  };
   final conflito = partida.conflitos.contains(c) ? ' conflito' : '';
   return '$base $estado$conflito';
 }
@@ -31,8 +26,7 @@ String rotuloDaCasa(Partida partida, int c) {
 /// Quanto tempo o balão "Não tem capi aqui!" fica na tela.
 const duracaoDoBalao = Duration(milliseconds: 1800);
 
-/// O tabuleiro: blocos coloridos (uma região por cor), capivaras e
-/// laranjas.
+/// O tabuleiro: blocos coloridos (uma região por cor) e capivaras.
 /// Sempre quadrado e do maior tamanho que couber.
 class Tabuleiro extends StatefulWidget {
   const Tabuleiro({super.key, required this.partida, this.dica});
@@ -261,7 +255,6 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     final partida = widget.partida;
     final dica = widget.dica;
     final marca = partida.marcas[c];
-    final bloqueada = p.bloqueada(c);
     final conflito = partida.conflitos.contains(c);
     final destaque = dica?.destaque.contains(c) ?? false;
     final previaCapi = dica?.colocar.contains(c) ?? false;
@@ -280,14 +273,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
             ),
           ),
         ),
-      if (p.laranjas.containsKey(c))
-        Positioned.fill(
-          child: Padding(
-            padding: EdgeInsets.all(lado * .04),
-            child: LaranjaDesenho(numero: p.laranjas[c]!, conflito: conflito),
-          ),
-        ),
-      if (!bloqueada && marca == vazia)
+      if (marca == vazia)
         Positioned.fill(
           child: _FolhinhaNaCasa(
             key: ValueKey('folha$c'),
@@ -296,7 +282,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
                 : corDaFolhinha,
           ),
         ),
-      if (!bloqueada && marca == capivara)
+      if (marca == capivara)
         Positioned.fill(
           child: _CapivaraNaCasa(key: ValueKey('capi$c'), lado: lado),
         ),
@@ -397,13 +383,13 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     return Semantics(
       container: true,
       label: rotuloDaCasa(partida, c),
-      button: !bloqueada,
-      onTap: bloqueada ? null : () => partida.tocar(c),
-      onLongPress: bloqueada ? null : () => partida.porCapivara(c),
+      button: true,
+      onTap: () => partida.tocar(c),
+      onLongPress: () => partida.porCapivara(c),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: bloqueada ? null : () => partida.tocar(c),
+        onTap: () => partida.tocar(c),
         child: conteudo,
       ),
     );

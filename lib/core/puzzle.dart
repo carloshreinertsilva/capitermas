@@ -24,18 +24,16 @@ String nomeDaCor(int regiao) => nomesDasCores[regiao % nomesDasCores.length];
 /// põe uma capivara por linha, por coluna e por cor, sem duas capivaras
 /// encostadas (nem na diagonal).
 ///
-/// Elemento próprio do CapiFind!: as **laranjas**, casas com um número que
-/// diz quantas capivaras estão nas 8 casas em volta. A laranja ocupa a casa
-/// (ali não cabe capivara).
+/// O tabuleiro começa sempre limpo: nada nele entrega de saída uma casa sem
+/// capivara (decisão do Carlos: sem pedras nem laranjas com número).
 class Puzzle {
   Puzzle({
     required this.id,
     required this.n,
     required this.regioes,
     required this.solucao,
-    Map<int, int>? laranjas,
     this.nivel = 1,
-  }) : laranjas = laranjas ?? <int, int>{};
+  });
 
   final String id;
   final int n;
@@ -46,8 +44,6 @@ class Puzzle {
   /// Coluna da capivara em cada linha.
   final List<int> solucao;
 
-  final Map<int, int> laranjas;
-
   /// Ritmo da fase: 1 respiro, 2 média, 3 desafio (tool/gerar_fases.dart).
   final int nivel;
 
@@ -57,9 +53,6 @@ class Puzzle {
   int get casas => n * n;
   int linha(int c) => c ~/ n;
   int coluna(int c) => c % n;
-
-  /// Casa que não pode receber capivara (tem uma laranja).
-  bool bloqueada(int c) => laranjas.containsKey(c);
 
   bool ehCapivaraDaSolucao(int c) => solucao[linha(c)] == coluna(c);
 
@@ -83,9 +76,6 @@ class Puzzle {
     'n': n,
     'r': regioes.join(),
     's': solucao,
-    if (laranjas.isNotEmpty)
-      'l': (laranjas.entries.map((e) => [e.key, e.value]).toList()
-        ..sort((a, b) => a[0].compareTo(b[0]))),
     't': nivel,
   };
 
@@ -94,10 +84,6 @@ class Puzzle {
     n: j['n'] as int,
     regioes: (j['r'] as String).split('').map(int.parse).toList(),
     solucao: (j['s'] as List).cast<int>(),
-    laranjas: {
-      for (final e in (j['l'] as List?) ?? const [])
-        (e as List)[0] as int: e[1] as int,
-    },
     nivel: (j['t'] as int?) ?? 1,
   );
 }

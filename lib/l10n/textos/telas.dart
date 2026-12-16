@@ -11,8 +11,6 @@ const Map<String, String> enTelas = {
   '{n} dias seguidos': '{n}-day streak',
   '{n} estrela': '{n} star',
   '{n} estrelas': '{n} stars',
-  '{n} laranja': '{n} orange',
-  '{n} laranjas': '{n} oranges',
   '{n} dica': '{n} hint',
   '{n} dicas': '{n} hints',
   'Dicas ilimitadas': 'Unlimited hints',
@@ -61,7 +59,7 @@ const Map<String, String> enTelas = {
   'Grades até 8×8': 'Grids up to 8×8',
   'Grades até 10×10': 'Grids up to 10×10',
   'Para quem já é craque': 'For real experts',
-  'Aparecem as laranjas': 'Oranges show up',
+  'Grades até 9×9': 'Grids up to 9×9',
 
   // Fase do dia (screens/diaria.dart).
   'Hoje, {dia}': 'Today, {dia}',
@@ -91,7 +89,7 @@ const Map<String, String> enTelas = {
   'Erros': 'Mistakes',
   'Dicas usadas': 'Hints used',
   'Novo recorde!': 'New record!',
-  'Laranjas ganhas': 'Oranges earned',
+  'Prêmio: {ajuda}': 'Prize: {ajuda}',
   'Dias seguidos': 'Day streak',
   'Próxima fase': 'Next level',
   'Ver fases': 'See levels',
@@ -108,10 +106,6 @@ const Map<String, String> enTelas = {
       'column.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Capybaras can’t touch each other, not even diagonally.',
-  'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
-          'ocupa a casa.':
-      'Orange: the number counts the capybaras in the 8 squares around it. '
-      'The orange takes up its square.',
   'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
           'para tirar.':
       'One tap: no capy here. The square gets a leaf; tap again to remove '
@@ -190,8 +184,6 @@ const Map<String, String> esTelas = {
   '{n} dias seguidos': '{n} días seguidos',
   '{n} estrela': '{n} estrella',
   '{n} estrelas': '{n} estrellas',
-  '{n} laranja': '{n} naranja',
-  '{n} laranjas': '{n} naranjas',
   '{n} dica': '{n} pista',
   '{n} dicas': '{n} pistas',
   'Dicas ilimitadas': 'Pistas ilimitadas',
@@ -240,7 +232,7 @@ const Map<String, String> esTelas = {
   'Grades até 8×8': 'Tableros hasta 8×8',
   'Grades até 10×10': 'Tableros hasta 10×10',
   'Para quem já é craque': 'Para expertos',
-  'Aparecem as laranjas': 'Aparecen las naranjas',
+  'Grades até 9×9': 'Tableros hasta 9×9',
 
   // Fase do dia (screens/diaria.dart).
   'Hoje, {dia}': 'Hoy, {dia}',
@@ -272,7 +264,7 @@ const Map<String, String> esTelas = {
   'Erros': 'Errores',
   'Dicas usadas': 'Pistas usadas',
   'Novo recorde!': '¡Nuevo récord!',
-  'Laranjas ganhas': 'Naranjas ganadas',
+  'Prêmio: {ajuda}': 'Premio: {ajuda}',
   'Dias seguidos': 'Días seguidos',
   'Próxima fase': 'Siguiente nivel',
   'Ver fases': 'Ver niveles',
@@ -289,10 +281,6 @@ const Map<String, String> esTelas = {
       'columna.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Las capibaras no pueden tocarse, ni siquiera en diagonal.',
-  'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
-          'ocupa a casa.':
-      'Naranja: el número cuenta las capibaras en las 8 casillas a su '
-      'alrededor. La naranja ocupa su casilla.',
   'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
           'para tirar.':
       'Un toque: aquí no hay capi. La casilla recibe una hojita; vuelve a '

@@ -81,12 +81,6 @@ class TelaConfiguracoes extends StatelessWidget {
                           (
                             _marcador,
                             tr(
-                              'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja ocupa a casa.',
-                            ),
-                          ),
-                          (
-                            _marcador,
-                            tr(
                               'Você tem 3 lupas: capivara na casa errada não fica, a casa ganha folhinha e você perde uma lupa. Sem lupas, dá para continuar com um anúncio ou recomeçar.',
                             ),
                           ),

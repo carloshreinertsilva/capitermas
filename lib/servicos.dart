@@ -89,7 +89,7 @@ class Bloco {
 const blocos = <Bloco>[
   Bloco('Quintal', 'Para aquecer', 1, 10),
   Bloco('Jardim', 'Grades até 8×8', 11, 20),
-  Bloco('Pomar', 'Aparecem as laranjas', 21, 30),
+  Bloco('Pomar', 'Grades até 9×9', 21, 30),
   Bloco('Bosque', 'Grades até 10×10', 31, 45),
   Bloco('Labirinto', 'Para quem já é craque', 46, 60),
 ];

@@ -206,16 +206,6 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
           const DemoDoToque(duplo: true),
         ),
       ],
-      if (p.laranjas.isNotEmpty && !prog.viuTutorial('laranja'))
-        (
-          'laranja',
-          tr('Laranjas que contam'),
-          tr(
-            'O número da laranja diz quantas capivaras há nas 8 casas em '
-            'volta dela. A laranja ocupa a casa: ali não cabe capivara.',
-          ),
-          null,
-        ),
     ];
     // As regras, da primeira vez: quantos começam e quantos chegam ao fim.
     final regras = cartoes.any((c) => c.$1 == 'regras');
@@ -337,6 +327,7 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
             tempo,
             _partida.dicasUsadas,
             erros: _partida.erros,
+            desafio: jogo.puzzle.desafio,
           );
     // Um instante para ver o tabuleiro completo antes da comemoração.
     await Future<void>.delayed(const Duration(milliseconds: 900));
@@ -466,16 +457,11 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       _partida.pausar();
       final escolha = await showDialog<String>(
         context: context,
-        builder: (_) => _CartaoDeAjuda(
-          ajuda: a,
-          tem: tem,
-          laranjas: prog.laranjas,
-          videos: s.anuncios.temVideos,
-        ),
+        builder: (_) =>
+            _CartaoDeAjuda(ajuda: a, tem: tem, videos: s.anuncios.temVideos),
       );
       if (!mounted) return;
       var pode = escolha == 'usar';
-      if (escolha == 'laranjas') pode = prog.trocarLaranjas(a);
       if (escolha == 'anuncio') {
         pode = await _premiado(s, a.name, premio: tr(a.premio));
         if (!mounted) return;
@@ -1131,10 +1117,6 @@ class _Situacao extends StatelessWidget {
         ? tr('Achou todas as capivaras!')
         : partida.travada
         ? tr('Sem lupas: escolha como continuar.')
-        : partida.p.laranjas.isNotEmpty
-        ? tr(
-            'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.',
-          )
         : tr('Uma capivara por linha, coluna e cor, sem encostar.');
     return Center(
       child: Padding(
@@ -1503,12 +1485,11 @@ class _CartaoAutomatico extends StatelessWidget {
 }
 
 /// Cartão de uma ajuda: o que ela faz e, sem estoque, como ganhar mais.
-/// Devolve 'usar', 'laranjas', 'anuncio' ou null (agora não).
+/// Devolve 'usar', 'anuncio' ou null (agora não).
 class _CartaoDeAjuda extends StatelessWidget {
   const _CartaoDeAjuda({
     required this.ajuda,
     required this.tem,
-    required this.laranjas,
     required this.videos,
   });
 
@@ -1516,14 +1497,10 @@ class _CartaoDeAjuda extends StatelessWidget {
 
   /// Há estoque (ou é do Clube): é só usar.
   final bool tem;
-
-  /// Laranjas do jogador.
-  final int laranjas;
   final bool videos;
 
   @override
   Widget build(BuildContext context) {
-    final trocar = tr('Trocar {n} laranjas', {'n': ajuda.laranjas});
     final ver = videos ? tr('Ver anúncio e usar') : tr('Ganhar e usar');
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -1584,18 +1561,6 @@ class _CartaoDeAjuda extends StatelessWidget {
                   altura: 56,
                   tamanhoTexto: 19,
                   aoTocar: () => Navigator.of(context).pop('anuncio'),
-                ),
-                const SizedBox(height: 12),
-                BotaoGrande(
-                  rotulo: trocar,
-                  texto: trocar,
-                  subtitulo: tr('Você tem {n}', {'n': laranjas}),
-                  largura: double.infinity,
-                  altura: 62,
-                  tamanhoTexto: 19,
-                  aoTocar: laranjas >= ajuda.laranjas
-                      ? () => Navigator.of(context).pop('laranjas')
-                      : null,
                 ),
               ],
               const SizedBox(height: 8),

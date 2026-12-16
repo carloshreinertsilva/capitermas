@@ -59,7 +59,6 @@ As capivaras se esconderam no tabuleiro! No CapiFind!, cada fase é um puzzle de
 COMO SE JOGA
 • Tem uma capivara em cada linha, em cada coluna e em cada cor: cada cor esconde uma capivara só.
 • Capivaras não se encostam, nem na diagonal.
-• Laranjas trazem um número: quantas capivaras estão nas casas em volta.
 • 1 toque deixa uma folhinha (aqui não tem capi); 2 toques rápidos acham o capi!
 
 SÓ LÓGICA, NADA DE CHUTE
@@ -118,7 +117,6 @@ The capybaras are hiding on the board! In CapiFind!, every level is a logic puzz
 HOW TO PLAY
 • There is one capybara in every row, every column and every color: each color hides just one capybara.
 • Capybaras never touch, not even diagonally.
-• Oranges show a number: how many capybaras are in the squares around them.
 • One tap leaves a leaf (no capy here); a quick double tap finds the capy!
 
 PURE LOGIC, NO GUESSING
@@ -177,7 +175,6 @@ rompecabezas,lógica,capibara,puzzle,tablero,mente,deducción,desafío,diario,of
 CÓMO SE JUEGA
 • Hay una capibara en cada fila, en cada columna y en cada color: cada color esconde una sola capibara.
 • Las capibaras no se tocan, ni siquiera en diagonal.
-• Las naranjas muestran un número: cuántas capibaras hay en las casillas de alrededor.
 • Un toque deja una hojita (aquí no hay capi); un doble toque rápido encuentra al capi.
 
 PURA LÓGICA, SIN ADIVINAR
@@ -240,7 +237,6 @@ Les capybaras se sont cachés sur la grille ! Dans CapiFind!, chaque niveau est 
 COMMENT JOUER
 • Il y a un capybara dans chaque ligne, chaque colonne et chaque couleur : chaque couleur cache un seul capybara.
 • Les capybaras ne se touchent jamais, même en diagonale.
-• Les oranges affichent un nombre : combien de capybaras se trouvent dans les cases autour.
 • Un appui pose une feuille (pas de capi ici) ; un double appui rapide trouve le capi !
 
 QUE DE LA LOGIQUE, JAMAIS DE HASARD
@@ -299,7 +295,6 @@ Die Capybaras haben sich auf dem Spielfeld versteckt! In CapiFind! ist jedes Lev
 SO WIRD GESPIELT
 • In jeder Zeile, jeder Spalte und jeder Farbe ist ein Capybara: Jede Farbe versteckt genau eins.
 • Capybaras berühren sich nie, auch nicht diagonal.
-• Orangen zeigen eine Zahl: wie viele Capybaras in den Feldern drumherum sind.
 • Einmal tippen legt ein Blatt (hier ist kein Capi); schnelles Doppeltippen findet das Capi!
 
 NUR LOGIK, KEIN RATEN
@@ -358,7 +353,6 @@ I capibara si sono nascosti sulla griglia! In CapiFind! ogni livello è un puzzl
 COME SI GIOCA
 • C’è un capibara in ogni riga, in ogni colonna e in ogni colore: ogni colore nasconde un solo capibara.
 • I capibara non si toccano mai, nemmeno in diagonale.
-• Le arance mostrano un numero: quanti capibara ci sono nelle caselle intorno.
 • Un tocco mette una fogliolina (qui niente capi); un doppio tocco veloce trova il capi!
 
 SOLO LOGICA, NIENTE AZZARDO

@@ -367,7 +367,7 @@ class BotaoRedondo extends StatelessWidget {
   }
 }
 
-/// Plaquinha de madeira com ícone e número (laranjas, dicas, sequência).
+/// Plaquinha de madeira com ícone e número (dicas, sequência).
 class Contador extends StatelessWidget {
   const Contador({
     super.key,

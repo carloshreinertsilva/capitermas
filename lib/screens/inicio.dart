@@ -57,16 +57,6 @@ class _TelaInicioState extends State<TelaInicio>
                       child: Row(
                         children: [
                           Contador(
-                            rotulo: trN(
-                              prog.laranjas,
-                              '{n} laranja',
-                              '{n} laranjas',
-                            ),
-                            icone: const IconeLaranja(),
-                            valor: '${prog.laranjas}',
-                          ),
-                          const SizedBox(width: 8),
-                          Contador(
                             rotulo: prog.clube
                                 ? tr('Dicas ilimitadas')
                                 : trN(prog.dicas, '{n} dica', '{n} dicas'),

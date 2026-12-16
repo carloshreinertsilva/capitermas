@@ -15,8 +15,6 @@ const Map<String, String> fr = {
   '{n} dias seguidos': '{n} jours d’affilée',
   '{n} estrela': '{n} étoile',
   '{n} estrelas': '{n} étoiles',
-  '{n} laranja': '{n} orange',
-  '{n} laranjas': '{n} oranges',
   '{n} dica': '{n} indice',
   '{n} dicas': '{n} indices',
   'Dicas ilimitadas': 'Indices illimités',
@@ -65,7 +63,7 @@ const Map<String, String> fr = {
   'Grades até 8×8': 'Grilles jusqu’à 8×8',
   'Grades até 10×10': 'Grilles jusqu’à 10×10',
   'Para quem já é craque': 'Pour les vrais as',
-  'Aparecem as laranjas': 'Voici les oranges',
+  'Grades até 9×9': 'Grilles jusqu’à 9×9',
 
   // Fase do dia (screens/diaria.dart).
   'Hoje, {dia}': 'Aujourd’hui, {dia}',
@@ -97,7 +95,7 @@ const Map<String, String> fr = {
   'Erros': 'Erreurs',
   'Dicas usadas': 'Indices utilisés',
   'Novo recorde!': 'Nouveau record !',
-  'Laranjas ganhas': 'Oranges gagnées',
+  'Prêmio: {ajuda}': 'Récompense : {ajuda}',
   'Dias seguidos': 'Jours d’affilée',
   'Próxima fase': 'Niveau suivant',
   'Ver fases': 'Voir les niveaux',
@@ -113,10 +111,6 @@ const Map<String, String> fr = {
       'un seul capybara, et il y en a aussi un par ligne et par colonne.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Les capybaras ne se touchent jamais, même en diagonale.',
-  'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
-          'ocupa a casa.':
-      'Orange : le nombre compte les capybaras dans les 8 cases autour. '
-      'L’orange occupe sa case.',
   'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
           'para tirar.':
       'Un appui : pas de capi ici. La case reçoit une feuille ; appuie '
@@ -196,11 +190,6 @@ const Map<String, String> fr = {
       'loupe.\n\nEssaie sur la case ci-dessus !',
   '1 toque': '1 appui',
   '2 toques': 'Double appui',
-  'Laranjas que contam': 'Les oranges qui comptent',
-  'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
-          'A laranja ocupa a casa: ali não cabe capivara.':
-      'Le nombre sur l’orange indique combien de capybaras se trouvent dans '
-      'les 8 cases autour. L’orange occupe sa case : pas de capybara là.',
   'Achar capi': 'Trouver',
   'Folhinhas': 'Feuilles',
   'Voltar erro': 'Effacer',
@@ -215,8 +204,6 @@ const Map<String, String> fr = {
   'Nenhum erro para apagar. Continue assim!':
       'Aucune erreur à effacer. Continue comme ça !',
   'Erro apagado: a lupa voltou!': 'Erreur effacée : la loupe est revenue !',
-  'Trocar {n} laranjas': 'Échanger {n} oranges',
-  'Você tem {n}': 'Tu en as {n}',
   'Ver anúncio e usar': 'Voir la pub et utiliser',
   'Ganhar e usar': 'Obtenir et utiliser',
   'Usar agora': 'Utiliser',
@@ -264,9 +251,6 @@ const Map<String, String> fr = {
   'Achou todas as capivaras!': 'Tu as trouvé tous les capybaras !',
   'Sem lupas: escolha como continuar.':
       'Plus de loupes : choisis comment continuer.',
-  'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.':
-      'Un par ligne, colonne et couleur. L’orange compte les capybaras '
-      'voisins.',
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Un capybara par ligne, colonne et couleur, sans se toucher.',
   'Capivaras {a} de {b}': 'Capybaras {a} sur {b}',
@@ -294,17 +278,6 @@ const Map<String, String> fr = {
   'Na coluna {n} só sobrou uma casa livre: a capivara fica ali.':
       'Il ne reste qu’une case libre dans la colonne {n} : le capybara est '
       'là.',
-  'Esta laranja já tem zero capivaras em volta: as outras casas ao redor '
-          'ficam vazias.':
-      'Cette orange a zéro capybara autour : les cases autour restent vides.',
-  'Esta laranja já tem todas as capivaras em volta: as outras casas ao '
-          'redor ficam vazias.':
-      'Cette orange a déjà tous ses capybaras : les autres cases autour '
-      'restent vides.',
-  'Esta laranja precisa de {n} em volta e só sobraram essas casas: todas '
-          'recebem capivara.':
-      'Cette orange en veut {n} autour et il ne reste que ces cases : '
-      'chacune cache un capybara.',
   'Se uma capivara ficasse nesta casa, outra parte da grade ficaria sem '
           'lugar possível. Então esta casa fica vazia.':
       'Avec un capybara sur cette case, une autre partie de la grille '
@@ -317,10 +290,6 @@ const Map<String, String> fr = {
           'possível. Então esta casa fica vazia.':
       'Avec un capybara sur cette case, la colonne {n} n’aurait plus de '
       'place. Cette case reste donc vide.',
-  'Se uma capivara ficasse nesta casa, uma laranja ficaria sem lugar '
-          'possível. Então esta casa fica vazia.':
-      'Avec un capybara sur cette case, une orange ne pourrait plus avoir '
-      'son compte. Cette case reste donc vide.',
   'As casas livres da cor {cor} estão todas na linha {n}. A capivara da linha {n} é dessa cor, então o resto da linha {n} fica vazio.':
       'Les cases libres de la couleur {cor} sont toutes dans la ligne {n}. '
       'Le capybara de la ligne {n} est de cette couleur, donc le reste de la '

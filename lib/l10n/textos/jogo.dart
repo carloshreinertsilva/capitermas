@@ -31,11 +31,6 @@ const Map<String, String> enJogo = {
       'magnifier.\n\nTry it on the square above!',
   '1 toque': '1 tap',
   '2 toques': 'Double tap',
-  'Laranjas que contam': 'Counting oranges',
-  'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
-          'A laranja ocupa a casa: ali não cabe capivara.':
-      'The number on an orange tells how many capybaras are in the 8 squares '
-      'around it. The orange takes up its square: no capybara fits there.',
   'Achar capi': 'Find capy',
   'Folhinhas': 'Leaves',
   'Voltar erro': 'Undo miss',
@@ -50,8 +45,6 @@ const Map<String, String> enJogo = {
   'Nenhum erro para apagar. Continue assim!':
       'No mistakes to erase. Keep it up!',
   'Erro apagado: a lupa voltou!': 'Mistake erased: your magnifier is back!',
-  'Trocar {n} laranjas': 'Trade {n} oranges',
-  'Você tem {n}': 'You have {n}',
   'Ver anúncio e usar': 'Watch ad and use',
   'Ganhar e usar': 'Get one and use it',
   'Usar agora': 'Use now',
@@ -100,8 +93,6 @@ const Map<String, String> enJogo = {
   'Achou todas as capivaras!': 'You found every capybara!',
   'Sem lupas: escolha como continuar.':
       'Out of magnifiers: choose how to go on.',
-  'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.':
-      'One per row, column and color. Oranges count nearby capybaras.',
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'One capybara per row, column and color, never touching.',
   'Capivaras {a} de {b}': 'Capybaras {a} of {b}',
@@ -129,18 +120,6 @@ const Map<String, String> enJogo = {
       'The {cor} color has only one open square left: the capybara is here.',
   'Na coluna {n} só sobrou uma casa livre: a capivara fica ali.':
       'Column {n} has only one open square left: the capybara is there.',
-  'Esta laranja já tem zero capivaras em volta: as outras casas ao redor '
-          'ficam vazias.':
-      'This orange has zero capybaras around it: the squares around it stay '
-      'empty.',
-  'Esta laranja já tem todas as capivaras em volta: as outras casas ao '
-          'redor ficam vazias.':
-      'This orange already has all its capybaras: the other squares around '
-      'it stay empty.',
-  'Esta laranja precisa de {n} em volta e só sobraram essas casas: todas '
-          'recebem capivara.':
-      'This orange needs {n} around it and only these squares are left: '
-      'they all hide a capybara.',
   'Se uma capivara ficasse nesta casa, outra parte da grade ficaria sem '
           'lugar possível. Então esta casa fica vazia.':
       'If a capybara sat on this square, another part of the grid would have '
@@ -153,10 +132,6 @@ const Map<String, String> enJogo = {
           'possível. Então esta casa fica vazia.':
       'If a capybara sat on this square, column {n} would have no room left. '
       'So this square stays empty.',
-  'Se uma capivara ficasse nesta casa, uma laranja ficaria sem lugar '
-          'possível. Então esta casa fica vazia.':
-      'If a capybara sat on this square, an orange could no longer be '
-      'satisfied. So this square stays empty.',
   'As casas livres da cor {cor} estão todas na linha {n}. A capivara da linha {n} é dessa cor, então o resto da linha {n} fica vazio.': 'All the open squares of the {cor} color are in row {n}. Row {n}’s capybara is {cor}, so the rest of row {n} stays empty.',
   'As casas livres da cor {cor} estão todas na coluna {n}. A capivara da coluna {n} é dessa cor, então o resto da coluna {n} fica vazio.': 'All the open squares of the {cor} color are in column {n}. Column {n}’s capybara is {cor}, so the rest of column {n} stays empty.',
   'As casas livres da linha {n} são todas da cor {cor}. A capivara da cor {cor} está na linha {n}, então o resto da cor {cor} fica vazio.': 'All the open squares of row {n} are {cor}. The {cor} capybara is in row {n}, so the rest of the {cor} color stays empty.',
@@ -208,11 +183,6 @@ const Map<String, String> esJogo = {
       'lupa.\n\n¡Pruébalo en la casilla de arriba!',
   '1 toque': '1 toque',
   '2 toques': 'Doble toque',
-  'Laranjas que contam': 'Naranjas que cuentan',
-  'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
-          'A laranja ocupa a casa: ali não cabe capivara.':
-      'El número de la naranja dice cuántas capibaras hay en las 8 casillas '
-      'a su alrededor. La naranja ocupa su casilla: ahí no cabe capibara.',
   'Achar capi': 'Hallar capi',
   'Folhinhas': 'Hojitas',
   'Voltar erro': 'Borrar error',
@@ -227,8 +197,6 @@ const Map<String, String> esJogo = {
   'Nenhum erro para apagar. Continue assim!':
       'No hay errores que borrar. ¡Sigue así!',
   'Erro apagado: a lupa voltou!': 'Error borrado: ¡la lupa volvió!',
-  'Trocar {n} laranjas': 'Cambiar {n} naranjas',
-  'Você tem {n}': 'Tienes {n}',
   'Ver anúncio e usar': 'Ver anuncio y usar',
   'Ganhar e usar': 'Obtener y usar',
   'Usar agora': 'Usar ahora',
@@ -278,9 +246,6 @@ const Map<String, String> esJogo = {
   'Recomeçar': 'Reiniciar',
   'Achou todas as capivaras!': '¡Encontraste todas las capibaras!',
   'Sem lupas: escolha como continuar.': 'Sin lupas: elige cómo seguir.',
-  'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.':
-      'Una por fila, columna y color. La naranja cuenta las capibaras '
-      'vecinas.',
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Una capibara por fila, columna y color, sin tocarse.',
   'Capivaras {a} de {b}': 'Capibaras {a} de {b}',
@@ -308,18 +273,6 @@ const Map<String, String> esJogo = {
   'Na coluna {n} só sobrou uma casa livre: a capivara fica ali.':
       'A la columna {n} le queda una sola casilla libre: la capibara está '
       'ahí.',
-  'Esta laranja já tem zero capivaras em volta: as outras casas ao redor '
-          'ficam vazias.':
-      'Esta naranja tiene cero capibaras alrededor: las casillas a su '
-      'alrededor quedan vacías.',
-  'Esta laranja já tem todas as capivaras em volta: as outras casas ao '
-          'redor ficam vazias.':
-      'Esta naranja ya tiene todas sus capibaras: las demás casillas a su '
-      'alrededor quedan vacías.',
-  'Esta laranja precisa de {n} em volta e só sobraram essas casas: todas '
-          'recebem capivara.':
-      'Esta naranja necesita {n} alrededor y solo quedan estas casillas: '
-      'en todas hay capibara.',
   'Se uma capivara ficasse nesta casa, outra parte da grade ficaria sem '
           'lugar possível. Então esta casa fica vazia.':
       'Si una capibara estuviera en esta casilla, otra parte del tablero se '
@@ -332,10 +285,6 @@ const Map<String, String> esJogo = {
           'possível. Então esta casa fica vazia.':
       'Si una capibara estuviera en esta casilla, la columna {n} se quedaría '
       'sin lugar posible. Así que esta casilla queda vacía.',
-  'Se uma capivara ficasse nesta casa, uma laranja ficaria sem lugar '
-          'possível. Então esta casa fica vazia.':
-      'Si una capibara estuviera en esta casilla, una naranja ya no podría '
-      'cumplirse. Así que esta casilla queda vacía.',
   'As casas livres da cor {cor} estão todas na linha {n}. A capivara da linha {n} é dessa cor, então o resto da linha {n} fica vazio.': 'Las casillas libres del color {cor} están todas en la fila {n}. La capibara de la fila {n} es de ese color, así que el resto de la fila {n} queda vacío.',
   'As casas livres da cor {cor} estão todas na coluna {n}. A capivara da coluna {n} é dessa cor, então o resto da coluna {n} fica vazio.': 'Las casillas libres del color {cor} están todas en la columna {n}. La capibara de la columna {n} es de ese color, así que el resto de la columna {n} queda vacío.',
   'As casas livres da linha {n} são todas da cor {cor}. A capivara da cor {cor} está na linha {n}, então o resto da cor {cor} fica vazio.': 'Las casillas libres de la fila {n} son todas del color {cor}. La capibara del color {cor} está en la fila {n}, así que el resto del color {cor} queda vacío.',

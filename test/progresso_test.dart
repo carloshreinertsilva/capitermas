@@ -14,21 +14,15 @@ void main() {
     expect(p.liberada(2), isFalse);
   });
 
-  test('estrelas e laranjas só na primeira vez', () async {
+  test('estrelas: fica o melhor resultado', () async {
     final p = await Progresso.carregar();
     final r1 = p.registrarFase(1, const Duration(seconds: 50), 2);
     expect(r1.estrelas, 1);
-    expect(r1.laranjasGanhas, 10);
     expect(p.faseAtual, 2);
-    // Repetiu sem dica: ganha só as 2 estrelas novas.
     final r2 = p.registrarFase(1, const Duration(seconds: 40), 0);
     expect(r2.estrelas, 3);
-    expect(r2.laranjasGanhas, 20);
     expect(r2.novoRecorde, isTrue);
-    // De novo: nada a ganhar.
-    final r3 = p.registrarFase(1, const Duration(seconds: 60), 0);
-    expect(r3.laranjasGanhas, 0);
-    expect(p.laranjas, 30);
+    p.registrarFase(1, const Duration(seconds: 60), 0);
     expect(p.fases[1]!.tempoMs, 40000);
   });
 
@@ -63,7 +57,6 @@ void main() {
     expect(q.dicas, 2);
     expect(q.marcarAutomatico, isTrue);
     expect(q.viuTutorial('regras'), isTrue);
-    expect(q.laranjas, 20 + 30);
   });
 
   test('clube tem dica ilimitada', () async {
@@ -77,7 +70,7 @@ void main() {
     expect(p.livreDeAnuncios, isTrue);
   });
 
-  test('ajudas: estoque guardado e trocado por laranjas', () async {
+  test('ajudas: o estoque fica guardado', () async {
     final p = await Progresso.carregar();
     for (final a in Ajuda.values) {
       expect(p.ajudas[a], a.inicial);
@@ -85,16 +78,34 @@ void main() {
     p.gastarAjuda(Ajuda.capi);
     p.gastarAjuda(Ajuda.capi); // já zerado: não fica negativo
     expect(p.ajudas[Ajuda.capi], 0);
-    p.laranjas = Ajuda.capi.laranjas - 1;
-    expect(p.trocarLaranjas(Ajuda.capi), isFalse);
-    p.laranjas = Ajuda.capi.laranjas + 5;
-    expect(p.trocarLaranjas(Ajuda.capi), isTrue);
-    expect((p.laranjas, p.ajudas[Ajuda.capi]), (5, 1));
+    p.ganharAjuda(Ajuda.capi);
     p.gastarAjuda(Ajuda.folhas);
     await Future<void>.delayed(Duration.zero);
     final q = await Progresso.carregar();
     expect(q.ajudas[Ajuda.capi], 1);
     expect(q.ajudas[Ajuda.folhas], Ajuda.folhas.inicial - 1);
-    expect(q.laranjas, 5);
+  });
+
+  test('Desafio vencido dá uma só ajuda, em rodízio e uma vez', () async {
+    final p = await Progresso.carregar();
+    const t = Duration(seconds: 30);
+    int total() => p.ajudas.values.fold(0, (a, b) => a + b);
+    final inicio = total();
+    expect(p.registrarFase(4, t, 0).premio, isNull);
+    expect(p.registrarFase(5, t, 0, desafio: true).premio, Ajuda.folhas);
+    expect(total(), inicio + 1);
+    expect(p.ajudas[Ajuda.folhas], Ajuda.folhas.inicial + 1);
+    // Repetir o mesmo Desafio não dá outra.
+    expect(p.registrarFase(5, t, 0, desafio: true).premio, isNull);
+    expect(total(), inicio + 1);
+    expect(
+      [
+        for (final f in [10, 15, 20]) premioDoDesafio(f),
+      ],
+      [Ajuda.volta, Ajuda.capi, Ajuda.folhas],
+    );
+    await Future<void>.delayed(Duration.zero);
+    final q = await Progresso.carregar();
+    expect(q.ajudas[Ajuda.folhas], Ajuda.folhas.inicial + 1);
   });
 }

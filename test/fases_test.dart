@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:capi_termas/core/calendario.dart';
 import 'package:capi_termas/core/generator.dart';
-import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,19 +39,6 @@ void main() {
       }
       // Depois do desafio vem um respiro.
       if (d < 60) expect(esforco(d + 1), lessThan(esforco(d) ~/ 2));
-    }
-  });
-
-  test('toda laranja entra na conta: sem elas a fase teria outra solução', () {
-    for (final p in [...fases.campanha, ...fases.diarias]) {
-      if (p.laranjas.isEmpty) continue;
-      final sem = Puzzle(
-        id: p.id,
-        n: p.n,
-        regioes: p.regioes,
-        solucao: p.solucao,
-      );
-      expect(resolverTudo(sem).length, greaterThan(1), reason: p.id);
     }
   });
 
