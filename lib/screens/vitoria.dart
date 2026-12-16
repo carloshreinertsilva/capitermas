@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../core/album.dart';
 import '../core/calendario.dart';
 import '../core/mais_jogos.dart';
 import '../l10n/idioma.dart';
@@ -11,6 +12,7 @@ import '../services/audio.dart';
 import '../services/progresso.dart';
 import '../ui/desenhos.dart';
 import '../ui/tema.dart';
+import 'album.dart';
 import 'fases.dart';
 import 'jogo.dart';
 import 'mais_jogos.dart';
@@ -175,14 +177,24 @@ class _TelaVitoriaState extends State<TelaVitoria>
                             );
                           },
                           child: Semantics(
-                            label: tr('Capivara comemorando'),
+                            label: r.novaCapi == null
+                                ? tr('Capivara comemorando')
+                                : tr(r.novaCapi!.nome),
                             image: true,
-                            child: Image.asset(
-                              'assets/capi/comemora_caramelo.webp',
+                            child: SizedBox(
                               height: min(200, c.maxHeight * .26),
+                              child: r.novaCapi == null
+                                  ? Image.asset(
+                                      'assets/capi/comemora_caramelo.webp',
+                                    )
+                                  : _Revelacao(r.novaCapi!, anim: _festa),
                             ),
                           ),
                         ),
+                        if (r.novaCapi case final capi?) ...[
+                          const SizedBox(height: 8),
+                          _NovaNoAlbum(capi),
+                        ],
                         const SizedBox(height: 8),
                         Semantics(
                           label: trN(r.estrelas, '{n} estrela', '{n} estrelas'),
@@ -322,6 +334,69 @@ class _TelaVitoriaState extends State<TelaVitoria>
                 ),
               ),
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A capi do Desafio: começa como silhueta e ganha cor.
+class _Revelacao extends StatelessWidget {
+  const _Revelacao(this.capi, {required this.anim});
+  final CapiDoAlbum capi;
+  final Animation<double> anim;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    alignment: Alignment.center,
+    children: [
+      ImagemDaCapi(capi, achada: false),
+      FadeTransition(
+        opacity: CurvedAnimation(
+          parent: anim,
+          curve: const Interval(.45, .8, curve: Curves.easeIn),
+        ),
+        child: ImagemDaCapi(capi, achada: true),
+      ),
+    ],
+  );
+}
+
+/// "Nova no álbum": o nome da capi achada; tocar abre o álbum.
+class _NovaNoAlbum extends StatelessWidget {
+  const _NovaNoAlbum(this.capi);
+  final CapiDoAlbum capi;
+
+  @override
+  Widget build(BuildContext context) {
+    final texto = tr('Nova no álbum: {capi}', {'capi': tr(capi.nome)});
+    void abrir() => abrirAlbum(context);
+    return Semantics(
+      label: texto,
+      button: true,
+      excludeSemantics: true,
+      onTap: abrir,
+      child: GestureDetector(
+        onTap: abrir,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+          decoration: BoxDecoration(
+            color: Tema.desafio,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  texto,
+                  textAlign: TextAlign.center,
+                  style: Tema.texto(16, cor: Colors.white),
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Colors.white),
+            ],
           ),
         ),
       ),

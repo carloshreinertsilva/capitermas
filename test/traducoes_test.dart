@@ -198,6 +198,9 @@ void main() {
       'Clube',
       'Fase {n}',
       '{estrelas} em {tempo}',
+      'Capi Chef',
+      'Capi Pirata',
+      'Super Capi',
     };
     for (final idioma in [Idioma.fr, Idioma.de, Idioma.it]) {
       for (final e in idioma.tabela.entries) {

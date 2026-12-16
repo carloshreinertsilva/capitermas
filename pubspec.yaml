@@ -39,6 +39,7 @@ flutter:
   assets:
     - assets/fases.json
     - assets/capi/
+    - assets/album/
     # Ícones dos outros jogos do Capi (botão "Mais jogos").
     - assets/jogos/
     # Efeitos (tool/gerar_sons.py) e trilhas (tool/gerar_musica.py).

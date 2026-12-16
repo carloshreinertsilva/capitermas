@@ -172,6 +172,42 @@ const Map<String, String> enTelas = {
       'A new lagoon every day, the same for everyone',
   '200 fases de desviar. Até qual você chega?':
       '200 dodging levels. How far can you get?',
+
+  // Álbum de capis (screens/album.dart e core/album.dart).
+  'Álbum de capis': 'Capy album',
+  'Álbum completo!': 'Album complete!',
+  '{n} de {total} achadas': '{n} of {total} found',
+  'Cada Desafio vencido revela uma capi.':
+      'Every Challenge you beat reveals a capy.',
+  'Capi ainda escondida, {fase}': 'Capy still hiding, {fase}',
+  'Vença o Desafio da fase {n} para achar esta capi.':
+      'Beat the Challenge on level {n} to find this capy.',
+  'Esconderijo': 'Hiding spot',
+  'Nova no álbum: {capi}': 'New in your album: {capi}',
+  'Capi da Roça': 'Farm Capy',
+  'Atrás do espantalho': 'Behind the scarecrow',
+  'Capi Chef': 'Chef Capy',
+  'Dentro do panelão de sopa': 'Inside the big soup pot',
+  'Capi de Férias': 'Holiday Capy',
+  'No meio das boias da piscina': 'Among the pool floats',
+  'Capi da Obra': 'Builder Capy',
+  'Embaixo do carrinho de mão': 'Under the wheelbarrow',
+  'Capi Pirata': 'Pirate Capy',
+  'No baú do tesouro': 'In the treasure chest',
+  'Capi de Inverno': 'Winter Capy',
+  'Atrás do boneco de neve': 'Behind the snowman',
+  'Capi Florida': 'Flower Capy',
+  'No canteiro de margaridas': 'In the daisy bed',
+  'Capi Detetive': 'Detective Capy',
+  'Bem atrás de você': 'Right behind you',
+  'Capi Mágica': 'Magic Capy',
+  'Atrás de uma nuvem de fumaça': 'Behind a puff of smoke',
+  'Super Capi': 'Super Capy',
+  'No alto do prédio mais alto': 'On top of the tallest building',
+  'Capi das Nuvens': 'Cloud Capy',
+  'Na nuvem mais fofa do céu': 'On the fluffiest cloud',
+  'Capi Real': 'Royal Capy',
+  'Atrás do trono': 'Behind the throne',
 };
 
 const Map<String, String> esTelas = {
@@ -347,4 +383,40 @@ const Map<String, String> esTelas = {
       'Una laguna nueva cada día, igual para todos',
   '200 fases de desviar. Até qual você chega?':
       '200 niveles de esquivar. ¿Hasta cuál llegas?',
+
+  // Álbum de capis (screens/album.dart e core/album.dart).
+  'Álbum de capis': 'Álbum de capis',
+  'Álbum completo!': '¡Álbum completo!',
+  '{n} de {total} achadas': '{n} de {total} encontradas',
+  'Cada Desafio vencido revela uma capi.':
+      'Cada Desafío superado revela una capi.',
+  'Capi ainda escondida, {fase}': 'Capi aún escondida, {fase}',
+  'Vença o Desafio da fase {n} para achar esta capi.':
+      'Supera el Desafío del nivel {n} para encontrar esta capi.',
+  'Esconderijo': 'Escondite',
+  'Nova no álbum: {capi}': 'Nueva en el álbum: {capi}',
+  'Capi da Roça': 'Capi Granjera',
+  'Atrás do espantalho': 'Detrás del espantapájaros',
+  'Capi Chef': 'Capi Chef',
+  'Dentro do panelão de sopa': 'Dentro de la olla de sopa',
+  'Capi de Férias': 'Capi de Vacaciones',
+  'No meio das boias da piscina': 'Entre los flotadores de la piscina',
+  'Capi da Obra': 'Capi Obrera',
+  'Embaixo do carrinho de mão': 'Debajo de la carretilla',
+  'Capi Pirata': 'Capi Pirata',
+  'No baú do tesouro': 'En el cofre del tesoro',
+  'Capi de Inverno': 'Capi de Invierno',
+  'Atrás do boneco de neve': 'Detrás del muñeco de nieve',
+  'Capi Florida': 'Capi Florida',
+  'No canteiro de margaridas': 'Entre las margaritas',
+  'Capi Detetive': 'Capi Detective',
+  'Bem atrás de você': 'Justo detrás de ti',
+  'Capi Mágica': 'Capi Mágica',
+  'Atrás de uma nuvem de fumaça': 'Detrás de una nube de humo',
+  'Super Capi': 'Súper Capi',
+  'No alto do prédio mais alto': 'En lo alto del edificio más alto',
+  'Capi das Nuvens': 'Capi de las Nubes',
+  'Na nuvem mais fofa do céu': 'En la nube más esponjosa',
+  'Capi Real': 'Capi Real',
+  'Atrás do trono': 'Detrás del trono',
 };
