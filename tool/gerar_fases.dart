@@ -12,65 +12,104 @@ import 'package:capi_termas/core/generator.dart';
 import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
 
-/// A curva da campanha: cada bloco apresenta uma coisa nova.
+/// Ritmo de uma fase: respiro, média ou desafio.
+enum Ritmo { respiro, media, desafio }
+
+/// A campanha anda em ondas de cinco fases: um respiro, três médias de
+/// tamanhos variados e um desafio. O tamanho sobe e desce de propósito, e
+/// cada onda é um pouco mais alta que a anterior. Uma linha por onda; `*` =
+/// com laranjas (a partir da fase 21).
+const _ondas = [
+  '5r 5r 5r 6m 6d', // 1 a 5
+  '5r 6m 7m 6m 7d', // 6 a 10
+  '6r 7m 6m 7m 8d', // 11 a 15
+  '6r 7m 8m 7m 8d', // 16 a 20
+  '6r* 7m* 8m 7m* 9d', // 21 a 25
+  '7r 8m* 7m 8m 9d*', // 26 a 30
+  '7r* 8m 9m 8m* 8d', // 31 a 35
+  '7r 8m* 9m 8m 9d*', // 36 a 40
+  '7r* 9m 8m* 9m 9d', // 41 a 45
+  '8r 8m* 9m 8m 9d*', // 46 a 50
+  '7r* 9m 8m 9m* 9d', // 51 a 55
+  '8r 9m* 8m 9m 9d*', // 56 a 60
+];
+
+/// A fase 1 não é sorteada: é a do tutorial, e os testes de tela jogam nela
+/// casa por casa.
+final _fase1 = Puzzle(
+  id: 'f1',
+  n: 5,
+  regioes: '1101111111111123311231142'.split('').map(int.parse).toList(),
+  solucao: [2, 0, 4, 1, 3],
+);
+
+Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
+  // A primeira onda ensina: passos diretos nos respiros e nada de exigir
+  // a técnica "e se a capi ficasse aqui?".
+  final tecnica = onda < 1 ? 2 : 3;
+  final l = laranjas ? (n >= 8 ? 3 : 2) : 0;
+  switch (ritmo) {
+    case Ritmo.respiro:
+      return Receita(
+        n: n,
+        nivel: 1,
+        esforcoMin: n,
+        esforcoMax: n + 6,
+        tecnicaMax: onda < 1 ? 1 : 2,
+        maxCoresDeUmaCasa: n <= 5 ? 2 : 1,
+        laranjas: l,
+      );
+    case Ritmo.media:
+      return Receita(
+        n: n,
+        nivel: 2,
+        esforcoMin: onda < 1 ? 9 : const {6: 15, 7: 18, 8: 23, 9: 27}[n]!,
+        esforcoMax: onda < 1 ? 15 : const {6: 24, 7: 30, 8: 38, 9: 46}[n]!,
+        tecnicaMax: tecnica,
+        maxCoresDeUmaCasa: onda < 1 ? 1 : 0,
+        laranjas: l,
+      );
+    case Ritmo.desafio:
+      // As últimas ondas são as mais puxadas.
+      final extra = onda >= 8 ? 15 : 0;
+      return Receita(
+        n: n,
+        nivel: 3,
+        esforcoMin: const {6: 18, 7: 36, 8: 50, 9: 60}[n]! + extra,
+        esforcoMax: const {6: 24, 7: 55, 8: 80, 9: 95}[n]! + extra * 2,
+        tecnicaMax: tecnica,
+        laranjas: l,
+      );
+  }
+}
+
+/// A receita da fase [f] (a partir de 1), tirada de [_ondas].
 Receita receitaDaFase(int f) {
-  if (f <= 6) return const Receita(n: 5);
-  if (f <= 14) return const Receita(n: 6, nivelMax: 2);
-  if (f <= 20) {
-    return const Receita(n: 6, nivelMin: 2, nivelMax: 2, maxPedras: 2);
-  }
-  if (f <= 26) return const Receita(n: 7, nivelMax: 2, maxPedras: 2);
-  if (f <= 36) {
-    return const Receita(n: 7, nivelMax: 2, minLaranjas: 1, maxLaranjas: 3);
-  }
-  if (f <= 48) {
-    return const Receita(
-      n: 8,
-      nivelMin: 2,
-      nivelMax: 3,
-      maxPedras: 2,
-      minLaranjas: 1,
-      maxLaranjas: 3,
-    );
-  }
-  return const Receita(
-    n: 9,
-    nivelMin: 3,
-    nivelMax: 3,
-    maxPedras: 3,
-    minLaranjas: 1,
-    maxLaranjas: 3,
+  final onda = (f - 1) ~/ 5;
+  final s = _ondas[onda].split(' ')[(f - 1) % 5];
+  return _receita(
+    int.parse(s[0]),
+    switch (s[1]) {
+      'r' => Ritmo.respiro,
+      'm' => Ritmo.media,
+      _ => Ritmo.desafio,
+    },
+    laranjas: s.endsWith('*'),
+    onda: onda,
   );
 }
 
-Receita receitaDoDia(int i) => switch (i % 3) {
-  0 => const Receita(
-    n: 7,
-    nivelMin: 2,
-    nivelMax: 3,
-    maxPedras: 2,
-    maxLaranjas: 2,
-  ),
-  1 => const Receita(
-    n: 8,
-    nivelMin: 2,
-    nivelMax: 3,
-    maxPedras: 2,
-    minLaranjas: 1,
-    maxLaranjas: 3,
-  ),
-  _ => const Receita(
-    n: 8,
-    nivelMin: 3,
-    nivelMax: 3,
-    maxPedras: 3,
-    maxLaranjas: 3,
-  ),
+/// A fase do dia alterna média e desafio, com e sem laranjas.
+Receita receitaDoDia(int i) => switch (i % 4) {
+  0 => _receita(7, Ritmo.media, laranjas: true),
+  1 => _receita(8, Ritmo.desafio),
+  2 => _receita(8, Ritmo.media),
+  _ => _receita(9, Ritmo.desafio, laranjas: true),
 };
 
 void main() {
   const totalFases = 60, totalDiarias = 60;
-  final rnd = Random(20261208);
+  final rnd = Random(20261215);
   final fases = <Puzzle>[], diarias = <Puzzle>[];
   final vistos = <String>{};
   final relogio = Stopwatch()..start();
@@ -83,7 +122,9 @@ void main() {
     }
   }
 
-  for (var f = 1; f <= totalFases; f++) {
+  vistos.add(_fase1.regioes.join());
+  fases.add(_fase1);
+  for (var f = 2; f <= totalFases; f++) {
     fases.add(criar('f$f', receitaDaFase(f)));
   }
   for (var i = 0; i < totalDiarias; i++) {
@@ -106,12 +147,13 @@ void main() {
       }),
     );
 
-  stdout.writeln('fase  n  nivel pedras laranjas passos(1/2/3)');
+  stdout.writeln('fase  n  nivel laranjas passos(1/2/3) esforço');
   for (final p in fases) {
     final a = Logica(p).avaliar()!;
+    final passos = '${a.passos[1]}/${a.passos[2]}/${a.passos[3]}';
     stdout.writeln(
-      '${p.id.padRight(5)} ${p.n}  ${p.nivel}     ${p.pedras.length}      '
-      '${p.laranjas.length}        ${a.passos[1]}/${a.passos[2]}/${a.passos[3]}',
+      '${p.id.padRight(5)} ${p.n}  ${p.nivel}     ${p.laranjas.length}        '
+      '${passos.padRight(13)} ${esforcoLogico(a.passos)}',
     );
   }
   final porNivel = <int, int>{};

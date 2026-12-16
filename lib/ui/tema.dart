@@ -24,6 +24,10 @@ abstract final class Tema {
   static const ouro = Color(0xFFFFC233);
   static const conflito = Color(0xFFE5484D);
 
+  /// Fases de desafio: um roxo que não aparece em mais nada.
+  static const desafio = Color(0xFF7A4FB5);
+  static const desafioEscuro = Color(0xFF55348A);
+
   /// Cores das regiões: 9 tons pastel com tom e claridade bem diferentes,
   /// pensados para se distinguirem também com daltonismo (azul, areia,
   /// rosa, verde, lilás, pêssego, menta, limão e argila).

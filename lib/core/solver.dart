@@ -147,7 +147,7 @@ class Logica {
   late final List<_Unidade> unidades;
   late final List<List<int>> viz;
 
-  /// Estado inicial: tudo desconhecido, menos pedras e laranjas.
+  /// Estado inicial: tudo desconhecido, menos as laranjas.
   List<int> estadoInicial() => [
     for (var c = 0; c < p.casas; c++) p.bloqueada(c) ? vazia : desconhecida,
   ];

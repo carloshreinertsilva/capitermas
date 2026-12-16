@@ -205,16 +205,6 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
           const DemoDoToque(duplo: true),
         ),
       ],
-      if (p.pedras.isNotEmpty && !prog.viuTutorial('pedra'))
-        (
-          'pedra',
-          tr('Pedras no caminho'),
-          tr(
-            'Numa casa com pedra não cabe capivara. Ela continua contando '
-            'como parte da linha, da coluna e da cor.',
-          ),
-          null,
-        ),
       if (p.laranjas.isNotEmpty && !prog.viuTutorial('laranja'))
         (
           'laranja',
@@ -567,10 +557,22 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                           children: [
                             Semantics(
                               header: true,
-                              child: Text(
-                                jogo.titulo,
-                                style: Tema.titulo(24),
-                                maxLines: 1,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      jogo.titulo,
+                                      style: Tema.titulo(24),
+                                      maxLines: 1,
+                                    ),
+                                    if (p.desafio) ...[
+                                      const SizedBox(width: 8),
+                                      const SeloDesafio(),
+                                    ],
+                                  ],
+                                ),
                               ),
                             ),
                             Text(
@@ -962,13 +964,7 @@ class _Situacao extends StatelessWidget {
                     'b': p.n,
                   }),
                   excludeSemantics: true,
-                  child: Text(
-                    tr('Capivaras: {a} / {b}', {
-                      'a': partida.capivaras,
-                      'b': p.n,
-                    }),
-                    style: Tema.titulo(18),
-                  ),
+                  child: CoresAchadas(partida: partida),
                 ),
                 const SizedBox(height: 2),
                 if (comLegenda) ...[

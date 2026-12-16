@@ -383,14 +383,10 @@ void main() {
     });
   });
 
-  test('pedra e laranja não aceitam marca', () {
-    final p = fases.campanha.firstWhere(
-      (f) => f.pedras.isNotEmpty && f.laranjas.isNotEmpty,
-    );
+  test('laranja não aceita marca', () {
+    final p = fases.campanha.firstWhere((f) => f.laranjas.isNotEmpty);
     final pt = Partida(p);
-    pt.tocar(p.pedras.first);
     pt.tocar(p.laranjas.keys.first);
-    expect(pt.marcas[p.pedras.first], desconhecida);
     expect(pt.marcas[p.laranjas.keys.first], desconhecida);
   });
 

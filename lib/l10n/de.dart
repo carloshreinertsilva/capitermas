@@ -59,11 +59,12 @@ const Map<String, String> de = {
   'Pomar': 'Obstgarten',
   'Bosque': 'Wäldchen',
   'Labirinto': 'Labyrinth',
-  'Grade 5×5': 'Raster 5×5',
-  'Grade 6×6': 'Raster 6×6',
-  'Grade 8×8': 'Raster 8×8',
-  'Grade 9×9': 'Raster 9×9',
-  'Aparecem as pedras': 'Jetzt mit Steinen',
+  'Desafio': 'Herausforderung',
+  'Desafio vencido!': 'Herausforderung gemeistert!',
+  'Para aquecer': 'Zum Aufwärmen',
+  'Grades até 8×8': 'Raster bis 8×8',
+  'Grades até 9×9': 'Raster bis 9×9',
+  'Para quem já é craque': 'Für echte Könner',
   'Aparecem as laranjas': 'Jetzt mit Orangen',
 
   // Fase do dia (screens/diaria.dart).
@@ -112,7 +113,6 @@ const Map<String, String> de = {
       'Spalte ist genau eins.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Capybaras dürfen sich nicht berühren, auch nicht diagonal.',
-  'Pedra: ali não cabe capivara.': 'Stein: Da passt kein Capybara hin.',
   'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
           'ocupa a casa.':
       'Orange: Die Zahl zählt die Capybaras in den 8 Feldern drumherum. Die '
@@ -198,11 +198,6 @@ const Map<String, String> de = {
       'Lupe.\n\nProbier’s oben am Feld aus!',
   '1 toque': '1× tippen',
   '2 toques': 'Doppeltippen',
-  'Pedras no caminho': 'Steine im Weg',
-  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
-          'da linha, da coluna e da cor.':
-      'Auf ein Feld mit Stein passt kein Capybara. Es zählt trotzdem zu '
-      'seiner Zeile, Spalte und Farbe.',
   'Laranjas que contam': 'Zählende Orangen',
   'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
           'A laranja ocupa a casa: ali não cabe capivara.':
@@ -260,7 +255,6 @@ const Map<String, String> de = {
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Ein Capybara pro Zeile, Spalte und Farbe, ohne Berührung.',
   'Capivaras {a} de {b}': 'Capybaras {a} von {b}',
-  'Capivaras: {a} / {b}': 'Capybaras: {a} / {b}',
   'Dica: {texto}': 'Tipp: {texto}',
   'Aplicar': 'Anwenden',
   'Fechar dica': 'Tipp schließen',

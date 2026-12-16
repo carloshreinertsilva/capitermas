@@ -43,8 +43,7 @@ const Map<String, String> enTelas = {
   '{n} dias seguidos · não perca!': '{n}-day streak · keep it going!',
   'Uma fase nova todo dia': 'A new puzzle every day',
 
-  // Fases (screens/fases.dart e blocos em servicos.dart; "Pedras no
-  // caminho" e "Laranjas flutuantes" estão em textos/jogo.dart).
+  // Fases (screens/fases.dart e blocos em servicos.dart).
   '{bloco} · fases {de} a {ate}': '{bloco} · levels {de} to {ate}',
   'Fase {fase}, {n} estrela': 'Level {fase}, {n} star',
   'Fase {fase}, {n} estrelas': 'Level {fase}, {n} stars',
@@ -56,11 +55,12 @@ const Map<String, String> enTelas = {
   'Pomar': 'Orchard',
   'Bosque': 'Woods',
   'Labirinto': 'Maze',
-  'Grade 5×5': '5×5 grid',
-  'Grade 6×6': '6×6 grid',
-  'Grade 8×8': '8×8 grid',
-  'Grade 9×9': '9×9 grid',
-  'Aparecem as pedras': 'Rocks show up',
+  'Desafio': 'Challenge',
+  'Desafio vencido!': 'Challenge beaten!',
+  'Para aquecer': 'Warm-up',
+  'Grades até 8×8': 'Grids up to 8×8',
+  'Grades até 9×9': 'Grids up to 9×9',
+  'Para quem já é craque': 'For real experts',
   'Aparecem as laranjas': 'Oranges show up',
 
   // Fase do dia (screens/diaria.dart).
@@ -108,7 +108,6 @@ const Map<String, String> enTelas = {
       'column.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Capybaras can’t touch each other, not even diagonally.',
-  'Pedra: ali não cabe capivara.': 'Rock: no capybara fits there.',
   'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
           'ocupa a casa.':
       'Orange: the number counts the capybaras in the 8 squares around it. '
@@ -223,8 +222,7 @@ const Map<String, String> esTelas = {
   '{n} dias seguidos · não perca!': '{n} días seguidos · ¡no los pierdas!',
   'Uma fase nova todo dia': 'Un nivel nuevo cada día',
 
-  // Fases (screens/fases.dart e blocos em servicos.dart; "Pedras no
-  // caminho" e "Laranjas flutuantes" estão em textos/jogo.dart).
+  // Fases (screens/fases.dart e blocos em servicos.dart).
   '{bloco} · fases {de} a {ate}': '{bloco} · niveles {de} a {ate}',
   'Fase {fase}, {n} estrela': 'Nivel {fase}, {n} estrella',
   'Fase {fase}, {n} estrelas': 'Nivel {fase}, {n} estrellas',
@@ -236,11 +234,12 @@ const Map<String, String> esTelas = {
   'Pomar': 'Huerto',
   'Bosque': 'Bosque',
   'Labirinto': 'Laberinto',
-  'Grade 5×5': 'Tablero 5×5',
-  'Grade 6×6': 'Tablero 6×6',
-  'Grade 8×8': 'Tablero 8×8',
-  'Grade 9×9': 'Tablero 9×9',
-  'Aparecem as pedras': 'Aparecen las piedras',
+  'Desafio': 'Desafío',
+  'Desafio vencido!': '¡Desafío superado!',
+  'Para aquecer': 'Para calentar',
+  'Grades até 8×8': 'Tableros hasta 8×8',
+  'Grades até 9×9': 'Tableros hasta 9×9',
+  'Para quem já é craque': 'Para expertos',
   'Aparecem as laranjas': 'Aparecen las naranjas',
 
   // Fase do dia (screens/diaria.dart).
@@ -290,7 +289,6 @@ const Map<String, String> esTelas = {
       'columna.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Las capibaras no pueden tocarse, ni siquiera en diagonal.',
-  'Pedra: ali não cabe capivara.': 'Piedra: ahí no cabe una capibara.',
   'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
           'ocupa a casa.':
       'Naranja: el número cuenta las capibaras en las 8 casillas a su '

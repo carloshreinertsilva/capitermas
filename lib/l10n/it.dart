@@ -59,11 +59,12 @@ const Map<String, String> it = {
   'Pomar': 'Frutteto',
   'Bosque': 'Boschetto',
   'Labirinto': 'Labirinto',
-  'Grade 5×5': 'Griglia 5×5',
-  'Grade 6×6': 'Griglia 6×6',
-  'Grade 8×8': 'Griglia 8×8',
-  'Grade 9×9': 'Griglia 9×9',
-  'Aparecem as pedras': 'Arrivano i sassi',
+  'Desafio': 'Sfida',
+  'Desafio vencido!': 'Sfida vinta!',
+  'Para aquecer': 'Per scaldarsi',
+  'Grades até 8×8': 'Griglie fino a 8×8',
+  'Grades até 9×9': 'Griglie fino a 9×9',
+  'Para quem já é craque': 'Per veri campioni',
   'Aparecem as laranjas': 'Arrivano le arance',
 
   // Fase do dia (screens/diaria.dart).
@@ -112,7 +113,6 @@ const Map<String, String> it = {
       'un solo capibara, e ce n’è anche uno in ogni riga e in ogni colonna.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'I capibara non possono toccarsi, nemmeno in diagonale.',
-  'Pedra: ali não cabe capivara.': 'Sasso: lì non c’è posto per un capibara.',
   'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
           'ocupa a casa.':
       'Arancia: il numero conta i capibara nelle 8 caselle intorno. '
@@ -197,11 +197,6 @@ const Map<String, String> it = {
       'sulla casella qui sopra!',
   '1 toque': '1 tocco',
   '2 toques': 'Doppio tocco',
-  'Pedras no caminho': 'Sassi sul cammino',
-  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
-          'da linha, da coluna e da cor.':
-      'In una casella con un sasso non c’è posto per un capibara. Conta '
-      'comunque per la sua riga, colonna e colore.',
   'Laranjas que contam': 'Arance che contano',
   'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
           'A laranja ocupa a casa: ali não cabe capivara.':
@@ -257,7 +252,6 @@ const Map<String, String> it = {
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Un capibara per riga, colonna e colore, senza toccarsi.',
   'Capivaras {a} de {b}': 'Capibara {a} di {b}',
-  'Capivaras: {a} / {b}': 'Capibara: {a} / {b}',
   'Dica: {texto}': 'Indizio: {texto}',
   'Aplicar': 'Applica',
   'Fechar dica': 'Chiudi indizio',

@@ -59,11 +59,12 @@ const Map<String, String> fr = {
   'Pomar': 'Verger',
   'Bosque': 'Bois',
   'Labirinto': 'Labyrinthe',
-  'Grade 5×5': 'Grille 5×5',
-  'Grade 6×6': 'Grille 6×6',
-  'Grade 8×8': 'Grille 8×8',
-  'Grade 9×9': 'Grille 9×9',
-  'Aparecem as pedras': 'Voici les pierres',
+  'Desafio': 'Défi',
+  'Desafio vencido!': 'Défi relevé !',
+  'Para aquecer': 'Pour s’échauffer',
+  'Grades até 8×8': 'Grilles jusqu’à 8×8',
+  'Grades até 9×9': 'Grilles jusqu’à 9×9',
+  'Para quem já é craque': 'Pour les vrais as',
   'Aparecem as laranjas': 'Voici les oranges',
 
   // Fase do dia (screens/diaria.dart).
@@ -112,7 +113,6 @@ const Map<String, String> fr = {
       'un seul capybara, et il y en a aussi un par ligne et par colonne.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Les capybaras ne se touchent jamais, même en diagonale.',
-  'Pedra: ali não cabe capivara.': 'Pierre : pas de place pour un capybara.',
   'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
           'ocupa a casa.':
       'Orange : le nombre compte les capybaras dans les 8 cases autour. '
@@ -196,11 +196,6 @@ const Map<String, String> fr = {
       'loupe.\n\nEssaie sur la case ci-dessus !',
   '1 toque': '1 appui',
   '2 toques': 'Double appui',
-  'Pedras no caminho': 'Des pierres sur le chemin',
-  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
-          'da linha, da coluna e da cor.':
-      'Pas de place pour un capybara sur une case avec une pierre. Elle '
-      'compte quand même dans sa ligne, sa colonne et sa couleur.',
   'Laranjas que contam': 'Les oranges qui comptent',
   'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
           'A laranja ocupa a casa: ali não cabe capivara.':
@@ -256,7 +251,6 @@ const Map<String, String> fr = {
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Un capybara par ligne, colonne et couleur, sans se toucher.',
   'Capivaras {a} de {b}': 'Capybaras {a} sur {b}',
-  'Capivaras: {a} / {b}': 'Capybaras : {a} / {b}',
   'Dica: {texto}': 'Indice : {texto}',
   'Aplicar': 'Appliquer',
   'Fechar dica': 'Fermer l’indice',

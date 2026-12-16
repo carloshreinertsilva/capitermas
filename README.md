@@ -18,13 +18,13 @@ duas se encostem (nem na diagonal).
   toque tira. Arrastar o dedo deixa folhinhas em várias casas.
 - **2 toques rápidos** (até 350 ms) acham o capi: a capivara aparece.
 
-- **Pedras** ocupam a casa: ali não entra capivara.
 - **Laranjas** têm um número: quantas capivaras estão nas 8 casas em volta.
 - **3 lupas** por fase: procurar a capivara onde ela não está custa uma
   lupa (aparece o balão "Não tem capi aqui!"). Sem lupas, dá para
   continuar (anúncio premiado ou Clube) ou recomeçar.
 - **Dicas** mostram a próxima casa certa e explicam o raciocínio.
-- **60 fases de campanha** e uma **fase do dia**. Toda fase tem solução
+- **60 fases de campanha**, em ondas de cinco (um respiro, três médias e um
+  **Desafio**), e uma **fase do dia**. Toda fase tem solução
   única e sai só com lógica (conferido pelo gerador).
 - Idiomas: português, inglês, espanhol, francês, alemão e italiano
   (`lib/l10n/`; as páginas de privacidade e termos seguem só em

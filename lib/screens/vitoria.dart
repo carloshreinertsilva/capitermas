@@ -142,6 +142,8 @@ class _TelaVitoriaState extends State<TelaVitoria>
                         Text(
                           jogo.ehDiaria
                               ? tr('Fase do dia concluída!')
+                              : jogo.puzzle.desafio
+                              ? tr('Desafio vencido!')
                               : tr('Achou todos!'),
                           textAlign: TextAlign.center,
                           style: Tema.titulo(38, cor: Tema.laranja).copyWith(

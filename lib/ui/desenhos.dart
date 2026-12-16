@@ -3,55 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../core/partida.dart';
+import '../core/solver.dart' show capivara;
 import '../l10n/idioma.dart';
 import 'tema.dart';
-
-/// Pedra cinza arredondada, com brilho e sombra.
-class PedraPintor extends CustomPainter {
-  const PedraPintor();
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final w = s.width, h = s.height;
-    final sombra = Paint()..color = Colors.black.withValues(alpha: 0.18);
-    canvas.drawOval(Rect.fromLTWH(w * .14, h * .66, w * .74, h * .18), sombra);
-    final corpo = Path()
-      ..moveTo(w * .18, h * .66)
-      ..cubicTo(w * .08, h * .45, w * .22, h * .22, w * .44, h * .2)
-      ..cubicTo(w * .62, h * .14, w * .86, h * .3, w * .84, h * .52)
-      ..cubicTo(w * .86, h * .7, w * .7, h * .78, w * .5, h * .77)
-      ..cubicTo(w * .34, h * .78, w * .22, h * .74, w * .18, h * .66)
-      ..close();
-    canvas.drawPath(
-      corpo,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFFB9B4AE), Color(0xFF7F7973)],
-        ).createShader(Offset.zero & s),
-    );
-    canvas.drawPath(
-      corpo,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = max(1.5, w * .03)
-        ..color = const Color(0xFF5E5853),
-    );
-    canvas.drawOval(
-      Rect.fromLTWH(w * .32, h * .27, w * .2, h * .09),
-      Paint()..color = Colors.white.withValues(alpha: 0.45),
-    );
-    // Musgo.
-    canvas.drawOval(
-      Rect.fromLTWH(w * .56, h * .22, w * .16, h * .08),
-      Paint()..color = const Color(0xFF8DB96B),
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter old) => false;
-}
 
 /// Laranja com folhinha e o número no meio.
 class LaranjaDesenho extends StatelessWidget {
@@ -668,6 +622,87 @@ class _DemoDoToqueState extends State<DemoDoToque>
                   ScaleTransition(scale: a, child: child),
               child: conteudo,
             ),
+    );
+  }
+}
+
+/// Selo das fases de desafio: um raio, com ou sem a palavra "Desafio".
+class SeloDesafio extends StatelessWidget {
+  const SeloDesafio({super.key, this.comTexto = true, this.tamanho = 14});
+  final bool comTexto;
+  final double tamanho;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: comTexto ? tamanho * .5 : tamanho * .15,
+        vertical: tamanho * .15,
+      ),
+      decoration: BoxDecoration(
+        color: Tema.desafio,
+        borderRadius: BorderRadius.circular(tamanho),
+        border: Border.all(color: Tema.creme, width: 1.5),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.bolt_rounded, color: Tema.ouro, size: tamanho * 1.15),
+          if (comTexto) ...[
+            const SizedBox(width: 2),
+            Text(
+              tr('Desafio'),
+              maxLines: 1,
+              style: Tema.titulo(tamanho, cor: Colors.white),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Uma casinha por cor do tabuleiro: vazia enquanto a capivara daquela cor
+/// está escondida, com a capivara quando ela é achada. Mostra de relance
+/// que cores ainda faltam.
+class CoresAchadas extends StatelessWidget {
+  const CoresAchadas({super.key, required this.partida});
+  final Partida partida;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = partida.p;
+    final achadas = {
+      for (var c = 0; c < p.casas; c++)
+        if (partida.marcas[c] == capivara) p.regioes[c],
+    };
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: Alignment.centerLeft,
+      child: Row(
+        children: [
+          for (var r = 0; r < p.n; r++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              width: 26,
+              height: 26,
+              margin: const EdgeInsets.only(right: 3),
+              decoration: BoxDecoration(
+                color: Tema.piscinas[r % Tema.piscinas.length],
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(
+                  color: achadas.contains(r)
+                      ? Tema.madeiraEscura
+                      : Tema.madeiraClara,
+                  width: achadas.contains(r) ? 2 : 1,
+                ),
+              ),
+              child: achadas.contains(r)
+                  ? Image.asset('assets/capi/filhote.webp')
+                  : null,
+            ),
+        ],
+      ),
     );
   }
 }

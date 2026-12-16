@@ -418,7 +418,7 @@ void main() {
           await tocar(tester, find.text(t('Jogar a de hoje')));
           expect(find.text(t('Cadê as capivaras?')), findsOneWidget);
           conferir();
-          // A fase de hoje pode ter pedras e laranjas: um cartão para cada.
+          // A fase de hoje pode ter laranjas: mais um cartão.
           while (find.text(t('Entendi!')).evaluate().isNotEmpty) {
             conferir();
             await tocar(tester, find.text(t('Entendi!')));
@@ -492,7 +492,7 @@ void main() {
       tester,
     ) async {
       final s = await montar(tester, const Size(360, 640));
-      for (final t in ['regras', 'pedra', 'laranja']) {
+      for (final t in ['regras', 'laranja']) {
         s.progresso.marcarTutorial(t);
       }
       for (var f = 1; f < 6; f++) {

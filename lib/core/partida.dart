@@ -52,7 +52,7 @@ const janelaDoToqueDuplo = Duration(milliseconds: 350);
 ///
 /// As marcas usam as constantes do solver: [desconhecida] (casa livre),
 /// [capivara] e [vazia] (marca de "aqui não tem capivara"). Casas com
-/// pedra ou laranja ficam sempre como [desconhecida] e não aceitam marca.
+/// laranja ficam sempre como [desconhecida] e não aceitam marca.
 ///
 /// Erro acusado na hora: pôr capivara fora da solução custa uma lupa, a
 /// capivara não fica e a casa ganha a marca de vazia (fixa). Sem gotas, a
@@ -89,7 +89,7 @@ class Partida extends ChangeNotifier {
   final DateTime Function() _relogio;
   late final Logica _logica;
 
-  /// Casas que uma capivara em cada casa descarta (sem pedras/laranjas).
+  /// Casas que uma capivara em cada casa descarta (sem as laranjas).
   late final List<Set<int>> _alcance;
 
   /// Marca do jogador em cada casa.

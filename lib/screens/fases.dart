@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n/idioma.dart';
 import '../servicos.dart';
+import '../ui/desenhos.dart';
 import '../ui/tema.dart';
 import 'jogo.dart';
 
@@ -105,6 +106,7 @@ class _Ladrilho extends StatelessWidget {
   Widget build(BuildContext context) {
     final prog = Escopo.of(context).progresso;
     final recorde = prog.fases[fase];
+    final desafio = Escopo.of(context).fases.campanha[fase - 1].desafio;
     final liberada = prog.liberada(fase);
     final atual = liberada && recorde == null;
     final rotulo = recorde != null
@@ -119,9 +121,14 @@ class _Ladrilho extends StatelessWidget {
               : tr('Fase {fase}, bloqueada', {'fase': fase}));
     final cor = recorde != null
         ? Tema.creme
-        : (atual ? Tema.laranja : const Color(0xFFE3CDB6));
+        : atual
+        ? (desafio ? Tema.desafio : Tema.laranja)
+        : const Color(0xFFE3CDB6);
+    final corBorda = desafio
+        ? Tema.desafioEscuro
+        : (atual ? Tema.laranjaEscura : Tema.madeira);
     return Semantics(
-      label: rotulo,
+      label: desafio ? '$rotulo · ${tr('Desafio')}' : rotulo,
       button: true,
       excludeSemantics: true,
       onTap: () => _tocar(context, liberada),
@@ -131,35 +138,48 @@ class _Ladrilho extends StatelessWidget {
           decoration: BoxDecoration(
             color: cor,
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(
-              color: atual ? Tema.laranjaEscura : Tema.madeira,
-              width: 2.5,
-            ),
+            border: Border.all(color: corBorda, width: 2.5),
             boxShadow: [
               BoxShadow(
-                color: atual ? Tema.laranjaEscura : Tema.madeiraEscura,
+                color: atual || desafio ? corBorda : Tema.madeiraEscura,
                 offset: const Offset(0, 3),
               ),
             ],
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Stack(
+            clipBehavior: Clip.none,
+            alignment: Alignment.center,
             children: [
-              if (!liberada)
-                const Icon(Icons.lock_rounded, color: Tema.madeira, size: 26)
-              else
-                Text(
-                  '$fase',
-                  style: Tema.titulo(
-                    26,
-                    cor: atual ? Colors.white : Tema.tinta,
-                  ),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (!liberada)
+                    const Icon(
+                      Icons.lock_rounded,
+                      color: Tema.madeira,
+                      size: 26,
+                    )
+                  else
+                    Text(
+                      '$fase',
+                      style: Tema.titulo(
+                        26,
+                        cor: atual ? Colors.white : Tema.tinta,
+                      ),
+                    ),
+                  const SizedBox(height: 2),
+                  if (recorde != null)
+                    Estrelas(qtd: recorde.estrelas, tamanho: 16)
+                  else if (!liberada)
+                    Text('$fase', style: Tema.texto(12, cor: Tema.madeira)),
+                ],
+              ),
+              if (desafio)
+                const Positioned(
+                  top: -8,
+                  right: -6,
+                  child: SeloDesafio(comTexto: false, tamanho: 18),
                 ),
-              const SizedBox(height: 2),
-              if (recorde != null)
-                Estrelas(qtd: recorde.estrelas, tamanho: 16)
-              else if (!liberada)
-                Text('$fase', style: Tema.texto(12, cor: Tema.madeira)),
             ],
           ),
         ),

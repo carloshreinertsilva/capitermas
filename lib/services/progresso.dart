@@ -138,7 +138,7 @@ class Progresso extends ChangeNotifier {
   /// 'en' ou 'es'.
   String idioma = 'auto';
 
-  /// Cartões de explicação já vistos ('regras', 'pedra', 'laranja').
+  /// Cartões de explicação já vistos ('regras', 'laranja').
   final Set<String> tutoriais = {};
 
   // ---------- mais jogos (core/mais_jogos.dart) ----------

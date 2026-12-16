@@ -418,7 +418,7 @@ void main() {
   group('marcar automático do Clube', () {
     /// Libera as fases até [fase] e já mostra os tutoriais.
     void prepararAte(Servicos s, int fase) {
-      for (final t in ['regras', 'pedra', 'laranja']) {
+      for (final t in ['regras', 'laranja']) {
         s.progresso.marcarTutorial(t);
       }
       for (var f = 1; f < fase; f++) {

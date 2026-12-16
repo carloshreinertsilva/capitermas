@@ -15,9 +15,7 @@ String rotuloDaCasa(Partida partida, int c) {
   final p = partida.p;
   final base = 'casa L${p.linha(c) + 1} C${p.coluna(c) + 1}';
   final String estado;
-  if (p.pedras.contains(c)) {
-    estado = 'pedra';
-  } else if (p.laranjas.containsKey(c)) {
+  if (p.laranjas.containsKey(c)) {
     estado = 'laranja ${p.laranjas[c]}';
   } else {
     estado = switch (partida.marcas[c]) {
@@ -33,7 +31,7 @@ String rotuloDaCasa(Partida partida, int c) {
 /// Quanto tempo o balão "Não tem capi aqui!" fica na tela.
 const duracaoDoBalao = Duration(milliseconds: 1800);
 
-/// O tabuleiro: blocos coloridos (uma região por cor), capivaras, pedras e
+/// O tabuleiro: blocos coloridos (uma região por cor), capivaras e
 /// laranjas.
 /// Sempre quadrado e do maior tamanho que couber.
 class Tabuleiro extends StatefulWidget {
@@ -272,8 +270,6 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
             ),
           ),
         ),
-      if (p.pedras.contains(c))
-        const Positioned.fill(child: CustomPaint(painter: PedraPintor())),
       if (p.laranjas.containsKey(c))
         Positioned.fill(
           child: Padding(

@@ -31,11 +31,6 @@ const Map<String, String> enJogo = {
       'magnifier.\n\nTry it on the square above!',
   '1 toque': '1 tap',
   '2 toques': 'Double tap',
-  'Pedras no caminho': 'Rocks in the way',
-  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
-          'da linha, da coluna e da cor.':
-      'No capybara fits on a square with a rock. It still counts as part of '
-      'its row, column and color.',
   'Laranjas que contam': 'Counting oranges',
   'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
           'A laranja ocupa a casa: ali não cabe capivara.':
@@ -91,7 +86,6 @@ const Map<String, String> enJogo = {
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'One capybara per row, column and color, never touching.',
   'Capivaras {a} de {b}': 'Capybaras {a} of {b}',
-  'Capivaras: {a} / {b}': 'Capybaras: {a} / {b}',
   'Dica: {texto}': 'Hint: {texto}',
   'Aplicar': 'Apply',
   'Fechar dica': 'Close hint',
@@ -194,11 +188,6 @@ const Map<String, String> esJogo = {
       'lupa.\n\n¡Pruébalo en la casilla de arriba!',
   '1 toque': '1 toque',
   '2 toques': 'Doble toque',
-  'Pedras no caminho': 'Piedras en el camino',
-  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
-          'da linha, da coluna e da cor.':
-      'En una casilla con piedra no cabe una capibara. Igual cuenta como '
-      'parte de su fila, su columna y su color.',
   'Laranjas que contam': 'Naranjas que cuentan',
   'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
           'A laranja ocupa a casa: ali não cabe capivara.':
@@ -256,7 +245,6 @@ const Map<String, String> esJogo = {
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Una capibara por fila, columna y color, sin tocarse.',
   'Capivaras {a} de {b}': 'Capibaras {a} de {b}',
-  'Capivaras: {a} / {b}': 'Capibaras: {a} / {b}',
   'Dica: {texto}': 'Pista: {texto}',
   'Aplicar': 'Aplicar',
   'Fechar dica': 'Cerrar pista',

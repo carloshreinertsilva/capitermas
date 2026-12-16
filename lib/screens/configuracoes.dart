@@ -78,7 +78,6 @@ class TelaConfiguracoes extends StatelessWidget {
                               'Arraste o dedo para deixar folhinhas em várias casas.',
                             ),
                           ),
-                          (_marcador, tr('Pedra: ali não cabe capivara.')),
                           (
                             _marcador,
                             tr(
