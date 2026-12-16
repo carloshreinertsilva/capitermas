@@ -429,7 +429,7 @@ Cada compra (e cada assinatura) no App Store Connect pede uma "Captura de
 tela para a revisão" mostrando o item no app. Use
 `docs/loja/capturas/revisao/loja-en-US.png`: a tela da Loja em inglês,
 crua (sem moldura nem frase), em tamanho de iPhone 6,9" (1290 × 2796),
-com o Clube (mensal e anual), "No ads" e os pacotes de 5 e 20 dicas. Ela
+com o Clube (mensal e anual), "No ads" e os pacotes de 5 e 20 dicas e o de ajudas. Ela
 sai do build de teste, com a loja simulada: os preços são os de exemplo
 (em reais), não os da App Store. Para refazer:
 `python tool/gerar_capturas.py --revisao --playwright <pasta do Playwright>`

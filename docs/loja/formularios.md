@@ -169,7 +169,7 @@ cada envio.
 ```text
 CapiFind! is a logic puzzle game (deduction on a board). No account or login is needed and no sample files are required.
 
-IN-APP PURCHASES (5 products, all in the Shop)
+IN-APP PURCHASES (6 products, all in the Shop)
 From the main menu, tap "Shop" (one tap). The Shop screen shows, from top to bottom:
 1. "Restore purchases" button, right below the top bar (visible without scrolling). It also exists in Main menu > "Settings".
 2. CapiFind Club (auto-renewable subscriptions, same subscription group):
@@ -177,12 +177,12 @@ From the main menu, tap "Shop" (one tap). The Shop screen shows, from top to bot
    - clube_anual: "CapiFind Club · yearly" (1 year)
    Below the two plans: price per period, auto-renewal and cancellation terms, and links to the Terms of Use, the Privacy Policy and "Manage subscription".
 3. sem_anuncios: "No ads" (non-consumable).
-4. Under "Hints": dicas_5 "5 hints" and dicas_20 "20 hints" (consumables).
+4. Under "Hints and helpers": dicas_5 "5 hints", dicas_20 "20 hints" and ajudas_5 "Helper pack" (5 each of Find capy, Leaves and Undo miss), all consumables.
 Every product always has an active button. If the App Store has not returned the products yet, the screen shows "Connecting to the store..." (up to 20 seconds) and then "The store didn't answer" with a "Try again" button; tapping any product asks the App Store again.
-The Club gives: no ads, unlimited hints, auto-mark (when a capybara is placed, the squares it rules out get a leaf automatically) and every past Daily Puzzle.
+The Club gives: no ads, unlimited hints and helpers, auto-mark (when a capybara is placed, the squares it rules out get a leaf automatically) and every past Daily Puzzle.
 
 ADS AND TRACKING
-Ads come from Google AdMob. Interstitials appear only between levels, never before level 6 nor in the first 5 minutes of a session. Rewarded videos appear only when the player asks for one (a hint, +1 magnifier, or auto-mark for one level).
+Ads come from Google AdMob. Interstitials appear only between levels, never before level 6 nor in the first 5 minutes of a session. Rewarded videos appear only when the player asks for one (a hint, a helper, +1 magnifier, or auto-mark for one level).
 The app does not call App Tracking Transparency by itself: on the first launch, Google's User Messaging Platform (AdMob SDK) shows the consent form where the law requires it and, on iOS, its explanation message followed by the system App Tracking Transparency prompt. The player may decline both; the game works the same.
 Because the app is not published yet, AdMob may not serve ads to it during review. In that case "No video available right now" appears when a rewarded video is requested, and no interstitial is shown. This is expected; the rest of the game works normally.
 

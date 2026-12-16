@@ -206,7 +206,7 @@ class _TelaLojaState extends State<TelaLoja> {
                         ),
                         Text(
                           tr(
-                            'Sem anúncios · dicas ilimitadas · '
+                            'Sem anúncios · dicas e ajudas ilimitadas · '
                             'marcar automático · '
                             'todas as fases do dia anteriores',
                           ),
@@ -283,7 +283,7 @@ class _TelaLojaState extends State<TelaLoja> {
             aoComprar: _comprando == null ? () => _comprar(p) : null,
           ),
         const SizedBox(height: 8),
-        Text(tr('Dicas'), style: Tema.titulo(22)),
+        Text(tr('Dicas e ajudas'), style: Tema.titulo(22)),
         const SizedBox(height: 8),
         for (final p in dicas)
           _ItemDaLoja(
@@ -291,7 +291,9 @@ class _TelaLojaState extends State<TelaLoja> {
             preco: loja.preco(p),
             comprado: false,
             comprando: _comprando == p.id,
-            icone: Icons.lightbulb_rounded,
+            icone: p.ajudas > 0
+                ? Icons.card_giftcard_rounded
+                : Icons.lightbulb_rounded,
             aoComprar: _comprando == null ? () => _comprar(p) : null,
           ),
       ],

@@ -201,7 +201,7 @@ void main() {
     await tester.pump();
   }
 
-  /// Os 5 produtos, cada um com botão ativo, os links da assinatura e o
+  /// Os 6 produtos, cada um com botão ativo, os links da assinatura e o
   /// "Restore purchases" sem rolar.
   Future<void> conferirLoja(WidgetTester tester, Size tela) async {
     await topo(tester);
@@ -216,6 +216,7 @@ void main() {
       'Buy No ads',
       'Buy 5 hints',
       'Buy 20 hints',
+      'Buy Helper pack',
     ]) {
       final f = _botaoQueComeca(inicio);
       await rolarAte(tester, f);

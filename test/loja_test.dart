@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:capi_termas/core/ajudas.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:capi_termas/services/anuncios.dart';
 import 'package:capi_termas/services/loja.dart';
@@ -217,6 +218,20 @@ void main() {
     loja.aoComprar = (id) => _compra(id, id: 'GPA.21');
     expect(await l.comprar('dicas_5'), ResultadoCompra.ok);
     expect(progresso.dicas, Progresso.dicasIniciais + 25);
+  });
+
+  test('pacote de ajudas: 5 de cada, uma vez por compra', () async {
+    final l = await abrir();
+    loja.aoComprar = (id) => _compra(id, id: 'GPA.30');
+    expect(await l.comprar('ajudas_5'), ResultadoCompra.ok);
+    // A mesma compra avisada outra vez não soma.
+    loja.fluxo.add([_compra('ajudas_5', id: 'GPA.30')]);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    for (final a in Ajuda.values) {
+      expect(progresso.ajudas[a], a.inicial + 5);
+    }
+    expect(progresso.dicas, Progresso.dicasIniciais);
+    expect(adicao.consumidas, isNotEmpty);
   });
 
   test('no iPhone o consumível é concluído (o StoreKit consome)', () async {

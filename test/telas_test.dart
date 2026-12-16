@@ -166,6 +166,11 @@ void main() {
     expect(find.bySemanticsLabel(RegExp('^casa .* capivara')), findsOneWidget);
     // Sem estoque: vídeo.
     await tocar(tester, 'Achar capi, 0 em estoque');
+    // "Ir à loja" abre a loja com o pacote; voltar não gasta nada.
+    await tocar(tester, 'Ir à loja');
+    expect(find.text('Dicas e ajudas', skipOffstage: false), findsOneWidget);
+    await tocar(tester, 'Voltar');
+    await tocar(tester, 'Achar capi, 0 em estoque');
     await tocar(tester, 'Ver anúncio e usar');
     for (var i = 0; i < 35; i++) {
       await tester.pump(const Duration(milliseconds: 100));
@@ -579,7 +584,7 @@ void main() {
       expect(find.text('Clube CapiFind'), findsOneWidget);
       expect(
         find.text(
-          'Sem anúncios · dicas ilimitadas · marcar automático · '
+          'Sem anúncios · dicas e ajudas ilimitadas · marcar automático · '
           'todas as fases do dia anteriores',
         ),
         findsOneWidget,
