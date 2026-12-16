@@ -6,6 +6,7 @@ import '../l10n/idioma.dart';
 import '../servicos.dart';
 import '../ui/desenhos.dart';
 import '../ui/tema.dart';
+import 'album.dart';
 import 'configuracoes.dart';
 import 'diaria.dart';
 import 'fases.dart';
@@ -64,6 +65,12 @@ class _TelaInicioState extends State<TelaInicio>
                             valor: prog.clube ? '∞' : '${prog.dicas}',
                           ),
                           const Spacer(),
+                          BotaoRedondo(
+                            rotulo: tr('Álbum de capis'),
+                            icone: Icons.photo_album_rounded,
+                            aoTocar: () => abrirAlbum(context),
+                          ),
+                          const SizedBox(width: 8),
                           // Discreto, ao lado da engrenagem: não disputa
                           // com o Jogar.
                           BotaoRedondo(

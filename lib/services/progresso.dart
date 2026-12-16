@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/ajudas.dart';
+import '../core/album.dart';
 import '../core/calendario.dart';
 import '../core/mais_jogos.dart';
 import 'estatisticas.dart';
@@ -29,6 +30,7 @@ class ResultadoDaVitoria {
     this.dicas = 0,
     this.sequencia = 0,
     this.premio,
+    this.novaCapi,
   });
   final int estrelas;
 
@@ -43,6 +45,9 @@ class ResultadoDaVitoria {
 
   /// Ajuda ganha por vencer um Desafio pela primeira vez.
   final Ajuda? premio;
+
+  /// Capi do álbum revelada agora, na primeira vitória do Desafio.
+  final CapiDoAlbum? novaCapi;
 }
 
 /// Estrelas por erros e dicas somados: 3 sem nenhum, 2 com um só, 1 com mais.
@@ -274,6 +279,11 @@ class Progresso extends ChangeNotifier {
 
   bool liberada(int fase) => fase <= faseAtual;
 
+  /// Álbum: a capi é achada ao vencer o Desafio dela.
+  bool achouCapi(CapiDoAlbum capi) => fases.containsKey(capi.fase);
+
+  int get capisAchadas => album.where(achouCapi).length;
+
   /// Maior número de fase concluída (0 se nenhuma).
   int get maiorFaseConcluida => fases.keys.fold(0, (a, b) => a > b ? a : b);
 
@@ -299,6 +309,7 @@ class Progresso extends ChangeNotifier {
     return ResultadoDaVitoria(
       estrelas: estrelas,
       premio: premio,
+      novaCapi: desafio && antes == null ? capiDaFase(fase) : null,
       melhorTempo: Duration(milliseconds: novo.tempoMs),
       novoRecorde: novoRecorde && antes != null,
       erros: erros,
