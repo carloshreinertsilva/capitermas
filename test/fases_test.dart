@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:capi_termas/core/calendario.dart';
+import 'package:capi_termas/core/generator.dart';
 import 'package:capi_termas/core/solver.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,25 @@ void main() {
       expect(sols, hasLength(1), reason: '${p.id}: solução não é única');
       expect(sols.first, p.solucao, reason: '${p.id}: solução diferente');
       expect(Logica(p).avaliar(), isNotNull, reason: '${p.id}: exige chute');
+    }
+  });
+
+  test('ritmo: cada onda de cinco fases termina num desafio', () {
+    int esforco(int f) =>
+        esforcoLogico(Logica(fases.campanha[f - 1]).avaliar()!.passos);
+    for (var f = 1; f <= 60; f++) {
+      expect(
+        fases.campanha[f - 1].desafio,
+        f % 5 == 0,
+        reason: 'fase $f: desafio fora do lugar',
+      );
+    }
+    for (var d = 5; d <= 60; d += 5) {
+      for (var f = d - 4; f < d; f++) {
+        expect(esforco(f), lessThan(esforco(d)), reason: 'fase $f x $d');
+      }
+      // Depois do desafio vem um respiro.
+      if (d < 60) expect(esforco(d + 1), lessThan(esforco(d) ~/ 2));
     }
   });
 

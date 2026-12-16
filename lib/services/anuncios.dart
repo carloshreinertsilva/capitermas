@@ -10,8 +10,8 @@ import 'estatisticas.dart';
 /// parâmetro, então dá para testar sem relógio de verdade.
 ///
 /// * Sem banner, e nada durante a partida por iniciativa do jogo.
-/// * O premiado, que o próprio jogador pede (dica, lupa, liberar o
-///   "marcar automático" na fase), pode aparecer durante a partida.
+/// * O premiado, que o próprio jogador pede (dica, lupa, ajudas,
+///   liberar o "marcar automático" na fase), pode aparecer durante a partida.
 /// * Intersticial só entre fases, nunca antes da fase 6 concluída.
 /// * Nada nos primeiros 5 minutos da sessão.
 /// * Pelo menos 6 minutos entre anúncios de tela cheia (o premiado,

@@ -79,7 +79,6 @@ Future<void> _abrirVitoria(WidgetTester tester, Servicos s, int fase) async {
         jogo: Jogo.fase(s.fases.campanha[fase - 1], fase),
         resultado: const ResultadoDaVitoria(
           estrelas: 3,
-          laranjasGanhas: 30,
           melhorTempo: Duration(seconds: 30),
           novoRecorde: false,
         ),

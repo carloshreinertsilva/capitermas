@@ -245,7 +245,7 @@ class Folhinhas extends StatelessWidget {
                         Tema.folha,
                         t.clamp(0, 1),
                       )!,
-                      escala: 2.2,
+                      escala: 1.6,
                     ),
                   ),
                 ),

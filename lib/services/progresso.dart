@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/ajudas.dart';
 import '../core/calendario.dart';
 import '../core/mais_jogos.dart';
 import 'estatisticas.dart';
@@ -22,24 +23,26 @@ class Recorde {
 class ResultadoDaVitoria {
   const ResultadoDaVitoria({
     required this.estrelas,
-    required this.laranjasGanhas,
     required this.melhorTempo,
     required this.novoRecorde,
     this.erros = 0,
     this.dicas = 0,
     this.sequencia = 0,
+    this.premio,
   });
   final int estrelas;
 
   /// Erros e dicas usadas na partida vencida.
   final int erros;
   final int dicas;
-  final int laranjasGanhas;
   final Duration melhorTempo;
   final bool novoRecorde;
 
   /// Dias seguidos (só na fase do dia).
   final int sequencia;
+
+  /// Ajuda ganha por vencer um Desafio pela primeira vez.
+  final Ajuda? premio;
 }
 
 /// Estrelas por erros e dicas somados: 3 sem nenhum, 2 com um só, 1 com mais.
@@ -60,8 +63,8 @@ class Progresso extends ChangeNotifier {
 
   static const _kFases = 'fases';
   static const _kDiarias = 'diarias';
-  static const _kLaranjas = 'laranjas';
   static const _kDicas = 'dicas';
+  static const _kAjuda = 'ajuda_';
   static const _kAuto = 'marcar_automatico';
   static const _kSom = 'som';
   static const _kMusica = 'musica';
@@ -81,9 +84,6 @@ class Progresso extends ChangeNotifier {
 
   /// Dicas com que o jogador começa.
   static const dicasIniciais = 3;
-
-  /// Laranjas por estrela conquistada pela primeira vez.
-  static const laranjasPorEstrela = 10;
 
   static Future<Progresso> carregar({
     int totalDeFases = 60,
@@ -105,8 +105,10 @@ class Progresso extends ChangeNotifier {
   /// Dias da fase do dia já concluídos ("2026-12-08") e o resultado.
   final Map<String, Recorde> diarias = {};
 
-  int laranjas = 0;
   int dicas = dicasIniciais;
+
+  /// Estoque de cada ajuda (core/ajudas.dart).
+  final Map<Ajuda, int> ajudas = {for (final a in Ajuda.values) a: a.inicial};
   bool marcarAutomatico = false;
 
   /// Efeitos sonoros (Configurações → Som).
@@ -138,7 +140,7 @@ class Progresso extends ChangeNotifier {
   /// 'en' ou 'es'.
   String idioma = 'auto';
 
-  /// Cartões de explicação já vistos ('regras', 'pedra', 'laranja').
+  /// Cartões de explicação já vistos ('regras', 'ajuda_capi').
   final Set<String> tutoriais = {};
 
   // ---------- mais jogos (core/mais_jogos.dart) ----------
@@ -175,8 +177,10 @@ class Progresso extends ChangeNotifier {
         diarias[k] = Recorde.fromJson(v as Map<String, dynamic>);
       });
     }
-    laranjas = _prefs.getInt(_kLaranjas) ?? 0;
     dicas = _prefs.getInt(_kDicas) ?? dicasIniciais;
+    for (final a in Ajuda.values) {
+      ajudas[a] = _prefs.getInt('$_kAjuda${a.name}') ?? a.inicial;
+    }
     marcarAutomatico = _prefs.getBool(_kAuto) ?? false;
     som = _prefs.getBool(_kSom) ?? true;
     musica = _prefs.getBool(_kMusica) ?? true;
@@ -225,8 +229,9 @@ class Progresso extends ChangeNotifier {
         jsonEncode({for (final e in fases.entries) '${e.key}': e.value}),
       ),
       _prefs.setString(_kDiarias, jsonEncode(diarias)),
-      _prefs.setInt(_kLaranjas, laranjas),
       _prefs.setInt(_kDicas, dicas),
+      for (final e in ajudas.entries)
+        _prefs.setInt('$_kAjuda${e.key.name}', e.value),
       _prefs.setBool(_kAuto, marcarAutomatico),
       _prefs.setBool(_kSom, som),
       _prefs.setBool(_kMusica, musica),
@@ -277,23 +282,23 @@ class Progresso extends ChangeNotifier {
     Duration tempo,
     int dicasUsadas, {
     int erros = 0,
+    bool desafio = false,
   }) {
     final estrelas = estrelasPor(erros: erros, dicas: dicasUsadas);
     final antes = fases[fase];
-    // Laranjas: 10 por estrela conquistada pela primeira vez nesta fase.
-    final ganhas =
-        (estrelas - (antes?.estrelas ?? 0)).clamp(0, 3) * laranjasPorEstrela;
+    // O prêmio do Desafio sai uma vez só, na primeira vitória.
+    final premio = desafio && antes == null ? premioDoDesafio(fase) : null;
     final novoRecorde = antes == null || tempo.inMilliseconds < antes.tempoMs;
     final novo = Recorde(
       tempoMs: novoRecorde ? tempo.inMilliseconds : antes.tempoMs,
       estrelas: estrelas > (antes?.estrelas ?? 0) ? estrelas : antes!.estrelas,
     );
     fases[fase] = novo;
-    laranjas += ganhas;
+    if (premio != null) ajudas[premio] = ajudas[premio]! + 1;
     _mudou();
     return ResultadoDaVitoria(
       estrelas: estrelas,
-      laranjasGanhas: ganhas,
+      premio: premio,
       melhorTempo: Duration(milliseconds: novo.tempoMs),
       novoRecorde: novoRecorde && antes != null,
       erros: erros,
@@ -317,19 +322,15 @@ class Progresso extends ChangeNotifier {
     final chave = chaveDoDia(dia);
     final estrelas = estrelasPor(erros: erros, dicas: dicasUsadas);
     final antes = diarias[chave];
-    final ganhas =
-        (estrelas - (antes?.estrelas ?? 0)).clamp(0, 3) * laranjasPorEstrela;
     final novoRecorde = antes == null || tempo.inMilliseconds < antes.tempoMs;
     final novo = Recorde(
       tempoMs: novoRecorde ? tempo.inMilliseconds : antes.tempoMs,
       estrelas: estrelas > (antes?.estrelas ?? 0) ? estrelas : antes!.estrelas,
     );
     diarias[chave] = novo;
-    laranjas += ganhas;
     _mudou();
     return ResultadoDaVitoria(
       estrelas: estrelas,
-      laranjasGanhas: ganhas,
       melhorTempo: Duration(milliseconds: novo.tempoMs),
       novoRecorde: novoRecorde && antes != null,
       erros: erros,
@@ -338,7 +339,7 @@ class Progresso extends ChangeNotifier {
     );
   }
 
-  // ---------- dicas e moedas ----------
+  // ---------- dicas e ajudas ----------
 
   /// Membro do clube tem dica ilimitada.
   bool get temDica => clube || dicas > 0;
@@ -352,6 +353,18 @@ class Progresso extends ChangeNotifier {
 
   void ganharDicas(int qtd) {
     dicas += qtd;
+    _mudou();
+  }
+
+  /// Gasta uma ajuda do estoque (o clube usa sem gastar).
+  void gastarAjuda(Ajuda a) {
+    if (clube || ajudas[a]! <= 0) return;
+    ajudas[a] = ajudas[a]! - 1;
+    _mudou();
+  }
+
+  void ganharAjuda(Ajuda a) {
+    ajudas[a] = ajudas[a]! + 1;
     _mudou();
   }
 

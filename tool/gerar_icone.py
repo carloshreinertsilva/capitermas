@@ -36,7 +36,7 @@ CAPI = RAIZ / 'assets' / 'capi' / 'filhote.webp'
 LARANJA = (238, 123, 48)
 MADEIRA_ESCURA = (110, 64, 41)
 FOLHA = (67, 110, 46)
-# Tema.piscinas (as cores dos blocos), na mesma ordem.
+# Cores da arte (as do tabuleiro até a 0.3).
 BLOCOS = [
     (159, 211, 242),  # azul
     (255, 217, 142),  # amarela

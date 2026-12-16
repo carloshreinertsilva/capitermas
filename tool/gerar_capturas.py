@@ -72,7 +72,7 @@ TINTA = (74, 44, 29)
 MADEIRA = (154, 98, 64)
 MADEIRA_ESCURA = (110, 64, 41)
 FOLHA = (94, 158, 60)
-# Tema.piscinas (as cores dos blocos).
+# Cores da arte (as do tabuleiro até a 0.3).
 BLOCOS = [
     (159, 211, 242),
     (255, 217, 142),

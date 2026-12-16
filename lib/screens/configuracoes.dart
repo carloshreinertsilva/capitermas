@@ -78,13 +78,6 @@ class TelaConfiguracoes extends StatelessWidget {
                               'Arraste o dedo para deixar folhinhas em várias casas.',
                             ),
                           ),
-                          (_marcador, tr('Pedra: ali não cabe capivara.')),
-                          (
-                            _marcador,
-                            tr(
-                              'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja ocupa a casa.',
-                            ),
-                          ),
                           (
                             _marcador,
                             tr(

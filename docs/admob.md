@@ -108,7 +108,7 @@ anúncios ficam limitados.
   à entrega.
 - Exceção ao "nada na partida": o **premiado pedido pelo jogador** pode
   aparecer durante a partida. É o mesmo bloco premiado para tudo (dica,
-  lupa e liberar o "marcar automático" na fase, para quem não é do Clube;
+  lupa, as ajudas de `lib/core/ajudas.dart` e liberar o "marcar automático" na fase, para quem não é do Clube;
   regra em `lib/core/automatico.dart`); o prêmio é decidido pelo app.
 - `lib/services/admob_sdk.dart`: a entrega pelo SDK (consentimento,
   pré-carregamento de um premiado e um intersticial, validade de 55 min).

@@ -12,7 +12,7 @@ import 'services/progresso.dart';
 
 /// Versão do jogo mostrada nas configurações (a mesma do `pubspec.yaml`;
 /// um teste confere).
-const versaoDoJogo = '0.3.2';
+const versaoDoJogo = '0.4.0';
 
 /// As fases do jogo, lidas de `assets/fases.json`.
 class Fases {
@@ -87,10 +87,9 @@ class Bloco {
 }
 
 const blocos = <Bloco>[
-  Bloco('Quintal', 'Grade 5×5', 1, 6),
-  Bloco('Jardim', 'Grade 6×6', 7, 14),
-  Bloco('Pedras no caminho', 'Aparecem as pedras', 15, 26),
-  Bloco('Pomar', 'Aparecem as laranjas', 27, 36),
-  Bloco('Bosque', 'Grade 8×8', 37, 48),
-  Bloco('Labirinto', 'Grade 9×9', 49, 60),
+  Bloco('Quintal', 'Para aquecer', 1, 10),
+  Bloco('Jardim', 'Grades até 8×8', 11, 20),
+  Bloco('Pomar', 'Grades até 9×9', 21, 30),
+  Bloco('Bosque', 'Grades até 10×10', 31, 45),
+  Bloco('Labirinto', 'Para quem já é craque', 46, 60),
 ];

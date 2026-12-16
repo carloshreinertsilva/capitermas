@@ -14,18 +14,11 @@ import 'tema.dart';
 String rotuloDaCasa(Partida partida, int c) {
   final p = partida.p;
   final base = 'casa L${p.linha(c) + 1} C${p.coluna(c) + 1}';
-  final String estado;
-  if (p.pedras.contains(c)) {
-    estado = 'pedra';
-  } else if (p.laranjas.containsKey(c)) {
-    estado = 'laranja ${p.laranjas[c]}';
-  } else {
-    estado = switch (partida.marcas[c]) {
-      capivara => 'capivara',
-      vazia => 'vazia',
-      _ => 'livre',
-    };
-  }
+  final estado = switch (partida.marcas[c]) {
+    capivara => 'capivara',
+    vazia => 'vazia',
+    _ => 'livre',
+  };
   final conflito = partida.conflitos.contains(c) ? ' conflito' : '';
   return '$base $estado$conflito';
 }
@@ -33,8 +26,7 @@ String rotuloDaCasa(Partida partida, int c) {
 /// Quanto tempo o balão "Não tem capi aqui!" fica na tela.
 const duracaoDoBalao = Duration(milliseconds: 1800);
 
-/// O tabuleiro: blocos coloridos (uma região por cor), capivaras, pedras e
-/// laranjas.
+/// O tabuleiro: blocos coloridos (uma região por cor) e capivaras.
 /// Sempre quadrado e do maior tamanho que couber.
 class Tabuleiro extends StatefulWidget {
   const Tabuleiro({super.key, required this.partida, this.dica});
@@ -126,68 +118,78 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, cons) {
-        final lado = min(cons.maxWidth, cons.maxHeight);
-        final moldura = max(6.0, lado * .028);
+        // Em cima do tabuleiro, a aba com as cores que faltam.
+        const aba = 34.0;
+        final lado = min(cons.maxWidth, cons.maxHeight - aba);
+        final moldura = max(5.0, lado * .018);
         final interior = lado - moldura * 2;
         final casa = interior / p.n;
+        const sombra = BoxShadow(
+          color: Color(0x2E6E4029),
+          offset: Offset(0, 4),
+          blurRadius: 12,
+        );
         return Center(
-          child: Container(
-            width: lado,
-            height: lado,
-            padding: EdgeInsets.all(moldura),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(moldura * 2.2),
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Tema.madeiraClara, Tema.madeira, Tema.madeiraEscura],
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x55000000),
-                  offset: Offset(0, 6),
-                  blurRadius: 10,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                height: aba,
+                constraints: BoxConstraints(maxWidth: lado - 24),
+                padding: const EdgeInsets.fromLTRB(10, 5, 10, 1),
+                decoration: const BoxDecoration(
+                  color: Tema.creme,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
                 ),
-              ],
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(moldura * .8),
-              child: ListenableBuilder(
-                listenable: widget.partida,
-                builder: (context, _) => GestureDetector(
-                  dragStartBehavior: DragStartBehavior.down,
-                  onPanStart: (d) {
-                    widget.partida.comecarArrasto();
-                    _ultimaPos = d.localPosition;
-                    final c = _casaEm(d.localPosition, casa);
-                    if (c != null) widget.partida.pintarVazia(c);
-                  },
-                  onPanUpdate: (d) => _pintarAte(d.localPosition, casa),
-                  onPanEnd: (_) => _ultimaPos = null,
-                  child: Stack(
-                    children: [
-                      Positioned.fill(
-                        child: CustomPaint(painter: _BlocosPintor(p)),
+                child: ListenableBuilder(
+                  listenable: widget.partida,
+                  builder: (_, _) => CoresAchadas(partida: widget.partida),
+                ),
+              ),
+              Container(
+                width: lado,
+                height: lado,
+                padding: EdgeInsets.all(moldura),
+                decoration: BoxDecoration(
+                  color: Tema.creme,
+                  borderRadius: BorderRadius.circular(moldura * 2.4),
+                  boxShadow: const [sombra],
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(moldura * .8),
+                  child: ListenableBuilder(
+                    listenable: widget.partida,
+                    builder: (context, _) => GestureDetector(
+                      dragStartBehavior: DragStartBehavior.down,
+                      onPanStart: (d) {
+                        widget.partida.comecarArrasto();
+                        _ultimaPos = d.localPosition;
+                        final c = _casaEm(d.localPosition, casa);
+                        if (c != null) widget.partida.pintarVazia(c);
+                      },
+                      onPanUpdate: (d) => _pintarAte(d.localPosition, casa),
+                      onPanEnd: (_) => _ultimaPos = null,
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: CustomPaint(painter: _BlocosPintor(p)),
+                          ),
+                          for (var c = 0; c < p.casas; c++)
+                            Positioned(
+                              left: p.coluna(c) * casa,
+                              top: p.linha(c) * casa,
+                              width: casa,
+                              height: casa,
+                              child: _casa(c, casa),
+                            ),
+                          Positioned.fill(child: _balaoDeErro(casa)),
+                        ],
                       ),
-                      for (var c = 0; c < p.casas; c++)
-                        Positioned(
-                          left: p.coluna(c) * casa,
-                          top: p.linha(c) * casa,
-                          width: casa,
-                          height: casa,
-                          child: _casa(c, casa),
-                        ),
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: CustomPaint(painter: _BordasPintor(p)),
-                        ),
-                      ),
-                      Positioned.fill(child: _balaoDeErro(casa)),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         );
       },
@@ -253,7 +255,6 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     final partida = widget.partida;
     final dica = widget.dica;
     final marca = partida.marcas[c];
-    final bloqueada = p.bloqueada(c);
     final conflito = partida.conflitos.contains(c);
     final destaque = dica?.destaque.contains(c) ?? false;
     final previaCapi = dica?.colocar.contains(c) ?? false;
@@ -272,16 +273,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
             ),
           ),
         ),
-      if (p.pedras.contains(c))
-        const Positioned.fill(child: CustomPaint(painter: PedraPintor())),
-      if (p.laranjas.containsKey(c))
-        Positioned.fill(
-          child: Padding(
-            padding: EdgeInsets.all(lado * .04),
-            child: LaranjaDesenho(numero: p.laranjas[c]!, conflito: conflito),
-          ),
-        ),
-      if (!bloqueada && marca == vazia)
+      if (marca == vazia)
         Positioned.fill(
           child: _FolhinhaNaCasa(
             key: ValueKey('folha$c'),
@@ -290,7 +282,7 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
                 : corDaFolhinha,
           ),
         ),
-      if (!bloqueada && marca == capivara)
+      if (marca == capivara)
         Positioned.fill(
           child: _CapivaraNaCasa(key: ValueKey('capi$c'), lado: lado),
         ),
@@ -391,13 +383,13 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     return Semantics(
       container: true,
       label: rotuloDaCasa(partida, c),
-      button: !bloqueada,
-      onTap: bloqueada ? null : () => partida.tocar(c),
-      onLongPress: bloqueada ? null : () => partida.porCapivara(c),
+      button: true,
+      onTap: () => partida.tocar(c),
+      onLongPress: () => partida.porCapivara(c),
       excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: bloqueada ? null : () => partida.tocar(c),
+        onTap: () => partida.tocar(c),
         child: conteudo,
       ),
     );
@@ -477,84 +469,17 @@ class _FolhinhaNaCasa extends StatelessWidget {
   }
 }
 
-/// Blocos: cada casa pintada com a cor da sua região, num degradê suave.
+/// Blocos: cada casa é um quadradinho arredondado da cor da sua região.
 class _BlocosPintor extends CustomPainter {
   _BlocosPintor(this.p);
   final Puzzle p;
 
   @override
-  void paint(Canvas canvas, Size s) {
-    final casa = s.width / p.n;
-    for (var c = 0; c < p.casas; c++) {
-      final r = Rect.fromLTWH(
-        p.coluna(c) * casa,
-        p.linha(c) * casa,
-        casa + .5,
-        casa + .5,
-      );
-      final cor = Tema.piscinas[p.regioes[c] % Tema.piscinas.length];
-      canvas.drawRect(
-        r,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color.lerp(cor, Colors.white, .18)!, cor],
-          ).createShader(r),
-      );
-    }
-  }
+  void paint(Canvas canvas, Size s) =>
+      pintarBlocos(canvas, s, colunas: p.n, regioes: p.regioes);
 
   @override
   bool shouldRepaint(covariant _BlocosPintor old) => old.p != p;
-}
-
-/// Linhas finas dentro da mesma cor e bordas grossas entre cores.
-class _BordasPintor extends CustomPainter {
-  _BordasPintor(this.p);
-  final Puzzle p;
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final n = p.n;
-    final casa = s.width / n;
-    final fina = Paint()
-      ..color = Colors.white.withValues(alpha: .55)
-      ..strokeWidth = 1;
-    final grossa = Paint()
-      ..color = Tema.madeiraEscura
-      ..strokeWidth = max(3.0, casa * .075)
-      ..strokeCap = StrokeCap.round;
-    final finas = <List<Offset>>[], grossas = <List<Offset>>[];
-    for (var r = 0; r < n; r++) {
-      for (var k = 0; k < n; k++) {
-        final c = r * n + k;
-        if (k < n - 1) {
-          final seg = [
-            Offset((k + 1) * casa, r * casa),
-            Offset((k + 1) * casa, (r + 1) * casa),
-          ];
-          (p.regioes[c] == p.regioes[c + 1] ? finas : grossas).add(seg);
-        }
-        if (r < n - 1) {
-          final seg = [
-            Offset(k * casa, (r + 1) * casa),
-            Offset((k + 1) * casa, (r + 1) * casa),
-          ];
-          (p.regioes[c] == p.regioes[c + n] ? finas : grossas).add(seg);
-        }
-      }
-    }
-    for (final s in finas) {
-      canvas.drawLine(s[0], s[1], fina);
-    }
-    for (final s in grossas) {
-      canvas.drawLine(s[0], s[1], grossa);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _BordasPintor old) => old.p != p;
 }
 
 /// O balãozinho do erro: "Não tem capi aqui!".

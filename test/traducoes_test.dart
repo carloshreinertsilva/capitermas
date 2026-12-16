@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:capi_termas/core/ajudas.dart';
 import 'package:capi_termas/core/mais_jogos.dart';
 import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
@@ -190,6 +191,7 @@ void main() {
       'rosa',
       'verde',
       'bege',
+      'magenta',
       'Tempo',
       'Labirinto',
       'Tempo {t}',
@@ -241,7 +243,7 @@ void main() {
     expect(dataNoIdioma(DateTime(2026, 12, 8)), '08.12.2026');
     expect(diaDaSemana(DateTime.monday), 'Montag');
     Lingua.atual.value = Idioma.it;
-    expect(trN(3, '{n} laranja', '{n} laranjas'), '3 arance');
+    expect(trN(3, '{n} estrela', '{n} estrelas'), '3 stelle');
     expect(dataNoIdioma(DateTime(2026, 12, 8)), '08/12/2026');
     expect(diaDaSemana(DateTime.monday), 'lunedì');
   });
@@ -418,7 +420,6 @@ void main() {
           await tocar(tester, find.text(t('Jogar a de hoje')));
           expect(find.text(t('Cadê as capivaras?')), findsOneWidget);
           conferir();
-          // A fase de hoje pode ter pedras e laranjas: um cartão para cada.
           while (find.text(t('Entendi!')).evaluate().isNotEmpty) {
             conferir();
             await tocar(tester, find.text(t('Entendi!')));
@@ -453,6 +454,27 @@ void main() {
           expect(find.text(t('Acabaram as dicas')), findsOneWidget);
           conferir();
           await tocar(tester, t('Agora não'));
+
+          // Ajudas: o cartão com estoque e o sem estoque cabem na tela.
+          for (final a in [Ajuda.capi, Ajuda.folhas]) {
+            for (final n in [a.inicial, 0]) {
+              s.progresso.ajudas[a] = n;
+              s.progresso.gastarDica(); // redesenha a barra
+              await tester.pump(const Duration(seconds: 1));
+              await tocar(
+                tester,
+                t('{ajuda}, {n} em estoque', {'ajuda': t(a.nome), 'n': n}),
+              );
+              expect(
+                find.bySemanticsLabel(
+                  t(n > 0 ? 'Usar agora' : 'Ver anúncio e usar'),
+                ),
+                findsOneWidget,
+              );
+              conferir();
+              await tocar(tester, t('Agora não'));
+            }
+          }
 
           // Três erros: a água esfria.
           for (final c in ['C1', 'C2', 'C4']) {
@@ -492,9 +514,7 @@ void main() {
       tester,
     ) async {
       final s = await montar(tester, const Size(360, 640));
-      for (final t in ['regras', 'pedra', 'laranja']) {
-        s.progresso.marcarTutorial(t);
-      }
+      s.progresso.marcarTutorial('regras');
       for (var f = 1; f < 6; f++) {
         s.progresso.registrarFase(f, const Duration(seconds: 30), 0, erros: 0);
       }
@@ -541,7 +561,7 @@ void main() {
             jogo: Jogo.fase(s.fases.campanha[5], 6),
             resultado: const ResultadoDaVitoria(
               estrelas: 3,
-              laranjasGanhas: 30,
+              premio: Ajuda.capi,
               melhorTempo: Duration(seconds: 30),
               novoRecorde: false,
             ),

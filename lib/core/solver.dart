@@ -6,19 +6,6 @@ List<List<int>> resolverTudo(Puzzle p, {int limite = 2}) {
   final n = p.n;
   final out = <List<int>>[];
   final cols = List<int>.filled(n, -1);
-  final contagem = <int, int>{for (final c in p.laranjas.keys) c: 0};
-  // Laranjas cuja vizinhança termina na linha r (dá para conferir ali).
-  final fecham = List.generate(n, (_) => <int>[]);
-  for (final c in p.laranjas.keys) {
-    final ultima = p.linha(c) + 1 >= n ? n - 1 : p.linha(c) + 1;
-    fecham[ultima].add(c);
-  }
-  final laranjasPerto = <int, List<int>>{};
-  List<int> perto(int c) => laranjasPerto.putIfAbsent(
-    c,
-    () => p.vizinhas(c).where(p.laranjas.containsKey).toList(),
-  );
-
   void rec(int r, int usadasCol, int usadasReg) {
     if (out.length >= limite) return;
     if (r == n) {
@@ -29,30 +16,10 @@ List<List<int>> resolverTudo(Puzzle p, {int limite = 2}) {
       if (usadasCol & (1 << c) != 0) continue;
       if (r > 0 && (c - cols[r - 1]).abs() <= 1) continue;
       final casa = r * n + c;
-      if (p.bloqueada(casa)) continue;
       final reg = p.regioes[casa];
       if (usadasReg & (1 << reg) != 0) continue;
-      final ls = perto(casa);
-      var ok = true;
-      for (final l in ls) {
-        contagem[l] = contagem[l]! + 1;
-        if (contagem[l]! > p.laranjas[l]!) ok = false;
-      }
-      if (ok) {
-        for (final l in fecham[r]) {
-          if (contagem[l] != p.laranjas[l]) {
-            ok = false;
-            break;
-          }
-        }
-      }
-      if (ok) {
-        cols[r] = c;
-        rec(r + 1, usadasCol | (1 << c), usadasReg | (1 << reg));
-      }
-      for (final l in ls) {
-        contagem[l] = contagem[l]! - 1;
-      }
+      cols[r] = c;
+      rec(r + 1, usadasCol | (1 << c), usadasReg | (1 << reg));
       if (out.length >= limite) return;
     }
   }
@@ -103,7 +70,7 @@ class Passo {
   final List<int> colocar;
   final List<int> eliminar;
 
-  /// Casas que explicam o passo (a linha, a cor, a laranja...).
+  /// Casas que explicam o passo (a linha, a coluna, a cor...).
   final List<int> destaque;
 }
 
@@ -147,10 +114,8 @@ class Logica {
   late final List<_Unidade> unidades;
   late final List<List<int>> viz;
 
-  /// Estado inicial: tudo desconhecido, menos pedras e laranjas.
-  List<int> estadoInicial() => [
-    for (var c = 0; c < p.casas; c++) p.bloqueada(c) ? vazia : desconhecida,
-  ];
+  /// Estado inicial: tudo desconhecido.
+  List<int> estadoInicial() => List.filled(p.casas, desconhecida);
 
   /// Casas que deixam de poder ter capivara quando [c] recebe uma.
   Set<int> _alcance(int c) => {
@@ -180,14 +145,6 @@ class Logica {
   bool _impossivel(List<int> st) {
     for (final u in unidades) {
       if (!_temCapi(st, u) && _cand(st, u).isEmpty) return true;
-    }
-    for (final e in p.laranjas.entries) {
-      var capis = 0, abertas = 0;
-      for (final v in viz[e.key]) {
-        if (st[v] == capivara) capis++;
-        if (st[v] == desconhecida) abertas++;
-      }
-      if (capis > e.value || capis + abertas < e.value) return true;
     }
     return false;
   }
@@ -219,43 +176,6 @@ class Logica {
           },
           colocar: cand,
           destaque: u.casas,
-        );
-      }
-    }
-    // Nível 1: laranja já completa ou que precisa de todas as casas livres.
-    for (final e in p.laranjas.entries) {
-      final abertas = [
-        for (final v in viz[e.key])
-          if (st[v] == desconhecida) v,
-      ];
-      if (abertas.isEmpty) continue;
-      final capis = viz[e.key].where((v) => st[v] == capivara).length;
-      if (capis == e.value) {
-        return Passo(
-          nivel: 1,
-          texto: e.value == 0
-              ? textoTr(
-                  'Esta laranja já tem zero capivaras em volta: as outras '
-                  'casas ao redor ficam vazias.',
-                )
-              : textoTr(
-                  'Esta laranja já tem todas as capivaras em volta: as '
-                  'outras casas ao redor ficam vazias.',
-                ),
-          eliminar: abertas,
-          destaque: [e.key],
-        );
-      }
-      if (capis + abertas.length == e.value) {
-        return Passo(
-          nivel: 1,
-          texto: textoTr(
-            'Esta laranja precisa de {n} em volta e só sobraram essas '
-            'casas: todas recebem capivara.',
-          ),
-          args: {'n': e.value},
-          colocar: [abertas.first],
-          destaque: [e.key],
         );
       }
     }
@@ -370,7 +290,7 @@ class Logica {
     if (nivelMax < 3) return null;
 
     // Nível 3: "e se a capivara ficasse aqui?" – se isso deixa alguma
-    // linha, coluna, cor ou laranja sem saída, a casa fica vazia.
+    // linha, coluna ou cor sem saída, a casa fica vazia.
     for (var c = 0; c < p.casas; c++) {
       if (st[c] != desconhecida) continue;
       final teste = List.of(st);
@@ -405,13 +325,6 @@ class Logica {
           destaque = _cand(st, u);
           break;
         }
-      }
-      if (destaque.isEmpty) {
-        texto = textoTr(
-          'Se uma capivara ficasse nesta casa, uma laranja ficaria sem lugar '
-          'possível. Então esta casa fica vazia.',
-        );
-        destaque = p.laranjas.keys.toList();
       }
       return Passo(
         nivel: 3,

@@ -24,19 +24,24 @@ abstract final class Tema {
   static const ouro = Color(0xFFFFC233);
   static const conflito = Color(0xFFE5484D);
 
-  /// Cores das regiões: 9 tons pastel com tom e claridade bem diferentes,
-  /// pensados para se distinguirem também com daltonismo (azul, areia,
-  /// rosa, verde, lilás, pêssego, menta, limão e argila).
+  /// Fases de desafio: um roxo que não aparece em mais nada.
+  static const desafio = Color(0xFF7A4FB5);
+  static const desafioEscuro = Color(0xFF55348A);
+
+  /// Cores das regiões: 10 tons vivos e suaves, escolhidos por cálculo
+  /// para ficarem bem separados entre si, inclusive com daltonismo
+  /// (protanopia e deuteranopia). A última só aparece nas grades 10×10.
   static const piscinas = <Color>[
-    Color(0xFF9FD3F2), // azul céu
-    Color(0xFFFFD98E), // areia
-    Color(0xFFF4A7BE), // rosa
-    Color(0xFFB4DF9A), // verde
-    Color(0xFFC7B3F2), // lilás
-    Color(0xFFFFB48A), // pêssego
-    Color(0xFF86D9C9), // menta
-    Color(0xFFEDEB9A), // limão
-    Color(0xFFD4B59A), // argila
+    Color(0xFF6FDDFB), // azul
+    Color(0xFFF2EC8A), // amarela
+    Color(0xFFFFBFCA), // rosa
+    Color(0xFF74CF8B), // verde
+    Color(0xFF8A84F3), // lilás
+    Color(0xFFFFA64F), // pêssego
+    Color(0xFF5BAAB8), // verde-água
+    Color(0xFF547087), // azul-escura
+    Color(0xFFB98468), // bege
+    Color(0xFFC257BD), // magenta
   ];
 
   static TextStyle titulo(double tamanho, {Color cor = tinta}) => TextStyle(
@@ -362,7 +367,7 @@ class BotaoRedondo extends StatelessWidget {
   }
 }
 
-/// Plaquinha de madeira com ícone e número (laranjas, dicas, sequência).
+/// Plaquinha de madeira com ícone e número (dicas, sequência).
 class Contador extends StatelessWidget {
   const Contador({
     super.key,

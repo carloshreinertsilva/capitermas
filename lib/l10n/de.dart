@@ -15,8 +15,6 @@ const Map<String, String> de = {
   '{n} dias seguidos': '{n} Tage in Folge',
   '{n} estrela': '{n} Stern',
   '{n} estrelas': '{n} Sterne',
-  '{n} laranja': '{n} Orange',
-  '{n} laranjas': '{n} Orangen',
   '{n} dica': '{n} Tipp',
   '{n} dicas': '{n} Tipps',
   'Dicas ilimitadas': 'Unbegrenzte Tipps',
@@ -59,12 +57,13 @@ const Map<String, String> de = {
   'Pomar': 'Obstgarten',
   'Bosque': 'Wäldchen',
   'Labirinto': 'Labyrinth',
-  'Grade 5×5': 'Raster 5×5',
-  'Grade 6×6': 'Raster 6×6',
-  'Grade 8×8': 'Raster 8×8',
-  'Grade 9×9': 'Raster 9×9',
-  'Aparecem as pedras': 'Jetzt mit Steinen',
-  'Aparecem as laranjas': 'Jetzt mit Orangen',
+  'Desafio': 'Herausforderung',
+  'Desafio vencido!': 'Herausforderung gemeistert!',
+  'Para aquecer': 'Zum Aufwärmen',
+  'Grades até 8×8': 'Raster bis 8×8',
+  'Grades até 10×10': 'Raster bis 10×10',
+  'Para quem já é craque': 'Für echte Könner',
+  'Grades até 9×9': 'Raster bis 9×9',
 
   // Fase do dia (screens/diaria.dart).
   'Hoje, {dia}': 'Heute, {dia}',
@@ -95,7 +94,7 @@ const Map<String, String> de = {
   'Erros': 'Fehler',
   'Dicas usadas': 'Tipps genutzt',
   'Novo recorde!': 'Neuer Rekord!',
-  'Laranjas ganhas': 'Orangen verdient',
+  'Prêmio: {ajuda}': 'Belohnung: {ajuda}',
   'Dias seguidos': 'Tage in Folge',
   'Próxima fase': 'Nächstes Level',
   'Ver fases': 'Alle Level',
@@ -112,11 +111,6 @@ const Map<String, String> de = {
       'Spalte ist genau eins.',
   'Capivaras não podem encostar uma na outra, nem na diagonal.':
       'Capybaras dürfen sich nicht berühren, auch nicht diagonal.',
-  'Pedra: ali não cabe capivara.': 'Stein: Da passt kein Capybara hin.',
-  'Laranja: o número conta as capivaras nas 8 casas em volta. A laranja '
-          'ocupa a casa.':
-      'Orange: Die Zahl zählt die Capybaras in den 8 Feldern drumherum. Die '
-      'Orange belegt ihr Feld.',
   'Um toque: aqui não tem capi. A casa ganha uma folhinha; toque de novo '
           'para tirar.':
       'Einmal tippen: Hier ist kein Capi. Das Feld bekommt ein Blatt; tipp '
@@ -198,17 +192,23 @@ const Map<String, String> de = {
       'Lupe.\n\nProbier’s oben am Feld aus!',
   '1 toque': '1× tippen',
   '2 toques': 'Doppeltippen',
-  'Pedras no caminho': 'Steine im Weg',
-  'Numa casa com pedra não cabe capivara. Ela continua contando como parte '
-          'da linha, da coluna e da cor.':
-      'Auf ein Feld mit Stein passt kein Capybara. Es zählt trotzdem zu '
-      'seiner Zeile, Spalte und Farbe.',
-  'Laranjas que contam': 'Zählende Orangen',
-  'O número da laranja diz quantas capivaras há nas 8 casas em volta dela. '
-          'A laranja ocupa a casa: ali não cabe capivara.':
-      'Die Zahl auf der Orange sagt, wie viele Capybaras in den 8 Feldern '
-      'drumherum sind. Die Orange belegt ihr Feld: Dort passt kein Capybara '
-      'hin.',
+  'Achar capi': 'Capy finden',
+  'Folhinhas': 'Blätter',
+  'Voltar erro': 'Fehler weg',
+  'Mostra onde está uma das capivaras que faltam. Nas estrelas, conta como uma dica.': 'Zeigt, wo eines der fehlenden Capybaras steckt. Bei den Sternen zählt das als Tipp.',
+  'Deixa folhinhas em várias casas onde não tem capivara. Nas estrelas, conta como uma dica.': 'Legt Blätter auf mehrere Felder ohne Capybara. Bei den Sternen zählt das als Tipp.',
+  'Apaga um erro desta partida: a lupa volta e ele não conta nas estrelas.': 'Löscht einen Fehler aus dieser Runde: Die Lupe kommt zurück und er zählt nicht bei den Sternen.',
+  'uma capivara achada': 'ein gefundenes Capybara',
+  'folhinhas no tabuleiro': 'Blätter auf dem Spielfeld',
+  'a sua lupa de volta': 'deine Lupe zurück',
+  '{ajuda}, sem limite': '{ajuda}, unbegrenzt',
+  '{ajuda}, {n} em estoque': '{ajuda}, {n} übrig',
+  'Nenhum erro para apagar. Continue assim!':
+      'Kein Fehler zum Löschen. Weiter so!',
+  'Erro apagado: a lupa voltou!': 'Fehler gelöscht: Die Lupe ist zurück!',
+  'Ver anúncio e usar': 'Werbung ansehen und nutzen',
+  'Ganhar e usar': 'Holen und nutzen',
+  'Usar agora': 'Jetzt nutzen',
   '1 lupa': '1 Lupe',
   '1 dica': '1 Tipp',
   'Não tem capi aqui!': 'Hier ist kein Capi!',
@@ -254,13 +254,9 @@ const Map<String, String> de = {
   'Achou todas as capivaras!': 'Du hast alle Capybaras gefunden!',
   'Sem lupas: escolha como continuar.':
       'Keine Lupen mehr: Wie willst du weitermachen?',
-  'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.':
-      'Eins pro Zeile, Spalte und Farbe. Orangen zählen die Capybaras '
-      'drumherum.',
   'Uma capivara por linha, coluna e cor, sem encostar.':
       'Ein Capybara pro Zeile, Spalte und Farbe, ohne Berührung.',
   'Capivaras {a} de {b}': 'Capybaras {a} von {b}',
-  'Capivaras: {a} / {b}': 'Capybaras: {a} / {b}',
   'Dica: {texto}': 'Tipp: {texto}',
   'Aplicar': 'Anwenden',
   'Fechar dica': 'Tipp schließen',
@@ -284,18 +280,6 @@ const Map<String, String> de = {
       'Die Farbe {cor} hat nur noch ein freies Feld: Hier ist das Capybara.',
   'Na coluna {n} só sobrou uma casa livre: a capivara fica ali.':
       'In Spalte {n} ist nur noch ein Feld frei: Dort ist das Capybara.',
-  'Esta laranja já tem zero capivaras em volta: as outras casas ao redor '
-          'ficam vazias.':
-      'Um diese Orange sind null Capybaras: Die Felder drumherum bleiben '
-      'leer.',
-  'Esta laranja já tem todas as capivaras em volta: as outras casas ao '
-          'redor ficam vazias.':
-      'Diese Orange hat schon alle ihre Capybaras: Die übrigen Felder '
-      'drumherum bleiben leer.',
-  'Esta laranja precisa de {n} em volta e só sobraram essas casas: todas '
-          'recebem capivara.':
-      'Diese Orange braucht {n} drumherum, und nur diese Felder sind übrig: '
-      'In jedem ist ein Capybara.',
   'Se uma capivara ficasse nesta casa, outra parte da grade ficaria sem '
           'lugar possível. Então esta casa fica vazia.':
       'Säße hier ein Capybara, hätte ein anderer Teil des Rasters keinen '
@@ -308,10 +292,6 @@ const Map<String, String> de = {
           'possível. Então esta casa fica vazia.':
       'Säße hier ein Capybara, hätte Spalte {n} keinen Platz mehr. Also '
       'bleibt dieses Feld leer.',
-  'Se uma capivara ficasse nesta casa, uma laranja ficaria sem lugar '
-          'possível. Então esta casa fica vazia.':
-      'Säße hier ein Capybara, ginge eine Orange nicht mehr auf. Also bleibt '
-      'dieses Feld leer.',
   'As casas livres da cor {cor} estão todas na linha {n}. A capivara da linha {n} é dessa cor, então o resto da linha {n} fica vazio.':
       'Die freien Felder der Farbe {cor} liegen alle in Zeile {n}. Das '
       'Capybara von Zeile {n} hat diese Farbe, also bleibt der Rest von '
@@ -346,8 +326,9 @@ const Map<String, String> de = {
   'lilás': 'Lila',
   'pêssego': 'Pfirsich',
   'verde-água': 'Aquamarin',
-  'limão': 'Limette',
+  'azul-escura': 'Dunkelblau',
   'bege': 'Beige',
+  'magenta': 'Magenta',
 
   // ---------- Loja (textos/loja.dart) ----------
   // Catálogo (services/loja.dart).
