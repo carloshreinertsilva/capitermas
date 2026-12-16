@@ -16,7 +16,8 @@ duas se encostem (nem na diagonal).
 
 - **1 toque** numa casa deixa uma folhinha ("aqui não tem capi"); outro
   toque tira. Arrastar o dedo deixa folhinhas em várias casas.
-- **2 toques rápidos** (até 350 ms) acham o capi: a capivara aparece.
+- **2 toques rápidos** (até 350 ms) acham o capi: a capivara aparece. Vale
+  também numa casa que já tem folhinha.
 - **3 lupas** por fase: procurar a capivara onde ela não está custa uma
   lupa (aparece o balão "Não tem capi aqui!"). Sem lupas, dá para
   continuar (anúncio premiado ou Clube) ou recomeçar.
