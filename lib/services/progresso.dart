@@ -426,12 +426,16 @@ class Progresso extends ChangeNotifier {
 
   bool compraEntregue(String id) => comprasEntregues.contains(id);
 
-  /// Entrega as dicas de uma compra uma vez só (pelo [id] da transação).
-  void entregarDicas(String id, int qtd) {
+  /// Entrega um pacote comprado uma vez só (pelo [id] da transação): as
+  /// [dicas] e [deCadaAjuda] unidades de cada ajuda.
+  void entregarPacote(String id, {int dicas = 0, int deCadaAjuda = 0}) {
     if (compraEntregue(id)) return;
     comprasEntregues.add(id);
     if (comprasEntregues.length > 100) comprasEntregues.removeAt(0);
-    ganharDicas(qtd);
+    for (final a in Ajuda.values) {
+      ajudas[a] = ajudas[a]! + deCadaAjuda;
+    }
+    ganharDicas(dicas);
   }
 
   /// Sem anúncios por compra ou por ser do clube.

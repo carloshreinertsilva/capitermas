@@ -345,6 +345,9 @@ const Map<String, String> fr = {
       'Un petit coup de pouce pour les niveaux difficiles.',
   '20 dicas': '20 indices',
   'Estoque farto de dicas.': 'Une bonne réserve d’indices.',
+  'Pacote de ajudas': 'Pack d’aides',
+  '5 de cada: Achar capi, Folhinhas e Voltar erro.':
+      '5 de chaque : Trouver, Feuilles et Effacer.',
   '{preco} por mês': '{preco} par mois',
   '{preco} por ano': '{preco} par an',
 
@@ -353,7 +356,7 @@ const Map<String, String> fr = {
   'Compras restauradas: {n}.': 'Achats restaurés : {n}.',
   'Pronto: {produto}!': 'C’est fait : {produto} !',
   'Clube CapiFind': 'Club CapiFind',
-  'Sem anúncios · dicas ilimitadas · marcar automático · todas as fases do dia anteriores': 'Sans pub · indices illimités · marquage auto · tous les anciens défis du jour',
+  'Sem anúncios · dicas e ajudas ilimitadas · marcar automático · todas as fases do dia anteriores': 'Sans pub · indices et aides illimités · marquage auto · tous les anciens défis du jour',
   'Você já é do Clube CapiFind': 'Tu fais déjà partie du Club CapiFind',
   'Você já é do clube. Boa procura!':
       'Tu fais déjà partie du club. Bonne chasse !',
@@ -362,7 +365,7 @@ const Map<String, String> fr = {
   'Plano mensal': 'Formule mensuelle',
   'Renova automaticamente. Cancele quando quiser.':
       'Renouvellement automatique. Résiliable à tout moment.',
-  'Dicas': 'Indices',
+  'Dicas e ajudas': 'Indices et aides',
   '{produto}, já comprado': '{produto}, déjà acheté',
   'Comprar {produto}, {preco}': 'Acheter {produto}, {preco}',
   'Comprado': 'Acheté',

@@ -467,6 +467,11 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
         if (!mounted) return;
         if (pode) prog.ganharAjuda(a);
       }
+      if (escolha == 'loja') {
+        await Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => const TelaLoja()));
+        if (!mounted) return;
+      }
       _partida.retomar();
       if (!pode) return;
       prog.marcarTutorial(visto);
@@ -1485,7 +1490,7 @@ class _CartaoAutomatico extends StatelessWidget {
 }
 
 /// Cartão de uma ajuda: o que ela faz e, sem estoque, como ganhar mais.
-/// Devolve 'usar', 'anuncio' ou null (agora não).
+/// Devolve 'usar', 'anuncio', 'loja' ou null (agora não).
 class _CartaoDeAjuda extends StatelessWidget {
   const _CartaoDeAjuda({
     required this.ajuda,
@@ -1561,6 +1566,17 @@ class _CartaoDeAjuda extends StatelessWidget {
                   altura: 56,
                   tamanhoTexto: 19,
                   aoTocar: () => Navigator.of(context).pop('anuncio'),
+                ),
+                const SizedBox(height: 12),
+                BotaoGrande(
+                  rotulo: tr('Ir à loja'),
+                  texto: tr('Ir à loja'),
+                  subtitulo: tr('Pacote de ajudas'),
+                  icone: Icons.storefront_rounded,
+                  largura: double.infinity,
+                  altura: 62,
+                  tamanhoTexto: 19,
+                  aoTocar: () => Navigator.of(context).pop('loja'),
                 ),
               ],
               const SizedBox(height: 8),

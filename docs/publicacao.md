@@ -240,7 +240,7 @@ e o da Play podem ser secrets da organização, compartilhados; os
 - **SKU da App Store** (`capifind-ios`) e o **time da Apple**
   (`AJJKP7NQYU`): não mudam.
 - Quando forem criados, **os IDs dos produtos e das assinaturas**
-  (`clube_mensal`, `clube_anual`, `sem_anuncios`, `dicas_5`, `dicas_20` em
+  (`clube_mensal`, `clube_anual`, `sem_anuncios`, `dicas_5`, `dicas_20`, `ajudas_5` em
   `lib/services/loja.dart`): um ID usado não pode ser reaproveitado, nem
   depois de apagado.
 

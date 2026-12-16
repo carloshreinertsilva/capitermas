@@ -15,6 +15,7 @@ class Produto {
     required this.tipo,
     this.periodo,
     this.dicas = 0,
+    this.ajudas = 0,
   });
 
   final String id;
@@ -33,6 +34,9 @@ class Produto {
 
   /// Quantas dicas o pacote dá (consumíveis).
   final int dicas;
+
+  /// Quantas de cada ajuda (core/ajudas.dart) o pacote dá.
+  final int ajudas;
 
   /// [nome] e [descricao] são escritos em português (chaves da tradução);
   /// estes são os textos no idioma do jogo.
@@ -104,6 +108,14 @@ const List<Produto> catalogo = [
     tipo: TipoDeProduto.consumivel,
     dicas: 20,
   ),
+  Produto(
+    id: 'ajudas_5',
+    nome: 'Pacote de ajudas',
+    descricao: '5 de cada: Achar capi, Folhinhas e Voltar erro.',
+    preco: r'R$ 9,90',
+    tipo: TipoDeProduto.consumivel,
+    ajudas: 5,
+  ),
 ];
 
 Produto produtoPorId(String id) => catalogo.firstWhere((p) => p.id == id);
@@ -133,7 +145,11 @@ void entregarProduto(
     case TipoDeProduto.assinatura:
       progresso.renovarClube(progresso.relogio().add(toleranciaDoClube));
     case TipoDeProduto.consumivel:
-      progresso.entregarDicas(compraId, produto.dicas);
+      progresso.entregarPacote(
+        compraId,
+        dicas: produto.dicas,
+        deCadaAjuda: produto.ajudas,
+      );
   }
 }
 

@@ -13,8 +13,9 @@ do código (`lib/services/loja.dart`) e **precisam ser iguais nas lojas**.
 | `clube_anual` | Assinatura com renovação automática, 1 ano | R$ 59,90/ano | Clube CapiFind |
 | `dicas_5` | Consumível (Play: produto no app) | R$ 4,90 | +5 dicas |
 | `dicas_20` | Consumível (Play: produto no app) | R$ 12,90 | +20 dicas |
+| `ajudas_5` | Consumível (Play: produto no app) | R$ 9,90 (US$ 1,99) | +5 de cada ajuda: Achar capi, Folhinhas e Voltar erro |
 
-Clube CapiFind: sem anúncios, dicas ilimitadas, marcar automático,
+Clube CapiFind: sem anúncios, dicas e ajudas ilimitadas, marcar automático,
 continuar sem anúncio quando as lupas acabam e todas as fases do dia
 anteriores (a tela da loja e as fichas citam os quatro primeiros). O preço
 que o jogador vê é **o que a loja devolve** (na moeda dele). Enquanto a
@@ -32,12 +33,16 @@ Pré-requisito: o app precisa ter um `.aab` **com a permissão de cobrança**
 alguma faixa (o teste interno serve) antes de a Play deixar criar
 produtos. E o perfil de pagamentos (conta do comerciante) ativo.
 
-1. **Monetizar → Produtos → Produtos no app → Criar produto**, três vezes:
+1. **Monetizar → Produtos → Produtos no app → Criar produto**, quatro vezes:
    - `sem_anuncios` — nome "Sem anúncios", descrição "Compra única: nunca
      mais aparece anúncio entre as fases.", R$ 14,90, **Ativo**.
    - `dicas_5` — "5 dicas", "Um empurrãozinho para as fases difíceis.",
      R$ 4,90.
    - `dicas_20` — "20 dicas", "Estoque farto de dicas.", R$ 12,90.
+   - `ajudas_5` — "Pacote de ajudas", "5 de cada: Achar capi, Folhinhas e
+     Voltar erro.", R$ 9,90 no Brasil e US$ 1,99 nos EUA (desde a 0.4.0).
+     **Tem de existir nas lojas antes de a 0.4.0 ir para produção**: sem
+     ele, a tela da Loja avisa que a loja não respondeu.
    (Na Play, consumível ou não é decidido pelo app: o jogo consome as
    dicas depois de entregá-las; o "Sem anúncios" nunca é consumido.)
 2. **Monetizar → Produtos → Assinaturas → Criar assinatura**, duas:
@@ -62,7 +67,7 @@ produtos. E o perfil de pagamentos (conta do comerciante) ativo.
 1. **Contratos** de apps pagos assinados e dados bancários e fiscais
    completos (sem isso as compras não aparecem nem no sandbox).
 2. **Compras dentro do app → +**: `sem_anuncios` (**Não consumível**),
-   `dicas_5` e `dicas_20` (**Consumível**), com nome, descrição, preço e a
+   `dicas_5`, `dicas_20` e `ajudas_5` (**Consumível**), com nome, descrição, preço e a
    captura de tela da loja do jogo para a revisão.
 3. **Assinaturas → Grupo de assinaturas** "Clube CapiFind", com
    `clube_mensal` (1 mês, R$ 9,90) e `clube_anual` (1 ano, R$ 59,90). No
