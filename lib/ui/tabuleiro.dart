@@ -8,6 +8,7 @@ import '../core/puzzle.dart';
 import '../core/solver.dart';
 import '../l10n/idioma.dart';
 import 'desenhos.dart';
+import 'festa_do_tabuleiro.dart';
 import 'tema.dart';
 
 /// Rótulo de acessibilidade de uma casa: "casa L1 C3 capivara".
@@ -29,12 +30,20 @@ const duracaoDoBalao = Duration(milliseconds: 1800);
 /// O tabuleiro: blocos coloridos (uma região por cor) e capivaras.
 /// Sempre quadrado e do maior tamanho que couber.
 class Tabuleiro extends StatefulWidget {
-  const Tabuleiro({super.key, required this.partida, this.dica});
+  const Tabuleiro({
+    super.key,
+    required this.partida,
+    this.dica,
+    this.aoTocarNaFesta,
+  });
 
   final Partida partida;
 
   /// Dica em exibição (destaques e prévia do passo).
   final Dica? dica;
+
+  /// Toque durante a festa da vitória: quem tem pressa pula a animação.
+  final VoidCallback? aoTocarNaFesta;
 
   @override
   State<Tabuleiro> createState() => _TabuleiroState();
@@ -60,10 +69,20 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     duration: duracaoDoBalao,
   );
 
+  /// Vitória: a onda que vira os quadradinhos, saindo da última capivara.
+  late final AnimationController _festa = AnimationController(
+    vsync: this,
+    duration: duracaoDaFesta,
+  );
+  bool _emFesta = false;
+  int _ultimaCapi = 0;
+  late List<int> _marcasAntes = List.of(widget.partida.marcas);
+
   @override
   void initState() {
     super.initState();
     widget.partida.addListener(_verErro);
+    widget.partida.addListener(_verVitoria);
   }
 
   @override
@@ -71,7 +90,11 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     super.didUpdateWidget(old);
     if (old.partida != widget.partida) {
       old.partida.removeListener(_verErro);
+      old.partida.removeListener(_verVitoria);
       widget.partida.addListener(_verErro);
+      widget.partida.addListener(_verVitoria);
+      _emFesta = false;
+      _marcasAntes = List.of(widget.partida.marcas);
       _eventoVisto = widget.partida.eventoDeErro;
     }
   }
@@ -84,9 +107,26 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
     _balao.forward(from: 0);
   }
 
+  void _verVitoria() {
+    if (_emFesta) return;
+    final marcas = widget.partida.marcas;
+    for (var c = 0; c < marcas.length; c++) {
+      if (marcas[c] == capivara && _marcasAntes[c] != capivara) _ultimaCapi = c;
+    }
+    _marcasAntes = List.of(marcas);
+    // Com "reduzir movimento" ligado no aparelho, o tabuleiro fica parado.
+    if (!widget.partida.venceu || MediaQuery.disableAnimationsOf(context)) {
+      return;
+    }
+    setState(() => _emFesta = true);
+    _festa.forward(from: 0);
+  }
+
   @override
   void dispose() {
     widget.partida.removeListener(_verErro);
+    widget.partida.removeListener(_verVitoria);
+    _festa.dispose();
     _pulso.dispose();
     _erro.dispose();
     _balao.dispose();
@@ -156,43 +196,77 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
                   boxShadow: const [sombra],
                 ),
                 child: ClipRRect(
+                  // Na festa, os quadradinhos da borda saltam para fora.
+                  clipBehavior: _emFesta ? Clip.none : Clip.antiAlias,
                   borderRadius: BorderRadius.circular(moldura * .8),
-                  child: ListenableBuilder(
-                    listenable: widget.partida,
-                    builder: (context, _) => GestureDetector(
-                      dragStartBehavior: DragStartBehavior.down,
-                      onPanStart: (d) {
-                        widget.partida.comecarArrasto();
-                        _ultimaPos = d.localPosition;
-                        final c = _casaEm(d.localPosition, casa);
-                        if (c != null) widget.partida.pintarVazia(c);
-                      },
-                      onPanUpdate: (d) => _pintarAte(d.localPosition, casa),
-                      onPanEnd: (_) => _ultimaPos = null,
-                      child: Stack(
-                        children: [
-                          Positioned.fill(
-                            child: CustomPaint(painter: _BlocosPintor(p)),
-                          ),
-                          for (var c = 0; c < p.casas; c++)
-                            Positioned(
-                              left: p.coluna(c) * casa,
-                              top: p.linha(c) * casa,
-                              width: casa,
-                              height: casa,
-                              child: _casa(c, casa),
+                  child: _emFesta
+                      ? _tabuleiroEmFesta(casa)
+                      : ListenableBuilder(
+                          listenable: widget.partida,
+                          builder: (context, _) => GestureDetector(
+                            dragStartBehavior: DragStartBehavior.down,
+                            onPanStart: (d) {
+                              widget.partida.comecarArrasto();
+                              _ultimaPos = d.localPosition;
+                              final c = _casaEm(d.localPosition, casa);
+                              if (c != null) widget.partida.pintarVazia(c);
+                            },
+                            onPanUpdate: (d) =>
+                                _pintarAte(d.localPosition, casa),
+                            onPanEnd: (_) => _ultimaPos = null,
+                            child: Stack(
+                              children: [
+                                Positioned.fill(
+                                  child: CustomPaint(painter: _BlocosPintor(p)),
+                                ),
+                                for (var c = 0; c < p.casas; c++)
+                                  Positioned(
+                                    left: p.coluna(c) * casa,
+                                    top: p.linha(c) * casa,
+                                    width: casa,
+                                    height: casa,
+                                    child: _casa(c, casa),
+                                  ),
+                                Positioned.fill(child: _balaoDeErro(casa)),
+                              ],
                             ),
-                          Positioned.fill(child: _balaoDeErro(casa)),
-                        ],
-                      ),
-                    ),
-                  ),
+                          ),
+                        ),
                 ),
               ),
             ],
           ),
         );
       },
+    );
+  }
+
+  Widget _tabuleiroEmFesta(double casa) {
+    final partida = widget.partida;
+    return FestaDoTabuleiro(
+      animacao: _festa,
+      puzzle: p,
+      origem: _ultimaCapi,
+      rotulo: (c) => rotuloDaCasa(partida, c),
+      // Um toque a mais logo depois do toque duplo não conta como pressa.
+      aoTocar: () {
+        if (_festa.value > .2) widget.aoTocarNaFesta?.call();
+      },
+      frente: (c) => switch (partida.marcas[c]) {
+        vazia => CustomPaint(
+          painter: FolhinhaPintor(
+            cor: partida.automaticas.contains(c)
+                ? corDaFolhinhaAutomatica
+                : corDaFolhinha,
+          ),
+        ),
+        // Só a última ainda está chegando; as outras já estavam aqui.
+        capivara when c == _ultimaCapi => _CapivaraNaCasa(lado: casa),
+        capivara => CapivaraParada(lado: casa),
+        _ => null,
+      },
+      verso: (c) =>
+          partida.marcas[c] == capivara ? CapivaraParada(lado: casa) : null,
     );
   }
 
@@ -396,6 +470,22 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
   }
 }
 
+/// A capivara na casa, sem animação.
+class CapivaraParada extends StatelessWidget {
+  const CapivaraParada({super.key, required this.lado});
+  final double lado;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: EdgeInsets.fromLTRB(lado * .1, lado * .07, lado * .1, lado * .03),
+    child: Image.asset(
+      'assets/capi/filhote.webp',
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+    ),
+  );
+}
+
 /// Capivara achada: sai de trás do bloco com um quique e um brilho curto
 /// de "achei!". A chave por casa faz só a capivara nova animar.
 class _CapivaraNaCasa extends StatelessWidget {
@@ -404,19 +494,7 @@ class _CapivaraNaCasa extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final capi = Padding(
-      padding: EdgeInsets.fromLTRB(
-        lado * .1,
-        lado * .07,
-        lado * .1,
-        lado * .03,
-      ),
-      child: Image.asset(
-        'assets/capi/filhote.webp',
-        fit: BoxFit.contain,
-        filterQuality: FilterQuality.medium,
-      ),
-    );
+    final capi = CapivaraParada(lado: lado);
     if (MediaQuery.disableAnimationsOf(context)) return capi;
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),

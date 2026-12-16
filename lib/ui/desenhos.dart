@@ -10,11 +10,13 @@ import 'tema.dart';
 /// Pinta uma grade de quadradinhos arredondados, um por casa. Não há
 /// borda entre as cores: entre casas da mesma cor o vão ganha um tom claro
 /// dela, e o bloco se lê inteiro; entre cores diferentes aparece o fundo.
+/// Com [quadradinhos] falso, pinta só esses tons dos vãos.
 void pintarBlocos(
   Canvas canvas,
   Size s, {
   required int colunas,
   required List<int> regioes,
+  bool quadradinhos = true,
 }) {
   final w = s.width / colunas, h = s.height / (regioes.length / colunas);
   final vao = w * .07, raio = w * .15;
@@ -52,6 +54,7 @@ void pintarBlocos(
       );
     }
   }
+  if (!quadradinhos) return;
   for (var c = 0; c < regioes.length; c++) {
     canvas.drawRRect(
       RRect.fromRectAndRadius(casa(c), Radius.circular(raio)),

@@ -15,6 +15,7 @@ import '../services/audio.dart';
 import '../services/estatisticas.dart';
 import '../services/progresso.dart';
 import '../ui/desenhos.dart';
+import '../ui/festa_do_tabuleiro.dart';
 import '../ui/tabuleiro.dart';
 import '../ui/tema.dart';
 import 'loja.dart';
@@ -67,6 +68,9 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
   Timer? _relogio;
   Dica? _dica;
   bool _terminou = false;
+
+  /// Completa quando a festa do tabuleiro acaba ou o jogador a pula.
+  final _fimDaFesta = Completer<void>();
   bool _iniciado = false;
   bool _cartaoSemGotas = false;
   int _errosVistos = 0;
@@ -329,8 +333,16 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
             erros: _partida.erros,
             desafio: jogo.puzzle.desafio,
           );
-    // Um instante para ver o tabuleiro completo antes da comemoração.
-    await Future<void>.delayed(const Duration(milliseconds: 900));
+    // O tabuleiro faz a festa (ou, sem animações, fica um instante parado,
+    // completo) antes da comemoração. Um toque nele pula a espera.
+    final espera = Timer(
+      MediaQuery.disableAnimationsOf(context)
+          ? const Duration(milliseconds: 900)
+          : duracaoDaFesta,
+      _acabarFesta,
+    );
+    await _fimDaFesta.future;
+    espera.cancel();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
@@ -341,6 +353,10 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
             FadeTransition(opacity: a, child: child),
       ),
     );
+  }
+
+  void _acabarFesta() {
+    if (!_fimDaFesta.isCompleted) _fimDaFesta.complete();
   }
 
   // ---------- dicas ----------
@@ -703,7 +719,11 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                       horizontal: 8,
                       vertical: 4,
                     ),
-                    child: Tabuleiro(partida: _partida, dica: _dica),
+                    child: Tabuleiro(
+                      partida: _partida,
+                      dica: _dica,
+                      aoTocarNaFesta: _acabarFesta,
+                    ),
                   ),
                 ),
                 // Área de mensagem com altura fixa (a dica aparece aqui).

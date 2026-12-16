@@ -4,6 +4,7 @@ import 'package:capi_termas/core/partida.dart';
 import 'package:capi_termas/main.dart';
 import 'package:capi_termas/screens/jogo.dart';
 import 'package:capi_termas/ui/desenhos.dart';
+import 'package:capi_termas/ui/festa_do_tabuleiro.dart';
 import 'package:capi_termas/ui/tabuleiro.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:capi_termas/services/anuncios.dart';
@@ -450,6 +451,65 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(BalaoDeErro), findsNothing);
     await tester.pumpWidget(const SizedBox());
+  });
+
+  group('festa do tabuleiro na vitória', () {
+    /// Abre a fase 1 e acha todas as capivaras.
+    Future<void> vencer(WidgetTester tester) async {
+      final s = await montar(tester, const Size(360, 640));
+      s.progresso.marcarTutorial('regras');
+      await tocar(tester, 'Jogar · Fase 1');
+      final p = s.fases.campanha[0];
+      for (var r = 0; r < p.n; r++) {
+        final casa = 'casa L${r + 1} C${p.solucao[r] + 1}';
+        await tocar(tester, '$casa livre', quadros: 1);
+        await tocar(tester, '$casa vazia', quadros: 1);
+      }
+    }
+
+    testWidgets('os quadradinhos viram e depois vem a comemoração', (
+      tester,
+    ) async {
+      await vencer(tester);
+      expect(find.byType(FestaDoTabuleiro), findsOneWidget);
+      expect(find.text('Achou todos!'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 900));
+      expect(find.text('Achou todos!'), findsNothing);
+      await tester.pump(duracaoDaFesta);
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Achou todos!'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('um toque pula a festa, mas não logo no começo', (
+      tester,
+    ) async {
+      await vencer(tester);
+      await tester.tap(find.byType(FestaDoTabuleiro));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Achou todos!'), findsNothing);
+      await tester.tap(find.byType(FestaDoTabuleiro));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Achou todos!'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('com "reduzir movimento", o tabuleiro fica parado', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await vencer(tester);
+      expect(find.byType(FestaDoTabuleiro), findsNothing);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(find.text('Achou todos!'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
   });
 
   group('marcar automático do Clube', () {
