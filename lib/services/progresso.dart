@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/ajudas.dart';
 import '../core/calendario.dart';
 import '../core/mais_jogos.dart';
 import 'estatisticas.dart';
@@ -62,6 +63,7 @@ class Progresso extends ChangeNotifier {
   static const _kDiarias = 'diarias';
   static const _kLaranjas = 'laranjas';
   static const _kDicas = 'dicas';
+  static const _kAjuda = 'ajuda_';
   static const _kAuto = 'marcar_automatico';
   static const _kSom = 'som';
   static const _kMusica = 'musica';
@@ -107,6 +109,9 @@ class Progresso extends ChangeNotifier {
 
   int laranjas = 0;
   int dicas = dicasIniciais;
+
+  /// Estoque de cada ajuda (core/ajudas.dart).
+  final Map<Ajuda, int> ajudas = {for (final a in Ajuda.values) a: a.inicial};
   bool marcarAutomatico = false;
 
   /// Efeitos sonoros (Configurações → Som).
@@ -177,6 +182,9 @@ class Progresso extends ChangeNotifier {
     }
     laranjas = _prefs.getInt(_kLaranjas) ?? 0;
     dicas = _prefs.getInt(_kDicas) ?? dicasIniciais;
+    for (final a in Ajuda.values) {
+      ajudas[a] = _prefs.getInt('$_kAjuda${a.name}') ?? a.inicial;
+    }
     marcarAutomatico = _prefs.getBool(_kAuto) ?? false;
     som = _prefs.getBool(_kSom) ?? true;
     musica = _prefs.getBool(_kMusica) ?? true;
@@ -227,6 +235,8 @@ class Progresso extends ChangeNotifier {
       _prefs.setString(_kDiarias, jsonEncode(diarias)),
       _prefs.setInt(_kLaranjas, laranjas),
       _prefs.setInt(_kDicas, dicas),
+      for (final e in ajudas.entries)
+        _prefs.setInt('$_kAjuda${e.key.name}', e.value),
       _prefs.setBool(_kAuto, marcarAutomatico),
       _prefs.setBool(_kSom, som),
       _prefs.setBool(_kMusica, musica),
@@ -353,6 +363,26 @@ class Progresso extends ChangeNotifier {
   void ganharDicas(int qtd) {
     dicas += qtd;
     _mudou();
+  }
+
+  /// Gasta uma ajuda do estoque (o clube usa sem gastar).
+  void gastarAjuda(Ajuda a) {
+    if (clube || ajudas[a]! <= 0) return;
+    ajudas[a] = ajudas[a]! - 1;
+    _mudou();
+  }
+
+  void ganharAjuda(Ajuda a) {
+    ajudas[a] = ajudas[a]! + 1;
+    _mudou();
+  }
+
+  /// Troca laranjas por uma ajuda. false = faltam laranjas.
+  bool trocarLaranjas(Ajuda a) {
+    if (laranjas < a.laranjas) return false;
+    laranjas -= a.laranjas;
+    ganharAjuda(a);
+    return true;
   }
 
   // ---------- configurações e compras ----------

@@ -63,7 +63,7 @@ const Map<String, String> fr = {
   'Desafio vencido!': 'Défi relevé !',
   'Para aquecer': 'Pour s’échauffer',
   'Grades até 8×8': 'Grilles jusqu’à 8×8',
-  'Grades até 9×9': 'Grilles jusqu’à 9×9',
+  'Grades até 10×10': 'Grilles jusqu’à 10×10',
   'Para quem já é craque': 'Pour les vrais as',
   'Aparecem as laranjas': 'Voici les oranges',
 
@@ -201,6 +201,25 @@ const Map<String, String> fr = {
           'A laranja ocupa a casa: ali não cabe capivara.':
       'Le nombre sur l’orange indique combien de capybaras se trouvent dans '
       'les 8 cases autour. L’orange occupe sa case : pas de capybara là.',
+  'Achar capi': 'Trouver',
+  'Folhinhas': 'Feuilles',
+  'Voltar erro': 'Effacer',
+  'Mostra onde está uma das capivaras que faltam. Nas estrelas, conta como uma dica.': 'Montre où se cache un des capybaras restants. Pour les étoiles, cela compte comme un indice.',
+  'Deixa folhinhas em várias casas onde não tem capivara. Nas estrelas, conta como uma dica.': 'Pose des feuilles sur plusieurs cases sans capybara. Pour les étoiles, cela compte comme un indice.',
+  'Apaga um erro desta partida: a lupa volta e ele não conta nas estrelas.': 'Efface une erreur de cette partie : la loupe revient et l’erreur ne compte pas pour les étoiles.',
+  'uma capivara achada': 'un capybara trouvé',
+  'folhinhas no tabuleiro': 'des feuilles sur la grille',
+  'a sua lupa de volta': 'ta loupe',
+  '{ajuda}, sem limite': '{ajuda}, illimité',
+  '{ajuda}, {n} em estoque': '{ajuda}, {n} en stock',
+  'Nenhum erro para apagar. Continue assim!':
+      'Aucune erreur à effacer. Continue comme ça !',
+  'Erro apagado: a lupa voltou!': 'Erreur effacée : la loupe est revenue !',
+  'Trocar {n} laranjas': 'Échanger {n} oranges',
+  'Você tem {n}': 'Tu en as {n}',
+  'Ver anúncio e usar': 'Voir la pub et utiliser',
+  'Ganhar e usar': 'Obtenir et utiliser',
+  'Usar agora': 'Utiliser',
   '1 lupa': '1 loupe',
   '1 dica': '1 indice',
   'Não tem capi aqui!': 'Pas de capi ici !',
@@ -338,8 +357,9 @@ const Map<String, String> fr = {
   'lilás': 'lilas',
   'pêssego': 'pêche',
   'verde-água': 'vert d’eau',
-  'limão': 'citron vert',
+  'azul-escura': 'bleu foncé',
   'bege': 'beige',
+  'magenta': 'magenta',
 
   // ---------- Loja (textos/loja.dart) ----------
   // Catálogo (services/loja.dart).

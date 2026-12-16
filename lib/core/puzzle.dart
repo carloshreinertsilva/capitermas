@@ -1,6 +1,6 @@
 /// Nome de cada cor do tabuleiro, em português (é a chave da tradução), na
 /// mesma ordem de `Tema.piscinas`: a região `r` é pintada com a cor
-/// `r % 9`. Como uma grade tem no máximo 9 regiões, cada região de uma fase
+/// `r % 10`. Como uma grade tem no máximo 10 regiões, cada região de uma fase
 /// tem uma cor só dela, e as dicas podem chamá-la pelo nome.
 const nomesDasCores = <String>[
   'azul',
@@ -10,8 +10,9 @@ const nomesDasCores = <String>[
   'lilás',
   'pêssego',
   'verde-água',
-  'limão',
+  'azul-escura',
   'bege',
+  'magenta',
 ];
 
 /// Nome da cor da região [regiao] (veja [nomesDasCores]).

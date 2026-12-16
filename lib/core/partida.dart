@@ -1,3 +1,5 @@
+import 'dart:math' show Random;
+
 import 'package:flutter/foundation.dart';
 
 import 'puzzle.dart';
@@ -354,6 +356,72 @@ class Partida extends ChangeNotifier {
       if (marcas[c] == desconhecida) _definir(c, vazia);
     }
     _depoisDeMudar();
+  }
+
+  // ---------- ajudas (core/ajudas.dart) ----------
+
+  /// Há erro para apagar agora?
+  bool get podeVoltarErro => erros > 0 && !_venceu && !travada;
+
+  /// Acha uma capivara que falta: a da cor com mais casas ainda em dúvida,
+  /// onde ela mais ajuda. Conta como dica. false = nada a fazer.
+  bool acharCapi() {
+    if (_venceu || travada) return false;
+    int? melhor;
+    var duvidas = -1;
+    for (var r = 0; r < p.n; r++) {
+      final c = r * p.n + p.solucao[r];
+      if (marcas[c] == capivara) continue;
+      var livres = 0;
+      for (var o = 0; o < p.casas; o++) {
+        if (p.regioes[o] == p.regioes[c] && marcas[o] == desconhecida) livres++;
+      }
+      if (livres > duvidas) {
+        duvidas = livres;
+        melhor = c;
+      }
+    }
+    if (melhor == null) return false;
+    _esquecerToque();
+    _fotografar();
+    dicasUsadas++;
+    _definir(melhor, capivara);
+    _depoisDeMudar();
+    return true;
+  }
+
+  /// Deixa folhinhas em até [Puzzle.n] casas livres sem capivara, sorteadas.
+  /// Conta como dica. Devolve quantas pôs.
+  int espalharFolhinhas([Random? sorteio]) {
+    if (_venceu || travada) return 0;
+    final livres = [
+      for (var c = 0; c < p.casas; c++)
+        if (!p.bloqueada(c) &&
+            marcas[c] == desconhecida &&
+            !p.ehCapivaraDaSolucao(c))
+          c,
+    ]..shuffle(sorteio);
+    if (livres.isEmpty) return 0;
+    _esquecerToque();
+    _fotografar();
+    dicasUsadas++;
+    final escolhidas = livres.take(p.n);
+    for (final c in escolhidas) {
+      _definir(c, vazia);
+    }
+    _depoisDeMudar();
+    return escolhidas.length;
+  }
+
+  /// Apaga um erro: a lupa volta e ele deixa de contar. A folhinha fixa da
+  /// casa fica, porque ali não tem capivara mesmo.
+  bool voltarErro() {
+    if (!podeVoltarErro) return false;
+    _esquecerToque();
+    erros--;
+    if (_gotas < gotasIniciais) _gotas++;
+    notifyListeners();
+    return true;
   }
 
   // ---------- interno ----------

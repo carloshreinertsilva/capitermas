@@ -36,6 +36,25 @@ const Map<String, String> enJogo = {
           'A laranja ocupa a casa: ali não cabe capivara.':
       'The number on an orange tells how many capybaras are in the 8 squares '
       'around it. The orange takes up its square: no capybara fits there.',
+  'Achar capi': 'Find capy',
+  'Folhinhas': 'Leaves',
+  'Voltar erro': 'Undo miss',
+  'Mostra onde está uma das capivaras que faltam. Nas estrelas, conta como uma dica.': 'Shows where one of the missing capybaras is. It counts as a hint for your stars.',
+  'Deixa folhinhas em várias casas onde não tem capivara. Nas estrelas, conta como uma dica.': 'Drops leaves on several squares with no capybara. It counts as a hint for your stars.',
+  'Apaga um erro desta partida: a lupa volta e ele não conta nas estrelas.': 'Erases one mistake from this game: the magnifier comes back and it won’t count against your stars.',
+  'uma capivara achada': 'one capybara found',
+  'folhinhas no tabuleiro': 'leaves on the board',
+  'a sua lupa de volta': 'your magnifier back',
+  '{ajuda}, sem limite': '{ajuda}, unlimited',
+  '{ajuda}, {n} em estoque': '{ajuda}, {n} left',
+  'Nenhum erro para apagar. Continue assim!':
+      'No mistakes to erase. Keep it up!',
+  'Erro apagado: a lupa voltou!': 'Mistake erased: your magnifier is back!',
+  'Trocar {n} laranjas': 'Trade {n} oranges',
+  'Você tem {n}': 'You have {n}',
+  'Ver anúncio e usar': 'Watch ad and use',
+  'Ganhar e usar': 'Get one and use it',
+  'Usar agora': 'Use now',
   '1 lupa': '1 magnifier',
   '1 dica': '1 hint',
   'Não tem capi aqui!': 'No capy here!',
@@ -154,8 +173,9 @@ const Map<String, String> enJogo = {
   'lilás': 'lilac',
   'pêssego': 'peach',
   'verde-água': 'aqua',
-  'limão': 'lime',
+  'azul-escura': 'dark blue',
   'bege': 'beige',
+  'magenta': 'magenta',
 };
 
 const Map<String, String> esJogo = {
@@ -193,6 +213,25 @@ const Map<String, String> esJogo = {
           'A laranja ocupa a casa: ali não cabe capivara.':
       'El número de la naranja dice cuántas capibaras hay en las 8 casillas '
       'a su alrededor. La naranja ocupa su casilla: ahí no cabe capibara.',
+  'Achar capi': 'Hallar capi',
+  'Folhinhas': 'Hojitas',
+  'Voltar erro': 'Borrar error',
+  'Mostra onde está uma das capivaras que faltam. Nas estrelas, conta como uma dica.': 'Muestra dónde está una de las capibaras que faltan. Para las estrellas, cuenta como una pista.',
+  'Deixa folhinhas em várias casas onde não tem capivara. Nas estrelas, conta como uma dica.': 'Deja hojitas en varias casillas sin capibara. Para las estrellas, cuenta como una pista.',
+  'Apaga um erro desta partida: a lupa volta e ele não conta nas estrelas.': 'Borra un error de esta partida: la lupa vuelve y no cuenta para las estrellas.',
+  'uma capivara achada': 'una capibara encontrada',
+  'folhinhas no tabuleiro': 'hojitas en el tablero',
+  'a sua lupa de volta': 'tu lupa de vuelta',
+  '{ajuda}, sem limite': '{ajuda}, sin límite',
+  '{ajuda}, {n} em estoque': '{ajuda}, {n} disponibles',
+  'Nenhum erro para apagar. Continue assim!':
+      'No hay errores que borrar. ¡Sigue así!',
+  'Erro apagado: a lupa voltou!': 'Error borrado: ¡la lupa volvió!',
+  'Trocar {n} laranjas': 'Cambiar {n} naranjas',
+  'Você tem {n}': 'Tienes {n}',
+  'Ver anúncio e usar': 'Ver anuncio y usar',
+  'Ganhar e usar': 'Obtener y usar',
+  'Usar agora': 'Usar ahora',
   '1 lupa': '1 lupa',
   '1 dica': '1 pista',
   'Não tem capi aqui!': '¡Aquí no hay capi!',
@@ -313,6 +352,7 @@ const Map<String, String> esJogo = {
   'lilás': 'lila',
   'pêssego': 'melocotón',
   'verde-água': 'verde agua',
-  'limão': 'lima',
+  'azul-escura': 'azul oscuro',
   'bege': 'beige',
+  'magenta': 'magenta',
 };

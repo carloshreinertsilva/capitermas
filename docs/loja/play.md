@@ -91,7 +91,7 @@ Travou? A dica não entrega a resposta de bandeja: ela destaca as casas que impo
 Procurou a capivara onde ela não está? Aparece "Não tem capi aqui!" e você perde uma lupa. Pense com calma e tente terminar sem perder nenhuma.
 
 60 FASES E UMA FASE DO DIA
-A campanha tem 60 fases que alternam fases leves e desafios de verdade, em tabuleiros de 5×5 a 9×9. E todo dia tem uma fase nova para manter a cabeça afiada.
+A campanha tem 60 fases que alternam fases leves e desafios de verdade, em tabuleiros de 5×5 a 10×10. E todo dia tem uma fase nova para manter a cabeça afiada.
 
 NO SEU RITMO
 Visual limpo e partidas curtas, para exercitar o raciocínio em qualquer pausa do dia. Jogue sem pressa e sem internet. O progresso fica salvo no seu aparelho, sem cadastro.
@@ -131,7 +131,7 @@ Stuck? A hint does not just hand you the answer: it highlights the squares that 
 Looked for a capybara where there is none? "No capy here!" pops up and you lose a magnifier. Think it through and try to finish without losing any.
 
 60 LEVELS AND A DAILY PUZZLE
-The campaign has 60 levels that alternate easygoing puzzles and real challenges, on boards from 5×5 to 9×9. And every day brings a new puzzle to keep your mind sharp.
+The campaign has 60 levels that alternate easygoing puzzles and real challenges, on boards from 5×5 to 10×10. And every day brings a new puzzle to keep your mind sharp.
 
 AT YOUR OWN PACE
 Clean visuals and short sessions to exercise your reasoning in any break of the day. Play with no rush and no internet needed. Your progress is saved on your device, no sign-up.
@@ -171,7 +171,7 @@ PISTAS QUE ENSEÑAN
 ¿Buscaste una capibara donde no la hay? Aparece "¡Aquí no hay capi!" y pierdes una lupa. Piensa con calma e intenta terminar sin perder ninguna.
 
 60 NIVELES Y UN NIVEL DEL DÍA
-La campaña tiene 60 niveles que alternan partidas ligeras y verdaderos desafíos, en tableros de 5×5 a 9×9. Y cada día hay un nivel nuevo para mantener la mente despierta.
+La campaña tiene 60 niveles que alternan partidas ligeras y verdaderos desafíos, en tableros de 5×5 a 10×10. Y cada día hay un nivel nuevo para mantener la mente despierta.
 
 A TU RITMO
 Diseño limpio y partidas cortas para ejercitar el razonamiento en cualquier pausa del día. Juega sin prisa y sin internet. Tu progreso se guarda en tu dispositivo, sin registro.
@@ -215,7 +215,7 @@ Bloqué ? L’indice ne te donne pas la réponse toute faite : il met en avant l
 Tu as cherché un capybara là où il n’y en a pas ? « Pas de capi ici ! » s’affiche et tu perds une loupe. Prends ton temps et essaie de finir sans en perdre une seule.
 
 60 NIVEAUX ET UN DÉFI DU JOUR
-La campagne compte 60 niveaux qui alternent grilles faciles et vrais défis, de 5×5 à 9×9. Et chaque jour, un nouveau défi pour garder l’esprit vif.
+La campagne compte 60 niveaux qui alternent grilles faciles et vrais défis, de 5×5 à 10×10. Et chaque jour, un nouveau défi pour garder l’esprit vif.
 
 À TON RYTHME
 Un design épuré et des parties courtes pour exercer ton raisonnement à chaque pause de la journée. Joue sans te presser et sans connexion. Ta progression est enregistrée sur ton appareil, sans inscription.
@@ -255,7 +255,7 @@ Festgefahren? Ein Tipp verrät nicht einfach die Lösung: Er hebt die wichtigen 
 Ein Capybara gesucht, wo keins ist? „Hier ist kein Capi!“ erscheint und du verlierst eine Lupe. Denk in Ruhe nach und versuch, ohne Verlust ans Ziel zu kommen.
 
 60 LEVEL UND EIN TAGESRÄTSEL
-Die Kampagne hat 60 Level, in denen sich leichte Rätsel und echte Herausforderungen abwechseln, auf Feldern von 5×5 bis 9×9. Und jeden Tag gibt es ein neues Rätsel, das deinen Kopf fit hält.
+Die Kampagne hat 60 Level, in denen sich leichte Rätsel und echte Herausforderungen abwechseln, auf Feldern von 5×5 bis 10×10. Und jeden Tag gibt es ein neues Rätsel, das deinen Kopf fit hält.
 
 IN DEINEM TEMPO
 Klares Design und kurze Runden, um in jeder Pause des Tages dein logisches Denken zu trainieren. Spiel ohne Eile und ohne Internet. Dein Fortschritt wird auf deinem Gerät gespeichert, ohne Anmeldung.
@@ -295,7 +295,7 @@ Bloccato? L’indizio non ti dà la risposta già pronta: evidenzia le caselle i
 Hai cercato un capibara dove non c’è? Appare "Qui niente capi!" e perdi una lente. Ragiona con calma e prova a finire senza perderne nessuna.
 
 60 LIVELLI E UNA SFIDA DEL GIORNO
-La campagna ha 60 livelli che alternano partite leggere e vere sfide, su griglie da 5×5 a 9×9. E ogni giorno c’è una sfida nuova per tenere la mente allenata.
+La campagna ha 60 livelli che alternano partite leggere e vere sfide, su griglie da 5×5 a 10×10. E ogni giorno c’è una sfida nuova per tenere la mente allenata.
 
 AL TUO RITMO
 Grafica pulita e partite brevi per allenare il ragionamento in ogni pausa della giornata. Gioca senza fretta e senza internet. I tuoi progressi restano salvati sul dispositivo, senza registrazione.

@@ -63,7 +63,7 @@ const Map<String, String> it = {
   'Desafio vencido!': 'Sfida vinta!',
   'Para aquecer': 'Per scaldarsi',
   'Grades até 8×8': 'Griglie fino a 8×8',
-  'Grades até 9×9': 'Griglie fino a 9×9',
+  'Grades até 10×10': 'Griglie fino a 10×10',
   'Para quem já é craque': 'Per veri campioni',
   'Aparecem as laranjas': 'Arrivano le arance',
 
@@ -203,6 +203,25 @@ const Map<String, String> it = {
       'Il numero sull’arancia dice quanti capibara ci sono nelle 8 caselle '
       'intorno. L’arancia occupa la sua casella: lì non c’è posto per un '
       'capibara.',
+  'Achar capi': 'Trova capi',
+  'Folhinhas': 'Foglioline',
+  'Voltar erro': 'Togli errore',
+  'Mostra onde está uma das capivaras que faltam. Nas estrelas, conta como uma dica.': 'Mostra dov’è uno dei capibara che mancano. Per le stelle vale come un indizio.',
+  'Deixa folhinhas em várias casas onde não tem capivara. Nas estrelas, conta como uma dica.': 'Lascia foglioline su varie caselle senza capibara. Per le stelle vale come un indizio.',
+  'Apaga um erro desta partida: a lupa volta e ele não conta nas estrelas.': 'Cancella un errore di questa partita: la lente torna e l’errore non conta per le stelle.',
+  'uma capivara achada': 'un capibara trovato',
+  'folhinhas no tabuleiro': 'foglioline sulla griglia',
+  'a sua lupa de volta': 'la tua lente',
+  '{ajuda}, sem limite': '{ajuda}, senza limiti',
+  '{ajuda}, {n} em estoque': '{ajuda}, {n} disponibili',
+  'Nenhum erro para apagar. Continue assim!':
+      'Nessun errore da cancellare. Continua così!',
+  'Erro apagado: a lupa voltou!': 'Errore cancellato: la lente è tornata!',
+  'Trocar {n} laranjas': 'Scambia {n} arance',
+  'Você tem {n}': 'Ne hai {n}',
+  'Ver anúncio e usar': 'Guarda la pubblicità e usa',
+  'Ganhar e usar': 'Ottieni e usa',
+  'Usar agora': 'Usa ora',
   '1 lupa': '1 lente',
   '1 dica': '1 indizio',
   'Não tem capi aqui!': 'Qui niente capi!',
@@ -339,8 +358,9 @@ const Map<String, String> it = {
   'lilás': 'lilla',
   'pêssego': 'pesca',
   'verde-água': 'acquamarina',
-  'limão': 'lime',
+  'azul-escura': 'blu scuro',
   'bege': 'beige',
+  'magenta': 'magenta',
 
   // ---------- Loja (textos/loja.dart) ----------
   // Catálogo (services/loja.dart).

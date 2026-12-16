@@ -59,7 +59,7 @@ const Map<String, String> enTelas = {
   'Desafio vencido!': 'Challenge beaten!',
   'Para aquecer': 'Warm-up',
   'Grades até 8×8': 'Grids up to 8×8',
-  'Grades até 9×9': 'Grids up to 9×9',
+  'Grades até 10×10': 'Grids up to 10×10',
   'Para quem já é craque': 'For real experts',
   'Aparecem as laranjas': 'Oranges show up',
 
@@ -238,7 +238,7 @@ const Map<String, String> esTelas = {
   'Desafio vencido!': '¡Desafío superado!',
   'Para aquecer': 'Para calentar',
   'Grades até 8×8': 'Tableros hasta 8×8',
-  'Grades até 9×9': 'Tableros hasta 9×9',
+  'Grades até 10×10': 'Tableros hasta 10×10',
   'Para quem já é craque': 'Para expertos',
   'Aparecem as laranjas': 'Aparecen las naranjas',
 

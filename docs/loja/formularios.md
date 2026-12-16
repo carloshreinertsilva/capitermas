@@ -70,7 +70,7 @@ segue declarada como obrigatória, porque o AdMob coleta os mesmos tipos.
 - E-mail: `contato@chstech.dev.br`
 - Categoria: **Jogo**
 - Violência, sangue, medo, sexo/nudez, linguagem ofensiva, drogas/álcool/tabaco: **Não** em todas.
-- Jogos de azar ou simulação de apostas: **Não** (lupas e dicas são do próprio quebra-cabeça; nada é sorteado).
+- Jogos de azar ou simulação de apostas: **Não** (lupas e dicas são do próprio quebra-cabeça; nada do que se ganha ou compra é sorteado).
 - Os usuários interagem ou trocam conteúdo entre si? **Não**.
 - Compartilha a localização do usuário? **Não**.
 - Permite comprar produtos digitais? **Sim** (refaça o questionário na versão 0.2.0 se ele foi respondido com "Não").

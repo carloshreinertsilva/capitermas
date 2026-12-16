@@ -22,7 +22,7 @@ configurar.
 | `tutorial_complete` | fechou o último cartão das regras | — |
 | `level_start` | começou uma fase, ou recomeçou do zero depois de ficar sem lupas | `mode` (`campanha`, `diaria`), `level` (1 a 60; a fase do dia não tem) |
 | `level_end` | a tentativa terminou | `mode`, `level`, `success`, `fim` (`venceu`, `recomecou`, `saiu`), `seconds`, `erros`, `dicas` |
-| `reward_ad` | pediu um vídeo premiado | `onde` (`dica`, `lupa`, `automatico`), `success` (1 = viu até o fim; 0 = fechou antes ou não havia vídeo) |
+| `reward_ad` | pediu um vídeo premiado | `onde` (`dica`, `lupa`, `automatico` e as ajudas `capi`, `folhas`, `volta`), `success` (1 = viu até o fim; 0 = fechou antes ou não havia vídeo) |
 | `interstitial_ad` | apareceu um anúncio entre fases | — |
 
 Onde cada um sai no código:

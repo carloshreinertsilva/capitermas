@@ -285,11 +285,7 @@ class _CapiEspiando extends StatelessWidget {
 class _MuroDeBlocos extends CustomPainter {
   const _MuroDeBlocos();
 
-  static const _regioes = [
-    [0, 0, 1, 2, 2],
-    [3, 1, 1, 1, 2],
-  ];
-  static const _cores = [0, 1, 2, 3];
+  static const _regioes = [0, 0, 1, 2, 2, 3, 1, 1, 1, 2];
 
   @override
   void paint(Canvas canvas, Size s) {
@@ -300,17 +296,9 @@ class _MuroDeBlocos extends CustomPainter {
     );
     canvas.drawRRect(
       fora.shift(const Offset(0, 5)),
-      Paint()..color = const Color(0x40000000),
+      Paint()..color = const Color(0x2E6E4029),
     );
-    canvas.drawRRect(
-      fora,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Tema.madeiraClara, Tema.madeira, Tema.madeiraEscura],
-        ).createShader(Offset.zero & s),
-    );
+    canvas.drawRRect(fora, Paint()..color = Tema.creme);
     final dentro = Rect.fromLTWH(
       moldura,
       moldura,
@@ -319,60 +307,13 @@ class _MuroDeBlocos extends CustomPainter {
     );
     final cw = dentro.width / 5, ch = dentro.height / 2;
     canvas.save();
-    canvas.clipRRect(
-      RRect.fromRectAndRadius(dentro, Radius.circular(moldura * .8)),
-    );
-    for (var l = 0; l < 2; l++) {
-      for (var c = 0; c < 5; c++) {
-        final r = Rect.fromLTWH(
-          dentro.left + c * cw,
-          dentro.top + l * ch,
-          cw + .5,
-          ch + .5,
-        );
-        final cor = Tema.piscinas[_cores[_regioes[l][c]]];
-        canvas.drawRect(
-          r,
-          Paint()
-            ..shader = LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [Color.lerp(cor, Colors.white, .18)!, cor],
-            ).createShader(r),
-        );
-      }
-    }
-    final grossa = Paint()
-      ..color = Tema.madeiraEscura
-      ..strokeWidth = max(3.0, cw * .07)
-      ..strokeCap = StrokeCap.round;
-    final fina = Paint()
-      ..color = Colors.white.withValues(alpha: .55)
-      ..strokeWidth = 1;
-    for (var l = 0; l < 2; l++) {
-      for (var c = 0; c < 5; c++) {
-        final x = dentro.left + (c + 1) * cw, y = dentro.top + (l + 1) * ch;
-        if (c < 4) {
-          canvas.drawLine(
-            Offset(x, dentro.top + l * ch),
-            Offset(x, dentro.top + (l + 1) * ch),
-            _regioes[l][c] == _regioes[l][c + 1] ? fina : grossa,
-          );
-        }
-        if (l < 1) {
-          canvas.drawLine(
-            Offset(dentro.left + c * cw, y),
-            Offset(x, y),
-            _regioes[l][c] == _regioes[l + 1][c] ? fina : grossa,
-          );
-        }
-      }
-    }
+    canvas.translate(dentro.left, dentro.top);
+    pintarBlocos(canvas, dentro.size, colunas: 5, regioes: _regioes);
+    canvas.restore();
     // Folhinha de "já olhei aqui" num bloco de baixo.
     canvas.save();
     canvas.translate(dentro.left + 3 * cw, dentro.top + ch);
     const FolhinhaPintor().paint(canvas, Size(cw, ch));
-    canvas.restore();
     canvas.restore();
   }
 

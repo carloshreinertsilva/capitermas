@@ -40,12 +40,12 @@ REGIOES = [
     '966077778800',
     '996000778110',
 ]
-# Índice da cor de cada região em Tema.piscinas.
+# Índice da cor de cada região em PISCINAS.
 CORES = [0, 1, 2, 3, 4, 5, 6, 7, 1, 8]
 # Casas com folhinha (linha, coluna).
 FOLHAS = [(0, 1), (1, 3), (2, 0), (3, 2), (4, 1), (5, 4), (0, 9), (1, 11), (3, 10), (5, 9), (2, 6), (4, 7)]
 
-# Tema.piscinas.
+# Cores da arte (as do tabuleiro até a 0.3).
 PISCINAS = [
     (159, 211, 242),  # azul céu
     (255, 217, 142),  # areia

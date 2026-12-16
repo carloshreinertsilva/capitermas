@@ -41,12 +41,16 @@ publicação do site: veja o `README.md`.
   da fase 6 nem nos primeiros 5 minutos, 6 minutos entre anúncios, nunca
   para quem comprou "Sem anúncios" ou é do Clube. Exceção: o anúncio
   **premiado pedido pelo jogador** pode aparecer durante a partida (dica,
-  lupa e liberar o "marcar automático" na fase).
+  lupa, ajudas e liberar o "marcar automático" na fase).
 - O "marcar automático" é do Clube: a regra fica em
   `lib/core/automatico.dart` (grátis para todos até a fase
   `ultimaFaseComAutomaticoGratis`; fora isso, anúncio premiado libera só
   naquela partida; "Sem anúncios" sozinho não dá direito; fase do dia não
   é grátis).
+- Ajudas de consumo (Achar capi, Folhinhas, Voltar erro): regra, estoque
+  inicial e preço em laranjas em `lib/core/ajudas.dart`. Sem estoque, o
+  jogador vê um vídeo premiado ou troca laranjas; o Clube usa sem limite.
+  Achar capi e Folhinhas contam como dica nas estrelas. Desfazer é livre.
 - Anúncios (AdMob) e compras (`in_app_purchase`) são de verdade desde a
   0.2.0 (`docs/admob.md`, `docs/compras.md`); a versão simulada fica só
   para os testes e a web em depuração. IDs do AdMob num lugar só

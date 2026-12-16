@@ -146,6 +146,50 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('ajudas: explica, usa, e sem estoque oferece vídeo e laranjas', (
+    tester,
+  ) async {
+    final s = await montar(tester, const Size(360, 640));
+    s.progresso.marcarTutorial('regras');
+    await tocar(tester, 'Jogar · Fase 1');
+    // Sem erro, "Voltar erro" não gasta nada.
+    await tocar(tester, 'Voltar erro, 1 em estoque');
+    expect(
+      find.text('Nenhum erro para apagar. Continue assim!'),
+      findsOneWidget,
+    );
+    // Primeira vez: o cartão explica; "Agora não" não gasta.
+    await tocar(tester, 'Achar capi, 1 em estoque');
+    await tocar(tester, 'Agora não');
+    expect(find.bySemanticsLabel('Achar capi, 1 em estoque'), findsOneWidget);
+    await tocar(tester, 'Achar capi, 1 em estoque');
+    await tocar(tester, 'Usar agora');
+    expect(find.bySemanticsLabel(RegExp('^casa .* capivara')), findsOneWidget);
+    // Sem estoque e sem laranjas: só o vídeo funciona.
+    await tocar(tester, 'Achar capi, 0 em estoque');
+    await tocar(tester, 'Trocar 150 laranjas');
+    expect(find.text('Você tem 0'), findsOneWidget);
+    await tocar(tester, 'Ver anúncio e usar');
+    for (var i = 0; i < 35; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tocar(tester, 'Fechar anúncio');
+    expect(
+      find.bySemanticsLabel(RegExp('^casa .* capivara')),
+      findsNWidgets(2),
+    );
+    // Com laranjas, troca e usa na hora.
+    s.progresso.laranjas = 160;
+    await tocar(tester, 'Achar capi, 0 em estoque');
+    await tocar(tester, 'Trocar 150 laranjas');
+    expect(s.progresso.laranjas, 10);
+    expect(
+      find.bySemanticsLabel(RegExp('^casa .* capivara')),
+      findsNWidgets(3),
+    );
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('sem dicas: oferece anúncio premiado', (tester) async {
     final s = await montar(tester, const Size(360, 640));
     s.progresso

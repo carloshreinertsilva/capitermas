@@ -1,3 +1,4 @@
+import 'package:capi_termas/core/ajudas.dart';
 import 'package:capi_termas/services/progresso.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -74,5 +75,26 @@ void main() {
     expect(p.dicas, 3);
     expect(p.temDica, isTrue);
     expect(p.livreDeAnuncios, isTrue);
+  });
+
+  test('ajudas: estoque guardado e trocado por laranjas', () async {
+    final p = await Progresso.carregar();
+    for (final a in Ajuda.values) {
+      expect(p.ajudas[a], a.inicial);
+    }
+    p.gastarAjuda(Ajuda.capi);
+    p.gastarAjuda(Ajuda.capi); // já zerado: não fica negativo
+    expect(p.ajudas[Ajuda.capi], 0);
+    p.laranjas = Ajuda.capi.laranjas - 1;
+    expect(p.trocarLaranjas(Ajuda.capi), isFalse);
+    p.laranjas = Ajuda.capi.laranjas + 5;
+    expect(p.trocarLaranjas(Ajuda.capi), isTrue);
+    expect((p.laranjas, p.ajudas[Ajuda.capi]), (5, 1));
+    p.gastarAjuda(Ajuda.folhas);
+    await Future<void>.delayed(Duration.zero);
+    final q = await Progresso.carregar();
+    expect(q.ajudas[Ajuda.capi], 1);
+    expect(q.ajudas[Ajuda.folhas], Ajuda.folhas.inicial - 1);
+    expect(q.laranjas, 5);
   });
 }

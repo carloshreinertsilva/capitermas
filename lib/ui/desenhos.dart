@@ -7,6 +7,59 @@ import '../core/solver.dart' show capivara;
 import '../l10n/idioma.dart';
 import 'tema.dart';
 
+/// Pinta uma grade de quadradinhos arredondados, um por casa. Não há
+/// borda entre as cores: entre casas da mesma cor o vão ganha um tom claro
+/// dela, e o bloco se lê inteiro; entre cores diferentes aparece o fundo.
+void pintarBlocos(
+  Canvas canvas,
+  Size s, {
+  required int colunas,
+  required List<int> regioes,
+}) {
+  final w = s.width / colunas, h = s.height / (regioes.length / colunas);
+  final vao = w * .07, raio = w * .15;
+  Rect casa(int c) => Rect.fromLTWH(
+    (c % colunas) * w,
+    (c ~/ colunas) * h,
+    w,
+    h,
+  ).deflate(vao / 2);
+  Color cor(int c) => Tema.piscinas[regioes[c] % Tema.piscinas.length];
+
+  for (var c = 0; c < regioes.length; c++) {
+    final ponte = Paint()..color = Color.lerp(cor(c), Tema.creme, .5)!;
+    final r = casa(c);
+    if (c % colunas < colunas - 1 && regioes[c] == regioes[c + 1]) {
+      canvas.drawRect(
+        Rect.fromLTRB(
+          r.right - raio,
+          r.top + raio * .5,
+          r.right + vao + raio,
+          r.bottom - raio * .5,
+        ),
+        ponte,
+      );
+    }
+    if (c + colunas < regioes.length && regioes[c] == regioes[c + colunas]) {
+      canvas.drawRect(
+        Rect.fromLTRB(
+          r.left + raio * .5,
+          r.bottom - raio,
+          r.right - raio * .5,
+          r.bottom + vao + raio,
+        ),
+        ponte,
+      );
+    }
+  }
+  for (var c = 0; c < regioes.length; c++) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(casa(c), Radius.circular(raio)),
+      Paint()..color = cor(c),
+    );
+  }
+}
+
 /// Laranja com folhinha e o número no meio.
 class LaranjaDesenho extends StatelessWidget {
   const LaranjaDesenho({
@@ -116,7 +169,7 @@ class FolhinhaPintor extends CustomPainter {
     canvas.translate(w / 2, h / 2);
     canvas.rotate(-pi / 5);
     // Folha deitada: ponta à direita, cabinho à esquerda.
-    final c = w * .16 * escala, l = w * .075 * escala;
+    final c = w * .22 * escala, l = w * .1 * escala;
     final folha = Path()
       ..moveTo(-c, 0)
       ..quadraticBezierTo(-c * .2, -l * 2.1, c, 0)
@@ -343,10 +396,10 @@ class LupaPintor extends CustomPainter {
 }
 
 /// Cor das folhinhas que o jogador deixa (as automáticas são mais apagadas).
-const corDaFolhinha = Color(0xB8436E2E);
+const corDaFolhinha = Color(0xEB2F5A22);
 
 /// Cor das folhinhas do "marcar automático".
-const corDaFolhinhaAutomatica = Color(0x5E436E2E);
+const corDaFolhinhaAutomatica = Color(0x8C2F5A22);
 
 /// Ícone pequeno de um gesto: um bloco com a folhinha (1 toque) ou com a
 /// capivara (2 toques) e, no canto, o número de toques.
@@ -370,10 +423,6 @@ class IconeDoToque extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: cor,
                   borderRadius: BorderRadius.circular(t * .22),
-                  border: Border.all(
-                    color: Tema.madeiraEscura,
-                    width: max(1.2, t * .06),
-                  ),
                 ),
                 child: duplo
                     ? Padding(
@@ -381,7 +430,10 @@ class IconeDoToque extends StatelessWidget {
                         child: Image.asset('assets/capi/filhote.webp'),
                       )
                     : const CustomPaint(
-                        painter: FolhinhaPintor(cor: corDaFolhinha, escala: 2),
+                        painter: FolhinhaPintor(
+                          cor: corDaFolhinha,
+                          escala: 1.5,
+                        ),
                       ),
               ),
             ),
@@ -596,7 +648,7 @@ class _DemoDoToqueState extends State<DemoDoToque>
       _EstadoDemo.folha => const CustomPaint(
         key: ValueKey('folha'),
         size: Size.infinite,
-        painter: FolhinhaPintor(cor: corDaFolhinha, escala: 1.6),
+        painter: FolhinhaPintor(cor: corDaFolhinha, escala: 1.2),
       ),
       _EstadoDemo.capi => Padding(
         key: const ValueKey('capi'),
@@ -607,12 +659,7 @@ class _DemoDoToqueState extends State<DemoDoToque>
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(lado * .16),
-        border: Border.all(color: Tema.madeiraEscura, width: 4),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.lerp(cor, Colors.white, .18)!, cor],
-        ),
+        color: cor,
       ),
       child: _semAnimacao
           ? conteudo
@@ -676,33 +723,61 @@ class CoresAchadas extends StatelessWidget {
       for (var c = 0; c < p.casas; c++)
         if (partida.marcas[c] == capivara) p.regioes[c],
     };
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      alignment: Alignment.centerLeft,
-      child: Row(
-        children: [
-          for (var r = 0; r < p.n; r++)
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 250),
-              width: 26,
-              height: 26,
-              margin: const EdgeInsets.only(right: 3),
-              decoration: BoxDecoration(
-                color: Tema.piscinas[r % Tema.piscinas.length],
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(
-                  color: achadas.contains(r)
-                      ? Tema.madeiraEscura
-                      : Tema.madeiraClara,
-                  width: achadas.contains(r) ? 2 : 1,
+    return Semantics(
+      label: tr('Capivaras {a} de {b}', {'a': achadas.length, 'b': p.n}),
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var r = 0; r < p.n; r++)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: SizedBox.square(
+                  dimension: 28,
+                  child: achadas.contains(r)
+                      ? DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Tema.piscinas[r % Tema.piscinas.length],
+                            borderRadius: BorderRadius.circular(9),
+                          ),
+                          child: Image.asset('assets/capi/filhote.webp'),
+                        )
+                      : CustomPaint(
+                          painter: _SilhuetaPintor(
+                            Tema.piscinas[r % Tema.piscinas.length],
+                          ),
+                        ),
                 ),
               ),
-              child: achadas.contains(r)
-                  ? Image.asset('assets/capi/filhote.webp')
-                  : null,
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// Silhueta de capivara ainda escondida: cabeça larga e duas orelhinhas.
+class _SilhuetaPintor extends CustomPainter {
+  const _SilhuetaPintor(this.cor);
+  final Color cor;
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final w = s.width, h = s.height;
+    final tinta = Paint()..color = cor;
+    canvas.drawCircle(Offset(w * .24, h * .24), w * .13, tinta);
+    canvas.drawCircle(Offset(w * .76, h * .24), w * .13, tinta);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromLTRB(w * .1, h * .18, w * .9, h * .92),
+        Radius.circular(w * .32),
+      ),
+      tinta,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _SilhuetaPintor old) => old.cor != cor;
 }

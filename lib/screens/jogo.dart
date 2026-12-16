@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 
+import '../core/ajudas.dart';
 import '../core/automatico.dart';
 import '../core/calendario.dart';
 import '../core/partida.dart';
@@ -447,6 +448,59 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     return false;
   }
 
+  // ---------- ajudas (core/ajudas.dart) ----------
+
+  /// Usa uma ajuda. Na primeira vez, e sempre que o estoque acabou, um
+  /// cartão explica o que ela faz e como ganhar mais.
+  Future<void> _usarAjuda(Ajuda a) async {
+    if (_terminou || _partida.travada) return;
+    if (a == Ajuda.volta && !_partida.podeVoltarErro) {
+      _aviso(tr('Nenhum erro para apagar. Continue assim!'));
+      return;
+    }
+    final s = Escopo.of(context);
+    final prog = s.progresso;
+    final visto = 'ajuda_${a.name}';
+    final tem = prog.clube || prog.ajudas[a]! > 0;
+    if (!tem || !prog.viuTutorial(visto)) {
+      _partida.pausar();
+      final escolha = await showDialog<String>(
+        context: context,
+        builder: (_) => _CartaoDeAjuda(
+          ajuda: a,
+          tem: tem,
+          laranjas: prog.laranjas,
+          videos: s.anuncios.temVideos,
+        ),
+      );
+      if (!mounted) return;
+      var pode = escolha == 'usar';
+      if (escolha == 'laranjas') pode = prog.trocarLaranjas(a);
+      if (escolha == 'anuncio') {
+        pode = await _premiado(s, a.name, premio: tr(a.premio));
+        if (!mounted) return;
+        if (pode) prog.ganharAjuda(a);
+      }
+      _partida.retomar();
+      if (!pode) return;
+      prog.marcarTutorial(visto);
+    }
+    final usou = switch (a) {
+      Ajuda.capi => _partida.acharCapi(),
+      Ajuda.folhas => _partida.espalharFolhinhas() > 0,
+      Ajuda.volta => _partida.voltarErro(),
+    };
+    if (!usou) {
+      _aviso(tr('Tudo certo por aqui! Continue assim.'));
+      return;
+    }
+    prog.gastarAjuda(a);
+    if (a == Ajuda.volta) {
+      s.audio.tocar(Som.dica);
+      _aviso(tr('Erro apagado: a lupa voltou!'), icone: Icons.search_rounded);
+    }
+  }
+
   // ---------- marcar automático ----------
 
   /// Liga ou desliga o Automático. Desligar é sempre possível; ligar sem
@@ -515,6 +569,8 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
           ),
           backgroundColor: Tema.madeiraEscura,
           behavior: SnackBarBehavior.floating,
+          // Acima da barra de ajudas, para não tampar os botões.
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 96),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -673,64 +729,72 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
                               aoAplicar: () => _partida.aplicarDica(_dica!),
                               aoFechar: () => setState(() => _dica = null),
                             )
-                          : _Situacao(
+                          : Column(
                               key: const ValueKey('situacao'),
-                              partida: _partida,
-                              legenda: mostrarLegendaDosToques(
-                                fase: jogo.fase,
-                                concluidas: prog.fases.length,
-                              ),
+                              children: [
+                                Expanded(
+                                  child: _Situacao(
+                                    partida: _partida,
+                                    legenda: mostrarLegendaDosToques(
+                                      fase: jogo.fase,
+                                      concluidas: prog.fases.length,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 6),
+                                _ferramentas(prog),
+                              ],
                             ),
                     ),
                   ),
                 ),
-                // Barra inferior: botões grandes, sempre no mesmo lugar.
+                // Barra inferior: as quatro ajudas, sempre no mesmo lugar.
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+                  padding: const EdgeInsets.fromLTRB(8, 4, 8, 10),
                   child: ListenableBuilder(
                     listenable: prog,
                     builder: (context, _) => Row(
                       children: [
-                        _BotaoDaBarra(
-                          rotulo: tr('Desfazer'),
-                          texto: tr('Desfazer'),
-                          icone: Icons.undo_rounded,
-                          aoTocar: _partida.podeDesfazer && !_terminou
-                              ? _partida.desfazer
-                              : null,
+                        _botaoDeAjuda(
+                          prog,
+                          Ajuda.capi,
+                          Image.asset('assets/capi/filhote.webp', height: 34),
                         ),
                         _BotaoDaBarra(
                           rotulo: prog.clube
                               ? tr('Dica, ilimitadas')
                               : tr('Dica, {n} em estoque', {'n': prog.dicas}),
                           texto: tr('Dica'),
-                          icone: Icons.lightbulb_rounded,
-                          selo: prog.clube ? '∞' : '${prog.dicas}',
+                          icone: const Icon(
+                            Icons.lightbulb_rounded,
+                            color: Tema.ouro,
+                            size: 34,
+                          ),
+                          selo: _selo(prog.clube, prog.dicas),
                           ligado: _dica != null,
                           aoTocar: _terminou ? null : _pedirDica,
                         ),
-                        _BotaoDaBarra(
-                          rotulo: tr('Reiniciar'),
-                          texto: tr('Reiniciar'),
-                          icone: Icons.restart_alt_rounded,
-                          aoTocar: _terminou || _partida.travada
-                              ? null
-                              : _confirmarReinicio,
+                        _botaoDeAjuda(
+                          prog,
+                          Ajuda.folhas,
+                          const SizedBox.square(
+                            dimension: 34,
+                            child: CustomPaint(
+                              painter: FolhinhaPintor(
+                                cor: Tema.folha,
+                                escala: 1.9,
+                              ),
+                            ),
+                          ),
                         ),
-                        _BotaoDaBarra(
-                          rotulo: _partida.marcarAutomatico
-                              ? tr('Marcar automático ligado')
-                              : _podeAutomatico(prog)
-                              ? tr('Marcar automático desligado')
-                              : tr('Marcar automático, recurso do Clube'),
-                          texto: tr('Automático'),
-                          icone: Icons.auto_awesome_rounded,
-                          ligado: _partida.marcarAutomatico,
-                          alternavel: true,
-                          bloqueado:
-                              !_partida.marcarAutomatico &&
-                              !_podeAutomatico(prog),
-                          aoTocar: _alternarAutomatico,
+                        _botaoDeAjuda(
+                          prog,
+                          Ajuda.volta,
+                          const Icon(
+                            Icons.youtube_searched_for_rounded,
+                            color: Tema.turquesa,
+                            size: 34,
+                          ),
                         ),
                       ],
                     ),
@@ -743,6 +807,61 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
       ),
     );
   }
+
+  /// O número no canto do botão: estoque, "+" (acabou: dá para ganhar mais)
+  /// ou "∞" (Clube).
+  String _selo(bool clube, int estoque) =>
+      clube ? '∞' : (estoque > 0 ? '$estoque' : '+');
+
+  Widget _botaoDeAjuda(Progresso prog, Ajuda a, Widget icone) {
+    final n = prog.ajudas[a]!;
+    final nome = tr(a.nome);
+    return _BotaoDaBarra(
+      rotulo: prog.clube
+          ? tr('{ajuda}, sem limite', {'ajuda': nome})
+          : tr('{ajuda}, {n} em estoque', {'ajuda': nome, 'n': n}),
+      texto: nome,
+      icone: icone,
+      selo: _selo(prog.clube, n),
+      aoTocar: _terminou ? null : () => _usarAjuda(a),
+    );
+  }
+
+  /// Os controles que não gastam nada: desfazer, reiniciar e o Automático.
+  Widget _ferramentas(Progresso prog) => ListenableBuilder(
+    listenable: prog,
+    builder: (context, _) => Row(
+      children: [
+        _BotaoPequeno(
+          rotulo: tr('Desfazer'),
+          texto: tr('Desfazer'),
+          icone: Icons.undo_rounded,
+          aoTocar: _partida.podeDesfazer && !_terminou
+              ? _partida.desfazer
+              : null,
+        ),
+        _BotaoPequeno(
+          rotulo: tr('Reiniciar'),
+          texto: tr('Reiniciar'),
+          icone: Icons.restart_alt_rounded,
+          aoTocar: _terminou || _partida.travada ? null : _confirmarReinicio,
+        ),
+        _BotaoPequeno(
+          rotulo: _partida.marcarAutomatico
+              ? tr('Marcar automático ligado')
+              : _podeAutomatico(prog)
+              ? tr('Marcar automático desligado')
+              : tr('Marcar automático, recurso do Clube'),
+          texto: tr('Automático'),
+          icone: Icons.auto_awesome_rounded,
+          ligado: _partida.marcarAutomatico,
+          alternavel: true,
+          bloqueado: !_partida.marcarAutomatico && !_podeAutomatico(prog),
+          aoTocar: _alternarAutomatico,
+        ),
+      ],
+    ),
+  );
 
   Future<void> _confirmarReinicio() async {
     // Tabuleiro já limpo: nada a fazer.
@@ -789,14 +908,122 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
   }
 }
 
-/// Botão da barra inferior: ícone grande com legenda e selo opcional.
+/// Botão da barra inferior: desenho grande, legenda e estoque no canto.
 class _BotaoDaBarra extends StatelessWidget {
   const _BotaoDaBarra({
     required this.rotulo,
     required this.texto,
     required this.icone,
     required this.aoTocar,
-    this.selo,
+    required this.selo,
+    this.ligado = false,
+  });
+
+  final String rotulo;
+  final String texto;
+  final Widget icone;
+  final VoidCallback? aoTocar;
+  final String selo;
+  final bool ligado;
+
+  @override
+  Widget build(BuildContext context) {
+    final ativo = aoTocar != null;
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Semantics(
+          label: rotulo,
+          button: true,
+          enabled: ativo,
+          excludeSemantics: true,
+          onTap: aoTocar,
+          child: GestureDetector(
+            onTap: aoTocar,
+            child: Opacity(
+              opacity: ativo ? 1 : .5,
+              child: Container(
+                height: 72,
+                decoration: BoxDecoration(
+                  color: Tema.creme,
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(
+                    color: ligado ? Tema.laranja : Colors.white,
+                    width: 2,
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x2E6E4029),
+                      offset: Offset(0, 4),
+                      blurRadius: 8,
+                    ),
+                  ],
+                ),
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(height: 36, child: Center(child: icone)),
+                          const SizedBox(height: 2),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                texto,
+                                style: Tema.texto(
+                                  13,
+                                  cor: Tema.madeiraEscura,
+                                  peso: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Positioned(
+                      top: -8,
+                      right: -4,
+                      child: Container(
+                        constraints: const BoxConstraints(minWidth: 26),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: selo == '+' ? Tema.turquesa : Tema.laranja,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Tema.creme, width: 2),
+                        ),
+                        child: Text(
+                          selo,
+                          textAlign: TextAlign.center,
+                          style: Tema.titulo(15, cor: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Controle que não gasta nada: ícone e texto numa linha só.
+class _BotaoPequeno extends StatelessWidget {
+  const _BotaoPequeno({
+    required this.rotulo,
+    required this.texto,
+    required this.icone,
+    required this.aoTocar,
     this.ligado = false,
     this.alternavel = false,
     this.bloqueado = false,
@@ -806,20 +1033,18 @@ class _BotaoDaBarra extends StatelessWidget {
   final String texto;
   final IconData icone;
   final VoidCallback? aoTocar;
-  final String? selo;
   final bool ligado;
 
   /// Botão de liga/desliga (anuncia o estado para a acessibilidade).
   final bool alternavel;
 
-  /// Recurso do Clube ainda não liberado: um cadeado no canto.
+  /// Recurso do Clube ainda não liberado: um cadeado no lugar do ícone.
   final bool bloqueado;
 
   @override
   Widget build(BuildContext context) {
     final ativo = aoTocar != null;
-    final fundo = ligado ? Tema.turquesa : Tema.madeira;
-    final borda = ligado ? Tema.turquesaEscura : Tema.madeiraEscura;
+    final cor = ligado ? Colors.white : Tema.madeiraEscura;
     return Expanded(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -831,83 +1056,36 @@ class _BotaoDaBarra extends StatelessWidget {
           excludeSemantics: true,
           onTap: aoTocar,
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: aoTocar,
             child: Opacity(
-              opacity: ativo ? 1 : .5,
+              opacity: ativo ? 1 : .45,
               child: Container(
-                height: 72,
+                height: 40,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
                 decoration: BoxDecoration(
-                  color: fundo,
+                  color: ligado
+                      ? Tema.turquesa
+                      : Tema.creme.withValues(alpha: .7),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: borda, width: 2.5),
-                  boxShadow: [
-                    BoxShadow(color: borda, offset: const Offset(0, 4)),
-                  ],
                 ),
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(icone, color: Tema.creme, size: 30),
-                          const SizedBox(height: 2),
-                          FittedBox(
-                            child: Text(
-                              texto,
-                              style: Tema.texto(
-                                13,
-                                cor: Tema.creme,
-                                peso: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ],
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    children: [
+                      Icon(
+                        bloqueado ? Icons.lock_rounded : icone,
+                        key: bloqueado ? const ValueKey('cadeado') : null,
+                        size: 20,
+                        color: cor,
                       ),
-                    ),
-                    if (selo != null)
-                      Positioned(
-                        top: -8,
-                        right: -6,
-                        child: Container(
-                          constraints: const BoxConstraints(minWidth: 26),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Tema.laranja,
-                            borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: Tema.creme, width: 2),
-                          ),
-                          child: Text(
-                            selo!,
-                            textAlign: TextAlign.center,
-                            style: Tema.titulo(15, cor: Colors.white),
-                          ),
-                        ),
+                      const SizedBox(width: 5),
+                      Text(
+                        texto,
+                        style: Tema.texto(14, cor: cor, peso: FontWeight.w600),
                       ),
-                    if (bloqueado)
-                      Positioned(
-                        top: -8,
-                        right: -6,
-                        child: Container(
-                          key: const ValueKey('cadeado'),
-                          padding: const EdgeInsets.all(3),
-                          decoration: BoxDecoration(
-                            color: Tema.ouro,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Tema.creme, width: 2),
-                          ),
-                          child: const Icon(
-                            Icons.lock_rounded,
-                            size: 15,
-                            color: Tema.madeiraEscura,
-                          ),
-                        ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -924,70 +1102,50 @@ class _BotaoDaBarra extends StatelessWidget {
 bool mostrarLegendaDosToques({int? fase, required int concluidas}) =>
     fase != null ? fase <= 3 : concluidas < 3;
 
-/// Situação da partida quando não há dica: capivaras colocadas e lembrete
-/// (a regra, ou a legenda dos toques nas primeiras fases).
+/// Situação da partida quando não há dica: a regra, ou a legenda dos toques
+/// nas primeiras fases.
 class _Situacao extends StatelessWidget {
-  const _Situacao({super.key, required this.partida, this.legenda = false});
+  const _Situacao({required this.partida, this.legenda = false});
   final Partida partida;
   final bool legenda;
 
   @override
   Widget build(BuildContext context) {
-    final p = partida.p;
-    final String texto;
-    if (partida.venceu) {
-      texto = tr('Achou todas as capivaras!');
-    } else if (partida.travada) {
-      texto = tr('Sem lupas: escolha como continuar.');
-    } else {
-      texto = p.laranjas.isNotEmpty
-          ? tr(
-              'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.',
-            )
-          : tr('Uma capivara por linha, coluna e cor, sem encostar.');
-    }
-    final comLegenda = legenda && !partida.venceu && !partida.travada;
-    return Painel(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-      child: Row(
-        children: [
-          Image.asset('assets/capi/filhote.webp', width: 52, height: 52),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Semantics(
-                  label: tr('Capivaras {a} de {b}', {
-                    'a': partida.capivaras,
-                    'b': p.n,
-                  }),
-                  excludeSemantics: true,
-                  child: CoresAchadas(partida: partida),
-                ),
-                const SizedBox(height: 2),
-                if (comLegenda) ...[
-                  _LinhaDaLegenda(
-                    duplo: false,
-                    texto: tr('1 toque: aqui não tem capi'),
-                  ),
-                  const SizedBox(height: 3),
-                  _LinhaDaLegenda(
-                    duplo: true,
-                    texto: tr('2 toques: achei o capi!'),
-                  ),
-                ] else
-                  Text(
-                    texto,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: Tema.texto(13.5, cor: Tema.madeiraEscura),
-                  ),
-              ],
+    if (legenda && !partida.venceu && !partida.travada) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            _LinhaDaLegenda(
+              duplo: false,
+              texto: tr('1 toque: aqui não tem capi'),
             ),
-          ),
-        ],
+            const SizedBox(height: 5),
+            _LinhaDaLegenda(duplo: true, texto: tr('2 toques: achei o capi!')),
+          ],
+        ),
+      );
+    }
+    final texto = partida.venceu
+        ? tr('Achou todas as capivaras!')
+        : partida.travada
+        ? tr('Sem lupas: escolha como continuar.')
+        : partida.p.laranjas.isNotEmpty
+        ? tr(
+            'Uma por linha, coluna e cor. A laranja conta as capivaras em volta.',
+          )
+        : tr('Uma capivara por linha, coluna e cor, sem encostar.');
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Text(
+          texto,
+          maxLines: 2,
+          textAlign: TextAlign.center,
+          overflow: TextOverflow.ellipsis,
+          style: Tema.texto(14, cor: Tema.madeiraEscura),
+        ),
       ),
     );
   }
@@ -1326,6 +1484,120 @@ class _CartaoAutomatico extends StatelessWidget {
                 tamanhoTexto: 19,
                 aoTocar: () => Navigator.of(context).pop('clube'),
               ),
+              const SizedBox(height: 8),
+              Semantics(
+                label: tr('Agora não'),
+                button: true,
+                excludeSemantics: true,
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(tr('Agora não'), style: Tema.texto(16)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Cartão de uma ajuda: o que ela faz e, sem estoque, como ganhar mais.
+/// Devolve 'usar', 'laranjas', 'anuncio' ou null (agora não).
+class _CartaoDeAjuda extends StatelessWidget {
+  const _CartaoDeAjuda({
+    required this.ajuda,
+    required this.tem,
+    required this.laranjas,
+    required this.videos,
+  });
+
+  final Ajuda ajuda;
+
+  /// Há estoque (ou é do Clube): é só usar.
+  final bool tem;
+
+  /// Laranjas do jogador.
+  final int laranjas;
+  final bool videos;
+
+  @override
+  Widget build(BuildContext context) {
+    final trocar = tr('Trocar {n} laranjas', {'n': ajuda.laranjas});
+    final ver = videos ? tr('Ver anúncio e usar') : tr('Ganhar e usar');
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.all(20),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Painel(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Image.asset(
+                        'assets/capi/aponta_caramelo.webp',
+                        height: 88,
+                      ),
+                      const SizedBox(height: 6),
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          tr(ajuda.nome),
+                          textAlign: TextAlign.center,
+                          style: Tema.titulo(26, cor: Tema.laranja),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        tr(ajuda.explicacao),
+                        textAlign: TextAlign.center,
+                        style: Tema.texto(16),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              if (tem)
+                BotaoGrande(
+                  rotulo: tr('Usar agora'),
+                  texto: tr('Usar agora'),
+                  largura: double.infinity,
+                  altura: 56,
+                  aoTocar: () => Navigator.of(context).pop('usar'),
+                )
+              else ...[
+                BotaoGrande(
+                  rotulo: ver,
+                  texto: ver,
+                  icone: videos
+                      ? Icons.ondemand_video_rounded
+                      : Icons.auto_awesome_rounded,
+                  cor: Tema.turquesa,
+                  corBorda: Tema.turquesaEscura,
+                  largura: double.infinity,
+                  altura: 56,
+                  tamanhoTexto: 19,
+                  aoTocar: () => Navigator.of(context).pop('anuncio'),
+                ),
+                const SizedBox(height: 12),
+                BotaoGrande(
+                  rotulo: trocar,
+                  texto: trocar,
+                  subtitulo: tr('Você tem {n}', {'n': laranjas}),
+                  largura: double.infinity,
+                  altura: 62,
+                  tamanhoTexto: 19,
+                  aoTocar: laranjas >= ajuda.laranjas
+                      ? () => Navigator.of(context).pop('laranjas')
+                      : null,
+                ),
+              ],
               const SizedBox(height: 8),
               Semantics(
                 label: tr('Agora não'),

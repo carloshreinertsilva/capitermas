@@ -26,12 +26,12 @@ const _ondas = [
   '6r 7m 8m 7m 8d', // 16 a 20
   '6r* 7m* 8m 7m* 9d', // 21 a 25
   '7r 8m* 7m 8m 9d*', // 26 a 30
-  '7r* 8m 9m 8m* 8d', // 31 a 35
-  '7r 8m* 9m 8m 9d*', // 36 a 40
-  '7r* 9m 8m* 9m 9d', // 41 a 45
-  '8r 8m* 9m 8m 9d*', // 46 a 50
-  '7r* 9m 8m 9m* 9d', // 51 a 55
-  '8r 9m* 8m 9m 9d*', // 56 a 60
+  '7r* 8m 9m 8m* 9d', // 31 a 35
+  '7r 8m* 9m 8m 10d', // 36 a 40
+  '7r* 9m 8m* 9m 10d', // 41 a 45
+  '8r 10m 8m* 9m 10d*', // 46 a 50
+  '7r* 9m 10m 8m 10d', // 51 a 55
+  '8r 10m* 9m 10m 10d*', // 56 a 60
 ];
 
 /// A fase 1 não é sorteada: é a do tutorial, e os testes de tela jogam nela
@@ -63,8 +63,12 @@ Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
       return Receita(
         n: n,
         nivel: 2,
-        esforcoMin: onda < 1 ? 9 : const {6: 15, 7: 18, 8: 23, 9: 27}[n]!,
-        esforcoMax: onda < 1 ? 15 : const {6: 24, 7: 30, 8: 38, 9: 46}[n]!,
+        esforcoMin: onda < 1
+            ? 9
+            : const {6: 15, 7: 18, 8: 23, 9: 27, 10: 32}[n]!,
+        esforcoMax: onda < 1
+            ? 15
+            : const {6: 24, 7: 30, 8: 38, 9: 46, 10: 56}[n]!,
         tecnicaMax: tecnica,
         maxCoresDeUmaCasa: onda < 1 ? 1 : 0,
         laranjas: l,
@@ -75,8 +79,8 @@ Receita _receita(int n, Ritmo ritmo, {bool laranjas = false, int onda = 5}) {
       return Receita(
         n: n,
         nivel: 3,
-        esforcoMin: const {6: 18, 7: 36, 8: 50, 9: 60}[n]! + extra,
-        esforcoMax: const {6: 24, 7: 55, 8: 80, 9: 95}[n]! + extra * 2,
+        esforcoMin: const {6: 18, 7: 36, 8: 50, 9: 60, 10: 70}[n]! + extra,
+        esforcoMax: const {6: 24, 7: 55, 8: 80, 9: 95, 10: 110}[n]! + extra * 2,
         tecnicaMax: tecnica,
         laranjas: l,
       );
@@ -88,12 +92,12 @@ Receita receitaDaFase(int f) {
   final onda = (f - 1) ~/ 5;
   final s = _ondas[onda].split(' ')[(f - 1) % 5];
   return _receita(
-    int.parse(s[0]),
-    switch (s[1]) {
-      'r' => Ritmo.respiro,
-      'm' => Ritmo.media,
-      _ => Ritmo.desafio,
-    },
+    int.parse(s.replaceAll(RegExp(r'\D'), '')),
+    s.contains('r')
+        ? Ritmo.respiro
+        : s.contains('m')
+        ? Ritmo.media
+        : Ritmo.desafio,
     laranjas: s.endsWith('*'),
     onda: onda,
   );

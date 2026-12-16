@@ -526,4 +526,46 @@ void main() {
     agora = agora.add(const Duration(minutes: 1));
     expect(pt.tempo, const Duration(seconds: 40));
   });
+
+  group('ajudas', () {
+    test('achar capi: põe uma capivara certa e conta como dica', () {
+      final pt = Partida(f1);
+      for (var r = 0; r < f1.n; r++) {
+        expect(pt.acharCapi(), isTrue);
+        expect(pt.marcas.where((m) => m == capivara).length, r + 1);
+        expect(pt.dicasUsadas, r + 1);
+      }
+      expect(pt.venceu, isTrue);
+      expect(pt.erros, 0);
+      expect(pt.acharCapi(), isFalse);
+    });
+
+    test('folhinhas: só em casas sem capivara, até uma por linha', () {
+      final pt = Partida(f1);
+      expect(pt.espalharFolhinhas(), f1.n);
+      expect(pt.dicasUsadas, 1);
+      for (var r = 0; r < f1.n; r++) {
+        expect(pt.marcas[certa(f1, r)], desconhecida);
+      }
+      while (pt.espalharFolhinhas() > 0) {}
+      expect(pt.marcas.where((m) => m == desconhecida).length, f1.n);
+      // Sem nada a marcar, não gasta nem conta.
+      final antes = pt.dicasUsadas;
+      expect(pt.espalharFolhinhas(), 0);
+      expect(pt.dicasUsadas, antes);
+    });
+
+    test('voltar erro: a lupa volta e o erro deixa de contar', () {
+      final pt = Partida(f1);
+      expect(pt.voltarErro(), isFalse);
+      final c = erradas(f1).first;
+      marcar(pt, c, capivara);
+      expect((pt.gotas, pt.erros), (gotasIniciais - 1, 1));
+      expect(pt.voltarErro(), isTrue);
+      expect((pt.gotas, pt.erros), (gotasIniciais, 0));
+      // A casa continua marcada como vazia: ali não tem capivara mesmo.
+      expect(pt.marcas[c], vazia);
+      expect(pt.voltarErro(), isFalse);
+    });
+  });
 }

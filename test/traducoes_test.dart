@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:capi_termas/core/ajudas.dart';
 import 'package:capi_termas/core/mais_jogos.dart';
 import 'package:capi_termas/core/puzzle.dart';
 import 'package:capi_termas/core/solver.dart';
@@ -190,6 +191,7 @@ void main() {
       'rosa',
       'verde',
       'bege',
+      'magenta',
       'Tempo',
       'Labirinto',
       'Tempo {t}',
@@ -453,6 +455,27 @@ void main() {
           expect(find.text(t('Acabaram as dicas')), findsOneWidget);
           conferir();
           await tocar(tester, t('Agora não'));
+
+          // Ajudas: o cartão com estoque e o sem estoque cabem na tela.
+          for (final a in [Ajuda.capi, Ajuda.folhas]) {
+            for (final n in [a.inicial, 0]) {
+              s.progresso.ajudas[a] = n;
+              s.progresso.gastarDica(); // redesenha a barra
+              await tester.pump(const Duration(seconds: 1));
+              await tocar(
+                tester,
+                t('{ajuda}, {n} em estoque', {'ajuda': t(a.nome), 'n': n}),
+              );
+              expect(
+                find.bySemanticsLabel(
+                  t(n > 0 ? 'Usar agora' : 'Ver anúncio e usar'),
+                ),
+                findsOneWidget,
+              );
+              conferir();
+              await tocar(tester, t('Agora não'));
+            }
+          }
 
           // Três erros: a água esfria.
           for (final c in ['C1', 'C2', 'C4']) {

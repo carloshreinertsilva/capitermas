@@ -63,7 +63,7 @@ const Map<String, String> de = {
   'Desafio vencido!': 'Herausforderung gemeistert!',
   'Para aquecer': 'Zum Aufwärmen',
   'Grades até 8×8': 'Raster bis 8×8',
-  'Grades até 9×9': 'Raster bis 9×9',
+  'Grades até 10×10': 'Raster bis 10×10',
   'Para quem já é craque': 'Für echte Könner',
   'Aparecem as laranjas': 'Jetzt mit Orangen',
 
@@ -204,6 +204,25 @@ const Map<String, String> de = {
       'Die Zahl auf der Orange sagt, wie viele Capybaras in den 8 Feldern '
       'drumherum sind. Die Orange belegt ihr Feld: Dort passt kein Capybara '
       'hin.',
+  'Achar capi': 'Capy finden',
+  'Folhinhas': 'Blätter',
+  'Voltar erro': 'Fehler weg',
+  'Mostra onde está uma das capivaras que faltam. Nas estrelas, conta como uma dica.': 'Zeigt, wo eines der fehlenden Capybaras steckt. Bei den Sternen zählt das als Tipp.',
+  'Deixa folhinhas em várias casas onde não tem capivara. Nas estrelas, conta como uma dica.': 'Legt Blätter auf mehrere Felder ohne Capybara. Bei den Sternen zählt das als Tipp.',
+  'Apaga um erro desta partida: a lupa volta e ele não conta nas estrelas.': 'Löscht einen Fehler aus dieser Runde: Die Lupe kommt zurück und er zählt nicht bei den Sternen.',
+  'uma capivara achada': 'ein gefundenes Capybara',
+  'folhinhas no tabuleiro': 'Blätter auf dem Spielfeld',
+  'a sua lupa de volta': 'deine Lupe zurück',
+  '{ajuda}, sem limite': '{ajuda}, unbegrenzt',
+  '{ajuda}, {n} em estoque': '{ajuda}, {n} übrig',
+  'Nenhum erro para apagar. Continue assim!':
+      'Kein Fehler zum Löschen. Weiter so!',
+  'Erro apagado: a lupa voltou!': 'Fehler gelöscht: Die Lupe ist zurück!',
+  'Trocar {n} laranjas': '{n} Orangen tauschen',
+  'Você tem {n}': 'Du hast {n}',
+  'Ver anúncio e usar': 'Werbung ansehen und nutzen',
+  'Ganhar e usar': 'Holen und nutzen',
+  'Usar agora': 'Jetzt nutzen',
   '1 lupa': '1 Lupe',
   '1 dica': '1 Tipp',
   'Não tem capi aqui!': 'Hier ist kein Capi!',
@@ -340,8 +359,9 @@ const Map<String, String> de = {
   'lilás': 'Lila',
   'pêssego': 'Pfirsich',
   'verde-água': 'Aquamarin',
-  'limão': 'Limette',
+  'azul-escura': 'Dunkelblau',
   'bege': 'Beige',
+  'magenta': 'Magenta',
 
   // ---------- Loja (textos/loja.dart) ----------
   // Catálogo (services/loja.dart).
