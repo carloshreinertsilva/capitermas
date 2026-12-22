@@ -26,7 +26,7 @@ class OutroJogo {
     required this.icone,
     required this.pacote,
     required this.naPlay,
-    this.naAppStore = false,
+    this.idAppStore,
   });
 
   /// Identificador curto (guardado no progresso quando a pessoa toca).
@@ -47,12 +47,12 @@ class OutroJogo {
   /// Já está publicado na Google Play.
   final bool naPlay;
 
-  /// Já está publicado na App Store (nenhum, por enquanto).
-  final bool naAppStore;
+  /// O número do jogo na App Store; nulo enquanto ele não estiver lá.
+  final String? idAppStore;
 
   bool estaNa(LojaDoAparelho loja) => switch (loja) {
     LojaDoAparelho.play => naPlay,
-    LojaDoAparelho.appStore => naAppStore,
+    LojaDoAparelho.appStore => idAppStore != null,
   };
 }
 
@@ -73,16 +73,16 @@ const outrosJogos = <OutroJogo>[
     icone: 'assets/jogos/capiwisp.webp',
     pacote: 'br.dev.chstech.wisp',
     naPlay: true,
+    idAppStore: '6844103334',
   ),
-  // Ainda não está na Play Store (em 13/12/2026 a página dá 404): pronto e
-  // desligado. Quando sair, é só trocar naPlay para true.
   OutroJogo(
     id: 'capihard',
     nome: 'CapiHard',
     frase: '200 fases de desviar. Até qual você chega?',
     icone: 'assets/jogos/capihard.webp',
     pacote: 'com.capihard.app',
-    naPlay: false,
+    naPlay: true,
+    idAppStore: '6845837345',
   ),
 ];
 
@@ -103,8 +103,7 @@ List<OutroJogo> jogosNaLoja(
 /// * Depois de "Agora não", só volta em [esperaDepoisDoNao].
 /// * Jogo que a pessoa já tocou ("Conhecer" ou "Baixar") sai do rodízio.
 /// * Nunca para quem é livre de anúncios (compra ou Clube).
-/// * Só jogos que estão na loja do aparelho: no iPhone, enquanto nenhum
-///   outro jogo estiver na App Store, nunca.
+/// * Só jogos que estão na loja do aparelho.
 /// * Rodízio: a partir de [rodizio], o primeiro jogo disponível na ordem de
 ///   [outrosJogos].
 abstract final class PoliticaDeConvite {

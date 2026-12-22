@@ -150,28 +150,32 @@ void main() {
 
     test('jogo tocado sai do rodízio; todos tocados, nada', () {
       expect(escolher(tocados: {'capiblocks'})!.id, 'capiwisp');
-      expect(escolher(tocados: {'capiblocks', 'capiwisp'}), isNull);
+      expect(escolher(tocados: {'capiblocks', 'capiwisp', 'capihard'}), isNull);
     });
 
     test('nunca para quem é livre de anúncios', () {
       expect(escolher(livre: true), isNull);
     });
 
-    test('nunca no iPhone enquanto nenhum outro jogo estiver na App Store', () {
-      expect(outrosJogos.where((j) => j.naAppStore), isEmpty);
-      expect(escolher(loja: LojaDoAparelho.appStore), isNull);
-      expect(jogosNaLoja(LojaDoAparelho.appStore), isEmpty);
+    test('no iPhone, só os jogos que estão na App Store', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      expect(jogosNaLoja(LojaDoAparelho.appStore).map(Links.doJogo), [
+        'https://apps.apple.com/app/id6844103334',
+        'https://apps.apple.com/app/id6845837345',
+      ]);
+      expect(escolher(loja: LojaDoAparelho.appStore)!.id, 'capiwisp');
     });
 
-    test('CapiHard, desligado, não aparece', () {
-      final capihard = outrosJogos.singleWhere((j) => j.id == 'capihard');
-      expect(capihard.naPlay, isFalse);
+    test('no Android, os três jogos, com link da Play Store', () {
       expect(jogosNaLoja(LojaDoAparelho.play).map((j) => j.id), [
         'capiblocks',
         'capiwisp',
+        'capihard',
       ]);
-      // Nem quando o rodízio cai nele.
-      expect(escolher(rodizio: 2)!.id, 'capiblocks');
+      for (final j in outrosJogos) {
+        expect(Links.doJogo(j), Links.naPlay(j.pacote));
+      }
     });
 
     test('o CapiFind não se convida', () {
@@ -190,7 +194,7 @@ void main() {
         vistos.add(j.id);
         rodizio = PoliticaDeConvite.proximoRodizio(j);
       }
-      expect(vistos, ['capiblocks', 'capiwisp', 'capiblocks', 'capiwisp']);
+      expect(vistos, ['capiblocks', 'capiwisp', 'capihard', 'capiblocks']);
     });
   });
 
@@ -247,7 +251,7 @@ void main() {
       expect(find.text('Já conhece nossos outros jogos?'), findsOneWidget);
       expect(find.text('CapiBlocks'), findsOneWidget);
       expect(find.text('CapiWisp!'), findsOneWidget);
-      expect(find.text('CapiHard'), findsNothing);
+      expect(find.text('CapiHard'), findsOneWidget);
       expect(find.text('CapiFind!'), findsOneWidget); // só o título do menu
       expect(find.bySemanticsLabel('Baixar CapiBlocks'), findsOneWidget);
       expect(find.bySemanticsLabel('Baixar CapiWisp!'), findsOneWidget);
@@ -272,20 +276,17 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('no iPhone: só as redes, sem jogos nem Play Store', (
+    testWidgets('no iPhone: os jogos da App Store e as redes, sem Play Store', (
       tester,
     ) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       try {
         await _montar(tester);
-        expect(find.bySemanticsLabel('Mais jogos'), findsNothing);
-        await _tocar(tester, 'Siga o Capi');
-        expect(find.text('Siga o Capi'), findsOneWidget);
-        expect(find.text('Já conhece nossos outros jogos?'), findsNothing);
-        for (final j in outrosJogos) {
-          expect(find.text(j.nome), findsNothing);
-        }
-        expect(find.bySemanticsLabel(RegExp('^Baixar')), findsNothing);
+        await _tocar(tester, 'Mais jogos');
+        expect(find.text('Já conhece nossos outros jogos?'), findsOneWidget);
+        expect(find.text('CapiBlocks'), findsNothing);
+        expect(find.bySemanticsLabel('Baixar CapiWisp!'), findsOneWidget);
+        expect(find.bySemanticsLabel('Baixar CapiHard'), findsOneWidget);
         expect(find.textContaining('Play'), findsNothing);
         expect(
           find.bySemanticsLabel('Abrir o Instagram do Capi'),
@@ -380,14 +381,14 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('no iPhone não vê', (tester) async {
+    testWidgets('no iPhone convida para um jogo da App Store', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
       try {
         final (s, _) = await _montar(tester);
         _veterano(s.progresso);
         await _abrirVitoria(tester, s, 6);
         expect(find.text('Achou todos!'), findsOneWidget);
-        expect(find.bySemanticsLabel(RegExp('^Conhecer')), findsNothing);
+        expect(find.bySemanticsLabel('Conhecer CapiWisp!'), findsOneWidget);
         await tester.pumpWidget(const SizedBox());
       } finally {
         debugDefaultTargetPlatformOverride = null;

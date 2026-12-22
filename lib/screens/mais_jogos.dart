@@ -39,7 +39,7 @@ OutroJogo? conviteDeHoje(Servicos s) {
 /// Abre a página de [jogo] na loja e tira o jogo do convite.
 void abrirJogo(BuildContext context, OutroJogo jogo) {
   Escopo.of(context).progresso.marcarJogoTocado(jogo.id);
-  abrirLink(context, Links.naPlay(jogo.pacote));
+  abrirLink(context, Links.doJogo(jogo));
 }
 
 /// A folha "Já conhece nossos outros jogos?": um cartão por jogo da loja

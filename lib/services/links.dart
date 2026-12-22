@@ -35,6 +35,13 @@ abstract final class Links {
       'https://play.google.com/store/apps/details?id=$pacote'
       '&referrer=utm_source%3Dcapifind%26utm_medium%3Dapp'
       '%26utm_campaign%3Dmais_jogos';
+
+  /// A página de [jogo] na loja deste aparelho (no iPhone, só App Store).
+  static String doJogo(OutroJogo jogo) => switch (lojaDoAparelho) {
+    LojaDoAparelho.play => naPlay(jogo.pacote),
+    LojaDoAparelho.appStore =>
+      'https://apps.apple.com/app/id${jogo.idAppStore}',
+  };
 }
 
 /// A loja deste aparelho: App Store no iPhone e no Mac (também no site
