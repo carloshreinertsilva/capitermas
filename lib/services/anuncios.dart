@@ -49,6 +49,25 @@ class PoliticaDeAnuncios {
   void registrarTelaCheia(DateTime agora) => ultimoTelaCheia = agora;
 }
 
+/// Quanto um anúncio rendeu, segundo o AdMob (`onPaidEvent`): vira o
+/// evento `ad_revenue` (docs/estatisticas.md). [micros] é o valor em
+/// milionésimos de [moeda]; [formato] é `recompensado` ou `intersticial`;
+/// [precisao] é a do AdMob (`estimated`, `precise`...).
+void registrarReceitaDeAnuncio({
+  required double micros,
+  required String moeda,
+  required String formato,
+  required String precisao,
+}) {
+  if (micros < 0 || moeda.isEmpty) return;
+  Estatisticas.evento('ad_revenue', {
+    'value': micros / 1000000,
+    'currency': moeda,
+    'formato': formato,
+    'precisao': precisao,
+  });
+}
+
 /// Serviço de anúncios usado pelas telas.
 abstract class ServicoDeAnuncios {
   /// Avisado quando um anúncio de tela cheia abre (true) e fecha (false):

@@ -87,6 +87,15 @@ class EntregaAdMob implements EntregaDeAnuncios {
     await _depoisDoConsentimento();
   }
 
+  /// Receita de cada anúncio mostrado, para as estatísticas.
+  static OnPaidEventCallback _receita(String formato) =>
+      (_, micros, precisao, moeda) => registrarReceitaDeAnuncio(
+        micros: micros,
+        moeda: moeda,
+        formato: formato,
+        precisao: precisao.name,
+      );
+
   static bool _novo(DateTime? em) =>
       em != null && DateTime.now().difference(em) < _validade;
 
@@ -106,6 +115,7 @@ class EntregaAdMob implements EntregaDeAnuncios {
       request: const AdRequest(),
       rewardedAdLoadCallback: RewardedAdLoadCallback(
         onAdLoaded: (ad) {
+          ad.onPaidEvent = _receita('recompensado');
           _premiado = ad;
           _premiadoEm = DateTime.now();
           _carregandoPremiado = null;
@@ -165,6 +175,7 @@ class EntregaAdMob implements EntregaDeAnuncios {
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
         onAdLoaded: (ad) {
+          ad.onPaidEvent = _receita('intersticial');
           _intersticial = ad;
           _intersticialEm = DateTime.now();
           _carregandoIntersticial = false;
