@@ -83,11 +83,6 @@ Termos de uso: https://capitermas.vercel.app/termos/
 Privacidade: https://capitermas.vercel.app/privacidade/
 ```
 
-**Novidades desta versão** (110/4000)
-```text
-Primeira versão do CapiFind! 60 fases de lógica no tabuleiro, a fase do dia e dicas que explicam o raciocínio.
-```
-
 ## Inglês (EUA)
 
 **Nome** (9/30)
@@ -141,11 +136,6 @@ Terms of Use: https://capitermas.vercel.app/termos/
 Privacy Policy: https://capitermas.vercel.app/privacidade/
 ```
 
-**Novidades desta versão** (107/4000)
-```text
-The first version of CapiFind! 60 board logic puzzles, a daily puzzle and hints that explain the reasoning.
-```
-
 ## Espanhol (México) e Espanhol (Espanha)
 
 **Nome** (9/30)
@@ -197,11 +187,6 @@ Diseño limpio y partidas cortas para ejercitar el razonamiento en cualquier pau
 Club CapiFind (suscripción mensual o anual, renovación automática): sin anuncios, pistas ilimitadas, marcado automático y todos los niveles del día anteriores. El pago se carga a tu cuenta de Apple y la suscripción se renueva automáticamente, salvo que la canceles al menos 24 horas antes del fin del período actual, en Ajustes › tu nombre › Suscripciones.
 Términos de uso: https://capitermas.vercel.app/termos/
 Privacidad: https://capitermas.vercel.app/privacidade/
-```
-
-**Novidades desta versão** (124/4000)
-```text
-¡La primera versión de CapiFind! 60 niveles de lógica en el tablero, el nivel del día y pistas que explican el razonamiento.
 ```
 
 > Francês, alemão e italiano foram traduzidos sem revisão de um falante
@@ -261,11 +246,6 @@ Conditions d’utilisation : https://capitermas.vercel.app/termos/
 Confidentialité : https://capitermas.vercel.app/privacidade/
 ```
 
-**Novidades desta versão** (133/4000)
-```text
-La première version de CapiFind! 60 puzzles de logique sur une grille, un défi du jour et des indices qui expliquent le raisonnement.
-```
-
 ## Alemão
 
 **Nome** (9/30)
@@ -317,11 +297,6 @@ Finde das Capi!
 CapiFind-Club (Monats- oder Jahresabo, verlängert sich automatisch): keine Werbung, unbegrenzte Tipps, Auto-Markieren und alle früheren Tagesrätsel. Die Zahlung wird über deinen Apple Account abgerechnet, und das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ende des Zeitraums gekündigt wird, unter Einstellungen › dein Name › Abonnements.
 Nutzungsbedingungen: https://capitermas.vercel.app/termos/
 Datenschutz: https://capitermas.vercel.app/privacidade/
-```
-
-**Novidades desta versão** (123/4000)
-```text
-Die erste Version von CapiFind! 60 Logikrätsel auf dem Spielfeld, ein Tagesrätsel und Tipps, die den Gedankengang erklären.
 ```
 
 ## Italiano
@@ -377,11 +352,6 @@ Termini d’uso: https://capitermas.vercel.app/termos/
 Privacy: https://capitermas.vercel.app/privacidade/
 ```
 
-**Novidades desta versão** (124/4000)
-```text
-La prima versione di CapiFind! 60 puzzle di logica sulla griglia, la sfida del giorno e indizi che spiegano il ragionamento.
-```
-
 ## Compras e o Clube CapiFind (desde a 0.2.0)
 
 A Apple exige, na descrição ou nos metadados de um app com assinatura
@@ -412,9 +382,9 @@ Workflow **iOS: ficha da App Store** (Actions → Run workflow), que roda
   promocional, palavras-chave, descrição, URLs de privacidade, suporte e
   marketing, direitos autorais, categorias (Jogos › Quebra-cabeça e
   Casual), as notas da revisão (`docs/loja/formularios.md`) e as capturas
-  (substitui as que já estiverem lá). Não envia binário, "novidades" (é a
-  primeira versão), preço, classificação etária nem build, e **não envia
-  para revisão**.
+  (substitui as que já estiverem lá). As "Novidades desta versão" são as
+  mesmas da Play (`distribution/whatsnew/`). Não envia binário, preço,
+  classificação etária nem build, e **não envia para revisão**.
 
 Continua à mão no App Store Connect, antes de enviar para revisão:
 privacidade do app (respostas em `docs/loja/formularios.md`),

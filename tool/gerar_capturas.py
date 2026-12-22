@@ -5,7 +5,7 @@ Uso (na raiz do projeto):
     python tool/gerar_capturas.py --playwright <pasta com node_modules/playwright>
 
 Passos:
-1. `dart run tool/passos_da_fase.dart 26` (e 3): os passos lógicos das
+1. `dart run tool/passos_da_fase.dart 28` (e 3): os passos lógicos das
    fases usadas na partida e na legenda dos toques (para montar um
    tabuleiro no meio do caminho);
 2. `flutter build web --dart-define=TESTE=true` (liga a árvore de
@@ -57,9 +57,9 @@ BRUTAS = RAIZ / 'build' / 'capturas'
 DESTINO = RAIZ / 'docs' / 'loja' / 'capturas'
 REVISAO = DESTINO / 'revisao' / 'loja-en-US.png'
 # Fases cujos passos lógicos montam o tabuleiro no meio do caminho
-# (tool/capturas_navegador.js): a 26 na partida e a 3 na legenda dos
+# (tool/capturas_navegador.js): a 28 na partida e a 3 na legenda dos
 # toques. A vitória (fase 39) é jogada pela solução.
-FASES = (26, 3)
+FASES = (28, 3)
 PORTA = 8765
 
 FONTE_TITULO = RAIZ / 'assets' / 'fonts' / 'LilitaOne-Regular.ttf'
