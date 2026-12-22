@@ -88,7 +88,7 @@ class Progresso extends ChangeNotifier {
   static const _kRodizio = 'convite_rodizio';
 
   /// Dicas com que o jogador começa.
-  static const dicasIniciais = 3;
+  static const dicasIniciais = 1;
 
   static Future<Progresso> carregar({
     int totalDeFases = 60,

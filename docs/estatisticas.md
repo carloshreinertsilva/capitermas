@@ -24,6 +24,7 @@ configurar.
 | `level_end` | a tentativa terminou | `mode`, `level`, `success`, `fim` (`venceu`, `recomecou`, `saiu`), `seconds`, `erros`, `dicas` |
 | `reward_ad` | pediu um vídeo premiado | `onde` (`dica`, `lupa`, `automatico` e as ajudas `capi`, `folhas`, `volta`), `success` (1 = viu até o fim; 0 = fechou antes ou não havia vídeo) |
 | `interstitial_ad` | apareceu um anúncio entre fases | — |
+| `ad_revenue` | o AdMob informou quanto um anúncio rendeu (`onPaidEvent`) | `value` (na moeda, já dividido por 1.000.000), `currency` (código da moeda), `formato` (`recompensado`, `intersticial`), `precisao` (`estimated`, `precise`, `publisherProvided`, `unknown`) |
 
 Onde cada um sai no código:
 
@@ -31,6 +32,12 @@ Onde cada um sai no código:
 - `tutorial_*`, `level_*` e `reward_ad`: `lib/screens/jogo.dart`.
 - `interstitial_ad`: `lib/services/anuncios.dart` (só quando o anúncio
   apareceu de verdade).
+- `ad_revenue`: `lib/services/admob_sdk.dart`, pela função
+  `registrarReceitaDeAnuncio` de `lib/services/anuncios.dart`. É a
+  estimativa do AdMob por impressão, como no CapiWisp!; o painel diário
+  soma o `value`. Se um dia o AdMob for vinculado ao Firebase, o Google
+  passa a mandar também `ad_impression` com o mesmo valor: não somar os
+  dois.
 
 `level_end` não sai se o celular fechar o app no meio da fase: a
 desistência é `level_start` sem `level_end`, mais os `saiu`. "Reiniciar"
@@ -39,7 +46,7 @@ O Firebase
 mede sozinho a primeira abertura, as sessões, a retenção, o país e o
 aparelho.
 
-`seconds`, `erros`, `dicas` e `ms` são números (métricas); o resto vai como
+`seconds`, `erros`, `dicas`, `ms` e `value` são números (métricas); o resto vai como
 texto (dimensões), com sim/não como `1`/`0`. Nenhum evento leva nome,
 e-mail, localização nem identificador da pessoa.
 
@@ -160,7 +167,9 @@ confira o `firebase.xml`.
 
 1. No Google Analytics da propriedade nova, **Administrador → Definições
    personalizadas**: dimensões de evento `level`, `mode`, `success`, `fim`,
-   `onde` e `primeira`; métricas `seconds`, `erros`, `dicas` e `ms`. Sem
+   `onde`, `primeira`, `formato` e `precisao`; métricas `seconds`,
+   `erros`, `dicas` e `ms`. (`value` e `currency` são parâmetros que o
+   Analytics já conhece: não precisam de cadastro.) Sem
    isso os eventos chegam, mas os dados não aparecem nos relatórios nem na
    API (e só valem dali em diante).
 2. **Administrador → Gerenciamento de acesso da propriedade → +**: adicione

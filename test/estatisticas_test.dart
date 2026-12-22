@@ -416,6 +416,46 @@ void main() {
       expect(nomes(), ['interstitial_ad']);
     });
 
+    test('receita do anúncio: valor na moeda, como número', () async {
+      await Estatisticas.iniciar(ligada: true, criar: () async => d);
+      registrarReceitaDeAnuncio(
+        micros: 12500,
+        moeda: 'BRL',
+        formato: 'recompensado',
+        precisao: 'estimated',
+      );
+      expect(d.eventos.single, {
+        'evento': 'ad_revenue',
+        'value': 0.0125,
+        'currency': 'BRL',
+        'formato': 'recompensado',
+        'precisao': 'estimated',
+      });
+      // Valor inválido ou sem moeda: nada sai.
+      registrarReceitaDeAnuncio(
+        micros: -1,
+        moeda: 'BRL',
+        formato: 'intersticial',
+        precisao: 'precise',
+      );
+      registrarReceitaDeAnuncio(
+        micros: 100,
+        moeda: '',
+        formato: 'intersticial',
+        precisao: 'precise',
+      );
+      expect(d.eventos, hasLength(1));
+      // Estatísticas desligadas: a receita também não sai.
+      await Estatisticas.ligar(false);
+      registrarReceitaDeAnuncio(
+        micros: 100,
+        moeda: 'USD',
+        formato: 'intersticial',
+        precisao: 'precise',
+      );
+      expect(d.eventos, hasLength(1));
+    });
+
     testWidgets('vídeo premiado: conta onde foi pedido e se viu até o fim', (
       tester,
     ) async {
@@ -511,7 +551,7 @@ void main() {
       await _tocar(tester, 'Jogar · Fase 1');
       expect(nomes(), ['level_start']);
       await _errar(tester, 'casa L1 C1');
-      await _tocar(tester, 'Dica, 3 em estoque', quadros: 3);
+      await _tocar(tester, 'Dica, 1 em estoque', quadros: 3);
       await _tocar(tester, 'Voltar', quadros: 10);
       expect(nomes(), ['level_start', 'level_end']);
       final fim = d.eventos.last;

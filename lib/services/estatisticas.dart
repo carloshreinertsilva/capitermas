@@ -75,7 +75,7 @@ abstract final class Estatisticas {
       },
   };
 
-  static const _medidas = {'seconds', 'erros', 'dicas', 'ms'};
+  static const _medidas = {'seconds', 'erros', 'dicas', 'ms', 'value'};
 
   /// De volta ao começo (testes).
   static void reiniciar() {

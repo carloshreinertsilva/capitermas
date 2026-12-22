@@ -97,9 +97,9 @@ void main() {
       expect(find.bySemanticsLabel('lupas 3 de 3'), findsOneWidget);
 
       // Dica: aparece o cartão e "Aplicar" funciona.
-      await tocar(tester, 'Dica, 3 em estoque', quadros: 3);
+      await tocar(tester, 'Dica, 1 em estoque', quadros: 3);
       expect(find.bySemanticsLabel('Aplicar'), findsOneWidget);
-      expect(s.progresso.dicas, 2);
+      expect(s.progresso.dicas, 0);
       await tocar(tester, 'Aplicar');
       expect(find.bySemanticsLabel('Aplicar'), findsNothing);
 

@@ -48,7 +48,8 @@ publicação do site: veja o `README.md`.
   naquela partida; "Sem anúncios" sozinho não dá direito; fase do dia não
   é grátis).
 - Ajudas de consumo (Achar capi, Folhinhas, Voltar erro): regra e
-  estoque inicial em `lib/core/ajudas.dart`. Sem estoque, o jogador vê um
+  estoque inicial em `lib/core/ajudas.dart`: quem começa ganha uma de cada
+  e uma dica, nada além disso (decisão do Carlos). Sem estoque, o jogador vê um
   vídeo premiado; o Clube usa sem limite. Vencer um Desafio pela primeira
   vez dá uma só ajuda, em rodízio. Não há moeda no jogo, e o tabuleiro
   nunca começa com casas entregues (sem pedras nem laranjas): decisão do

@@ -6,9 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test('começa com 3 dicas, fase 1 e nada concluído', () async {
+  test('começa com 1 dica, 1 ajuda de cada, fase 1 e nada concluído', () async {
     final p = await Progresso.carregar();
-    expect(p.dicas, 3);
+    expect(p.dicas, 1);
+    expect(p.ajudas.values, everyElement(1));
     expect(p.faseAtual, 1);
     expect(p.liberada(1), isTrue);
     expect(p.liberada(2), isFalse);
@@ -54,7 +55,7 @@ void main() {
     final q = await Progresso.carregar();
     expect(q.fases[1]!.estrelas, 2);
     expect(q.diariaFeita(DateTime(2026, 12, 8)), isTrue);
-    expect(q.dicas, 2);
+    expect(q.dicas, 0);
     expect(q.marcarAutomatico, isTrue);
     expect(q.viuTutorial('regras'), isTrue);
   });
@@ -65,7 +66,7 @@ void main() {
     for (var i = 0; i < 5; i++) {
       p.gastarDica();
     }
-    expect(p.dicas, 3);
+    expect(p.dicas, 1);
     expect(p.temDica, isTrue);
     expect(p.livreDeAnuncios, isTrue);
   });
