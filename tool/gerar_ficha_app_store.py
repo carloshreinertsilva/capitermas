@@ -10,22 +10,22 @@ Fonte única dos textos: docs/loja/app-store.md (nome, subtítulo, texto
 promocional, palavras-chave e descrição de cada idioma, mais a tabela
 "Dados gerais") e, para as notas da revisão, o bloco de código da seção
 "Informações para a revisão" de docs/loja/formularios.md. Capturas:
-docs/loja/capturas/app-store/<idioma>/NN-*.png (1290 x 2796).
+docs/loja/capturas/app-store/<idioma>/NN-*.png (1290 x 2796). As "Novidades
+desta versão" são as mesmas da Play: distribution/whatsnew/whatsnew-<idioma>.
 
 Saída (nomes conferidos na documentação do deliver,
 https://docs.fastlane.tools/actions/deliver/, e no código dele,
 deliver/lib/deliver/upload_metadata.rb):
 
     metadata/<locale>/{name,subtitle,promotional_text,keywords,description,
-                       privacy_url,support_url,marketing_url}.txt
+                       privacy_url,support_url,marketing_url,release_notes}.txt
     metadata/{copyright,primary_category,primary_first_sub_category,
               primary_second_sub_category}.txt
     metadata/review_information/notes.txt
     screenshots/<locale>/NN-*.png
 
-Não gera release_notes.txt (na primeira versão da App Store não há
-"novidades"), nem contato da revisão (nome, telefone, e-mail) nem conta
-demo: isso fica à mão no App Store Connect.
+Não gera contato da revisão (nome, telefone, e-mail) nem conta demo: isso
+fica à mão no App Store Connect.
 
 Só usa a biblioteca padrão do Python (roda no CI sem instalar nada).
 """
@@ -41,6 +41,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 FICHA = RAIZ / 'docs' / 'loja' / 'app-store.md'
 FORMULARIOS = RAIZ / 'docs' / 'loja' / 'formularios.md'
 CAPTURAS = RAIZ / 'docs' / 'loja' / 'capturas' / 'app-store'
+NOVIDADES = RAIZ / 'distribution' / 'whatsnew'
 SAIDA_PADRAO = RAIZ / 'build' / 'ficha-app-store'
 
 # Locale da Apple (como o deliver chama a pasta) → (seção de app-store.md,
@@ -82,6 +83,7 @@ CATEGORIAS = {
 CAPTURAS_POR_IDIOMA = 6
 TAMANHO_CAPTURA = (1290, 2796)
 LIMITE_NOTAS = 4000
+LIMITE_NOVIDADES = 500  # o da Play, que usa o mesmo texto
 
 
 class Erros:
@@ -216,6 +218,19 @@ def notas_da_revisao(e):
     return notas
 
 
+def novidades_do_idioma(pasta, e):
+    arquivo = NOVIDADES / f'whatsnew-{pasta}'
+    texto = arquivo.read_text(encoding='utf-8').strip() if arquivo.is_file() else ''
+    if not texto:
+        e.erro(f'distribution/whatsnew/whatsnew-{pasta}: falta o texto das novidades')
+        return None
+    if len(texto) > LIMITE_NOVIDADES:
+        e.erro(f'whatsnew-{pasta}: {len(texto)} caracteres (limite {LIMITE_NOVIDADES})')
+    if re.search(r'google|play store|android', texto, re.I):
+        e.erro(f'whatsnew-{pasta}: cita o Android ou a Play Store, e a Apple recusa')
+    return texto
+
+
 def montar(e):
     """Lê tudo e valida. Devolve (arquivos de texto {caminho: conteúdo},
     capturas {caminho de destino: origem}, resumo por locale)."""
@@ -233,6 +248,7 @@ def montar(e):
         campos = textos_do_idioma(secao, nome, e)
         for arquivo in URLS.values():
             campos[arquivo] = gerais[arquivo]
+        campos['release_notes'] = novidades_do_idioma(pasta, e)
         for arquivo, conteudo in campos.items():
             if conteudo is not None:
                 textos[f'metadata/{locale}/{arquivo}.txt'] = conteudo
@@ -290,7 +306,8 @@ def main():
             f'promocional {len(campos["promotional_text"])}/170, '
             f'palavras-chave {len(campos["keywords"])}/100 '
             f'({len(campos["keywords"].encode("utf-8"))} bytes), '
-            f'descrição {len(campos["description"])}/4000, {n} capturas'
+            f'descrição {len(campos["description"])}/4000, '
+            f'novidades {len(campos["release_notes"])}/{LIMITE_NOVIDADES}, {n} capturas'
         )
     notas = textos['metadata/review_information/notes.txt']
     print(f'notas da revisão {len(notas)}/{LIMITE_NOTAS}; categorias '

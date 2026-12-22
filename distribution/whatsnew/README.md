@@ -7,9 +7,7 @@ junto com cada versão. Um arquivo por idioma da ficha da loja
 Há notas em seis idiomas: `pt-BR`, `en-US`, `es-419`, `fr-FR`, `de-DE` e
 `it-IT`. O workflow e o `tool/play_promover.py` enviam todos os arquivos
 `whatsnew-*` desta pasta, e a API recusa notas num idioma que a ficha da
-Play Store não tem. **Antes do próximo envio, crie na Play Console as
-traduções `fr-FR`, `de-DE` e `it-IT` da ficha** (textos em
-`docs/loja/play.md`); sem elas, o envio falha.
+Play Store não tem.
 
-As "Novidades desta versão" da App Store são escritas à mão no App Store
-Connect (os textos da primeira versão estão em `docs/loja/app-store.md`).
+As "Novidades desta versão" da App Store usam estes mesmos textos (workflow
+**iOS: ficha da App Store**): não cite o Android nem a Play Store neles.

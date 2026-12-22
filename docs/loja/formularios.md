@@ -184,7 +184,7 @@ The Club gives: no ads, unlimited hints and helpers, auto-mark (when a capybara 
 ADS AND TRACKING
 Ads come from Google AdMob. Interstitials appear only between levels, never before level 6 nor in the first 5 minutes of a session. Rewarded videos appear only when the player asks for one (a hint, a helper, +1 magnifier, or auto-mark for one level).
 The app does not call App Tracking Transparency by itself: on the first launch, Google's User Messaging Platform (AdMob SDK) shows the consent form where the law requires it and, on iOS, its explanation message followed by the system App Tracking Transparency prompt. The player may decline both; the game works the same.
-Because the app is not published yet, AdMob may not serve ads to it during review. In that case "No video available right now" appears when a rewarded video is requested, and no interstitial is shown. This is expected; the rest of the game works normally.
+AdMob may not serve ads to the build during review. In that case "No video available right now" appears when a rewarded video is requested, and no interstitial is shown. This is expected; the rest of the game works normally.
 
 CONTACT
 contato@chstech.dev.br
