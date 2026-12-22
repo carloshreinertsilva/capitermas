@@ -12,14 +12,16 @@ enum Ajuda {
   capi(inicial: 1),
 
   /// Deixa folhinhas em casas sem capivara.
-  folhas(inicial: 2),
+  folhas(inicial: 1),
 
   /// Apaga um erro: a lupa volta e ele não conta nas estrelas.
   volta(inicial: 1);
 
   const Ajuda({required this.inicial});
 
-  /// Estoque de quem começa a jogar.
+  /// Estoque de quem começa a jogar: uma de cada, só para experimentar
+  /// (decisão do Carlos, 22/12/2026). A dica segue a mesma regra
+  /// (`Progresso.dicasIniciais`).
   final int inicial;
 
   /// Textos em português: são as chaves da tradução.

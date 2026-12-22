@@ -447,7 +447,7 @@ void main() {
           // Partida: dica, sem dicas, recomeçar.
           await tocar(tester, t('Jogar · Fase {n}', {'n': 1}));
           conferir();
-          await tocar(tester, t('Dica, {n} em estoque', {'n': 3}), quadros: 3);
+          await tocar(tester, t('Dica, {n} em estoque', {'n': 1}), quadros: 3);
           expect(find.bySemanticsLabel(t('Aplicar')), findsOneWidget);
           conferir();
           await tocar(tester, t('Fechar dica'));

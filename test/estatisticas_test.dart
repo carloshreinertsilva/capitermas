@@ -551,7 +551,7 @@ void main() {
       await _tocar(tester, 'Jogar · Fase 1');
       expect(nomes(), ['level_start']);
       await _errar(tester, 'casa L1 C1');
-      await _tocar(tester, 'Dica, 3 em estoque', quadros: 3);
+      await _tocar(tester, 'Dica, 1 em estoque', quadros: 3);
       await _tocar(tester, 'Voltar', quadros: 10);
       expect(nomes(), ['level_start', 'level_end']);
       final fim = d.eventos.last;
