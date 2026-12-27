@@ -13,6 +13,14 @@ const Map<String, String> enJogo = {
       'just one capybara, and there’s also one in every row and every '
       'column. None of them touch, not even diagonally.\n\nYou have 3 '
       'magnifiers: looking where there’s no capybara costs one magnifier.',
+  'Cor {cor}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Only this {cor} square is left. Tap it twice!',
+  'Linha {n}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Row {n}: only this square is left. Tap it twice!',
+  'Tem capi aqui! Toque 2 vezes na casa que brilha.':
+      'There’s a capy here! Tap the glowing square twice.',
+  'Isso! Agora toque de novo na mesma casa.':
+      'Yes! Now tap the same square again.',
   '1 toque: aqui não tem capi': '1 tap: no capy here',
   'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal de que '
           'ali não tem capivara. Toque de novo para tirar a folhinha. '
@@ -165,6 +173,14 @@ const Map<String, String> esJogo = {
       'esconde una sola capibara, y también hay una en cada fila y en cada '
       'columna. Ninguna toca a otra, ni siquiera en diagonal.\n\nTienes 3 '
       'lupas: buscar donde no hay capibara cuesta una lupa.',
+  'Cor {cor}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Color {cor}: solo queda esta casilla. ¡Tócala 2 veces!',
+  'Linha {n}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Fila {n}: solo queda esta casilla. ¡Tócala 2 veces!',
+  'Tem capi aqui! Toque 2 vezes na casa que brilha.':
+      '¡Aquí hay un capi! Toca 2 veces la casilla que brilla.',
+  'Isso! Agora toque de novo na mesma casa.':
+      '¡Eso! Ahora toca otra vez la misma casilla.',
   '1 toque: aqui não tem capi': '1 toque: aquí no hay capi',
   'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal de que '
           'ali não tem capivara. Toque de novo para tirar a folhinha. '

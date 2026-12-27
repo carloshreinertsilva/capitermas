@@ -4,8 +4,8 @@ import 'package:capi_termas/core/partida.dart';
 import 'package:capi_termas/main.dart';
 import 'package:capi_termas/screens/jogo.dart';
 import 'package:capi_termas/ui/desenhos.dart';
-import 'package:capi_termas/ui/festa_do_tabuleiro.dart';
 import 'package:capi_termas/ui/tabuleiro.dart';
+import 'package:capi_termas/ui/festa_do_tabuleiro.dart';
 import 'package:capi_termas/servicos.dart';
 import 'package:capi_termas/services/anuncios.dart';
 import 'package:capi_termas/services/loja.dart';
@@ -319,6 +319,53 @@ void main() {
     expect(find.byKey(const ValueKey('capi')), findsOneWidget);
     await tocar(tester, find.text('Entendi!'));
     await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('primeira vitória guiada: aponta até vencer e não volta', (
+    tester,
+  ) async {
+    final s = await montar(tester, const Size(360, 640));
+    s.progresso.marcarTutorial('regras');
+    await tocar(tester, 'Jogar · Fase 1');
+    final p = s.fases.campanha[0];
+    expect(
+      find.text('Cor azul: só sobrou esta casa. Toque 2 vezes nela!'),
+      findsOneWidget,
+    );
+    // Com uma dica aberta, só a dica aparece.
+    await tocar(tester, 'Dica, 1 em estoque', quadros: 3);
+    expect(find.byType(DestaqueDaGuia), findsNothing);
+    await tocar(tester, 'Fechar dica');
+    // Segue o brilho com toques lentos (relógio de verdade).
+    for (var i = 0; i < p.n; i++) {
+      expect(find.byType(DestaqueDaGuia), findsOneWidget);
+      await tester.tapAt(tester.getCenter(find.byType(DestaqueDaGuia)));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(
+        find.text('Isso! Agora toque de novo na mesma casa.'),
+        findsOneWidget,
+      );
+      await tester.runAsync(
+        () => Future<void>.delayed(
+          janelaDoToqueDuplo + const Duration(milliseconds: 50),
+        ),
+      );
+      await tester.tapAt(tester.getCenter(find.byType(DestaqueDaGuia)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Achou todos!'), findsOneWidget);
+    // Na fase 2 não há guia, nem na fase 1 jogada de novo.
+    await tocar(tester, 'Próxima fase', quadros: 8);
+    expect(find.text('Fase 2'), findsOneWidget);
+    expect(find.byType(DestaqueDaGuia), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    expect(partidaGuiada(fase: 1, venceuAFase1: false), isTrue);
+    expect(partidaGuiada(fase: 1, venceuAFase1: true), isFalse);
+    expect(partidaGuiada(fase: 2, venceuAFase1: false), isFalse);
+    expect(partidaGuiada(venceuAFase1: false), isFalse);
   });
 
   test('legenda dos toques: só nas primeiras fases', () {

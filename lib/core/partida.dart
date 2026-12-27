@@ -64,6 +64,7 @@ class Partida extends ChangeNotifier {
   Partida(
     this.p, {
     this._marcarAutomatico = false,
+    this.guiada = false,
     DateTime Function()? relogio,
   }) : _relogio = relogio ?? DateTime.now,
        marcas = List<int>.filled(p.casas, desconhecida) {
@@ -91,6 +92,18 @@ class Partida extends ChangeNotifier {
 
   /// Casas que uma capivara em cada casa descarta.
   late final List<Set<int>> _alcance;
+
+  /// Partida guiada (a primeira vitória): [guia] aponta a próxima casa certa
+  /// até o fim, de graça e sem contar como dica.
+  final bool guiada;
+
+  Passo? _guia;
+
+  /// O passo que mostra a próxima capivara numa partida [guiada], ou null.
+  Passo? get guia => travada ? null : _guia;
+
+  /// A casa que a [guia] aponta.
+  int? get casaDaGuia => guia?.colocar.first;
 
   /// Marca do jogador em cada casa.
   final List<int> marcas;
@@ -193,16 +206,24 @@ class Partida extends ChangeNotifier {
   /// folhinha (posta com o dedo ou automática). O par custa um só passo de
   /// desfazer (a casa volta a ser o que era antes dos dois toques).
   /// Capivara fora da solução não fica: vira erro (ver [_errar]).
+  ///
+  /// Na casa da [guia] o segundo toque vale mesmo devagar: quem ainda não
+  /// pegou o jeito do toque duplo veria só a folhinha aparecer e sumir. E,
+  /// na partida [guiada], um toque a mais não tira a capivara já achada.
   void tocar(int c) {
     if (_venceu || travada || vaziasDeErro.contains(c)) {
       return;
     }
+    if (guiada && marcas[c] == capivara) return;
     final agora = _relogio();
     final toqueEm = _toqueEm;
+    final mesmaCasa = _casaDoToque == c;
+    final naGuia = c == casaDaGuia && marcas[c] == vazia;
     final duplo =
-        _casaDoToque == c &&
-        toqueEm != null &&
-        agora.difference(toqueEm) <= janelaDoToqueDuplo;
+        naGuia ||
+        (mesmaCasa &&
+            toqueEm != null &&
+            agora.difference(toqueEm) <= janelaDoToqueDuplo);
     _esquecerToque();
     if (duplo) {
       if (!p.ehCapivaraDaSolucao(c)) {
@@ -213,6 +234,7 @@ class Partida extends ChangeNotifier {
         return;
       }
       // Reaproveita a foto do primeiro toque: desfazer volta ao que era.
+      if (!mesmaCasa) _fotografar();
       _definir(c, capivara);
       _depoisDeMudar();
       return;
@@ -496,5 +518,6 @@ class Partida extends ChangeNotifier {
     }
     _conflitos = conf;
     _venceu = capis.length == n && conf.isEmpty;
+    _guia = guiada && !_venceu ? _logica.proximaCapivara(capis) : null;
   }
 }

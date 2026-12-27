@@ -39,6 +39,11 @@ Onde cada um sai no código:
   passa a mandar também `ad_impression` com o mesmo valor: não somar os
   dois.
 
+**Primeira vitória:** `level_end` com `level` 1 e `fim` = `venceu` sobre
+`level_start` com `level` 1, por versão do app. Da 0.4.1 em diante a fase 1
+é guiada até a primeira vitória; antes, 17 de 199 venciam (18 a
+26/12/2026). O primeiro alvo é metade.
+
 `level_end` não sai se o celular fechar o app no meio da fase: a
 desistência é `level_start` sem `level_end`, mais os `saiu`. "Reiniciar"
 (limpar o tabuleiro, com o tempo correndo) não conta como outra tentativa.

@@ -497,6 +497,7 @@ void main() {
               if (f.evaluate().isEmpty) break;
               await tester.tap(f);
               await tester.pump(const Duration(milliseconds: 50));
+              conferir(); // a frase da partida guiada
             }
           }
           for (var i = 0; i < 20; i++) {

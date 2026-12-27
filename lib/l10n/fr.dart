@@ -172,6 +172,14 @@ const Map<String, String> fr = {
       'cache un seul capybara, et il y en a aussi un dans chaque ligne et '
       'chaque colonne. Aucun ne touche un autre, même en diagonale.\n\nTu '
       'as 3 loupes : chercher là où il n’y a pas de capybara coûte une loupe.',
+  'Cor {cor}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Couleur {cor} : il ne reste que cette case. Appuie 2 fois dessus !',
+  'Linha {n}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Ligne {n} : il ne reste que cette case. Appuie 2 fois dessus !',
+  'Tem capi aqui! Toque 2 vezes na casa que brilha.':
+      'Un capi est ici ! Appuie 2 fois sur la case qui brille.',
+  'Isso! Agora toque de novo na mesma casa.':
+      'Oui ! Appuie encore sur la même case.',
   '1 toque: aqui não tem capi': '1 appui : pas de capi ici',
   'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal de que '
           'ali não tem capivara. Toque de novo para tirar a folhinha. '
