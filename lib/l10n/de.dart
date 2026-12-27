@@ -174,6 +174,14 @@ const Map<String, String> de = {
       'Spalte ist eins. Keins berührt ein anderes, auch nicht '
       'diagonal.\n\nDu hast 3 Lupen: Suchst du, wo kein Capybara ist, '
       'kostet das eine Lupe.',
+  'Cor {cor}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Farbe {cor}: Nur dieses Feld ist übrig. Tipp 2× darauf!',
+  'Linha {n}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Zeile {n}: Nur dieses Feld ist übrig. Tipp 2× darauf!',
+  'Tem capi aqui! Toque 2 vezes na casa que brilha.':
+      'Hier ist ein Capi! Tipp 2× auf das leuchtende Feld.',
+  'Isso! Agora toque de novo na mesma casa.':
+      'Ja! Tipp noch einmal auf dasselbe Feld.',
   '1 toque: aqui não tem capi': '1× tippen: Hier ist kein Capi',
   'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal de que '
           'ali não tem capivara. Toque de novo para tirar a folhinha. '

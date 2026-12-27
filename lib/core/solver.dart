@@ -149,6 +149,22 @@ class Logica {
     return false;
   }
 
+  /// O passo que põe a próxima capivara, com as [achadas] já no tabuleiro
+  /// (null se não falta nenhuma). As eliminações do caminho ficam por conta
+  /// da lógica: o jogador não precisa ter marcado nada.
+  Passo? proximaCapivara(Iterable<int> achadas) {
+    final st = estadoInicial();
+    for (final c in achadas) {
+      colocar(st, c);
+    }
+    for (var i = 0; i < 400; i++) {
+      final passo = proximoPasso(st);
+      if (passo == null || passo.colocar.isNotEmpty) return passo;
+      aplicar(st, passo);
+    }
+    return null;
+  }
+
   /// O próximo passo lógico a partir de [st], ou null se travou.
   /// [nivelMax] limita as técnicas usadas.
   Passo? proximoPasso(List<int> st, {int nivelMax = 3}) {

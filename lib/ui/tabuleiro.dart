@@ -135,6 +135,9 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
 
   Puzzle get p => widget.partida.p;
 
+  /// A casa que a partida guiada aponta; uma dica aberta fala mais alto.
+  int? get _guia => widget.dica == null ? widget.partida.casaDaGuia : null;
+
   int? _casaEm(Offset pos, double casa) {
     final col = (pos.dx / casa).floor(), lin = (pos.dy / casa).floor();
     if (col < 0 || lin < 0 || col >= p.n || lin >= p.n) return null;
@@ -226,6 +229,17 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
                                     width: casa,
                                     height: casa,
                                     child: _casa(c, casa),
+                                  ),
+                                if (_guia case final g?)
+                                  Positioned(
+                                    left: p.coluna(g) * casa,
+                                    top: p.linha(g) * casa,
+                                    width: casa,
+                                    height: casa,
+                                    child: DestaqueDaGuia(
+                                      key: ValueKey('guia$g'),
+                                      lado: casa,
+                                    ),
                                   ),
                                 Positioned.fill(child: _balaoDeErro(casa)),
                               ],
@@ -465,6 +479,94 @@ class _TabuleiroState extends State<Tabuleiro> with TickerProviderStateMixin {
         behavior: HitTestBehavior.opaque,
         onTap: () => partida.tocar(c),
         child: conteudo,
+      ),
+    );
+  }
+}
+
+/// Primeira vitória: a próxima casa certa brilha e um dedo toca duas vezes
+/// nela. Não pega toques (eles vão para a casa).
+class DestaqueDaGuia extends StatefulWidget {
+  const DestaqueDaGuia({super.key, required this.lado});
+  final double lado;
+
+  @override
+  State<DestaqueDaGuia> createState() => _DestaqueDaGuiaState();
+}
+
+class _DestaqueDaGuiaState extends State<DestaqueDaGuia>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _ciclo = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _ciclo.stop();
+    } else if (!_ciclo.isAnimating) {
+      _ciclo.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _ciclo.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lado = widget.lado;
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: AnimatedBuilder(
+          animation: _ciclo,
+          builder: (_, _) {
+            final t = _ciclo.value;
+            final brilho = .5 - .5 * cos(t * pi * 2);
+            // Dois toques rápidos e uma pausa.
+            var aperto = 0.0;
+            for (final k in const [.25, .42]) {
+              aperto = max(aperto, 1 - (t - k).abs() / .07);
+            }
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: Container(
+                    margin: const EdgeInsets.all(1),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: .12 + .28 * brilho),
+                      borderRadius: BorderRadius.circular(lado * .18),
+                      border: Border.all(
+                        color: Tema.laranja,
+                        width: 3 + 2 * brilho,
+                      ),
+                    ),
+                  ),
+                ),
+                // O dedo, com a ponta perto do meio da casa.
+                Positioned(
+                  left: lado * .38,
+                  top: lado * (.4 + .06 * aperto),
+                  child: Transform.scale(
+                    scale: 1 - aperto * .16,
+                    alignment: Alignment.topLeft,
+                    child: Icon(
+                      Icons.touch_app_rounded,
+                      size: lado * .56,
+                      color: Tema.tinta,
+                      shadows: const [Shadow(color: Tema.creme, blurRadius: 6)],
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
     );
   }

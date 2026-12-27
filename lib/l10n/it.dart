@@ -173,6 +173,14 @@ const Map<String, String> it = {
       'nasconde un solo capibara, e ce n’è anche uno in ogni riga e in ogni '
       'colonna. Nessuno tocca un altro, nemmeno in diagonale.\n\nHai 3 '
       'lenti: cercare dove non c’è un capibara costa una lente.',
+  'Cor {cor}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Colore {cor}: resta solo questa casella. Toccala 2 volte!',
+  'Linha {n}: só sobrou esta casa. Toque 2 vezes nela!':
+      'Riga {n}: resta solo questa casella. Toccala 2 volte!',
+  'Tem capi aqui! Toque 2 vezes na casa que brilha.':
+      'Qui c’è un capi! Tocca 2 volte la casella che brilla.',
+  'Isso! Agora toque de novo na mesma casa.':
+      'Sì! Ora tocca di nuovo la stessa casella.',
   '1 toque: aqui não tem capi': '1 tocco: qui niente capi',
   'Toque uma vez numa casa para deixar uma folhinha: é o seu sinal de que '
           'ali não tem capivara. Toque de novo para tirar a folhinha. '

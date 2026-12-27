@@ -461,6 +461,91 @@ void main() {
     });
   });
 
+  group('partida guiada (primeira vitória)', () {
+    test('aponta uma casa certa por vez até vencer, sem contar dica', () {
+      final pt = Partida(f1, guiada: true);
+      final vistas = <int>{};
+      while (!pt.venceu) {
+        final c = pt.casaDaGuia!;
+        expect(f1.ehCapivaraDaSolucao(c), isTrue);
+        expect(vistas.add(c), isTrue);
+        pt.porCapivara(c);
+      }
+      expect(vistas, hasLength(f1.n));
+      expect(pt.casaDaGuia, isNull);
+      expect((pt.dicasUsadas, pt.erros, pt.gotas), (0, 0, gotasIniciais));
+    });
+
+    test('segue apontando uma casa certa em qualquer ordem', () {
+      for (var r = 0; r < f1.n; r++) {
+        final pt = Partida(f1, guiada: true)..porCapivara(certa(f1, r));
+        while (!pt.venceu) {
+          expect(f1.ehCapivaraDaSolucao(pt.casaDaGuia!), isTrue);
+          pt.porCapivara(pt.casaDaGuia!);
+        }
+      }
+    });
+
+    test('na casa apontada, o segundo toque vale mesmo devagar', () {
+      var agora = DateTime(2026);
+      final pt = Partida(f1, guiada: true, relogio: () => agora);
+      final c = pt.casaDaGuia!;
+      pt.tocar(c);
+      expect(pt.marcas[c], vazia);
+      agora = agora.add(const Duration(seconds: 5));
+      pt.tocar(c);
+      expect(pt.marcas[c], capivara);
+      expect(pt.casaDaGuia, isNot(c));
+      // Um toque a mais não tira a capivara; desfazer tira.
+      pt.tocar(c);
+      expect(pt.marcas[c], capivara);
+      pt.desfazer();
+      expect(pt.marcas[c], isNot(capivara));
+      expect(pt.casaDaGuia, c);
+    });
+
+    test('folhinha deixada na casa apontada: um toque acha a capivara', () {
+      var agora = DateTime(2026);
+      final pt = Partida(f1, guiada: true, relogio: () => agora);
+      final c = pt.casaDaGuia!;
+      pt
+        ..comecarArrasto()
+        ..pintarVazia(c);
+      agora = agora.add(const Duration(seconds: 5));
+      pt.tocar(c);
+      expect(pt.marcas[c], capivara);
+      pt.desfazer();
+      expect(pt.marcas[c], vazia);
+    });
+
+    test('nas outras casas e fora da guia, o toque lento continua igual', () {
+      var agora = DateTime(2026);
+      for (final (guiada, c) in [
+        (true, erradas(f1).first),
+        (false, certa(f1, 0)),
+      ]) {
+        final pt = Partida(f1, guiada: guiada, relogio: () => agora);
+        pt.tocar(c);
+        agora = agora.add(const Duration(seconds: 5));
+        pt.tocar(c);
+        expect(pt.marcas[c], desconhecida);
+        expect(pt.gotas, gotasIniciais);
+      }
+      expect(Partida(f1).casaDaGuia, isNull);
+    });
+
+    test('some sem lupas e volta ao continuar', () {
+      final pt = Partida(f1, guiada: true);
+      for (final c in erradas(f1).take(3)) {
+        pt.porCapivara(c);
+      }
+      expect(pt.travada, isTrue);
+      expect(pt.casaDaGuia, isNull);
+      pt.continuar();
+      expect(pt.casaDaGuia, isNotNull);
+    });
+  });
+
   test('desfazer volta um passo de cada vez', () {
     final pt = Partida(f1, marcarAutomatico: true);
     final c = certa(f1, 0);

@@ -55,6 +55,10 @@ publicação do site: veja o `README.md`.
   nunca começa com casas entregues (sem pedras nem laranjas): decisão do
   Carlos.
   Achar capi e Folhinhas contam como dica nas estrelas. Desfazer é livre.
+- A primeira vitória é guiada (aprovado pelo Carlos em 27/12/2026): na fase 1,
+  até o jogador vencer uma vez, a próxima casa certa brilha, de graça e
+  sem contar como dica (`partidaGuiada` em `lib/screens/jogo.dart`,
+  `Partida.guia`). Nela, o segundo toque vale mesmo devagar.
 - Anúncios (AdMob) e compras (`in_app_purchase`) são de verdade desde a
   0.2.0 (`docs/admob.md`, `docs/compras.md`); a versão simulada fica só
   para os testes e a web em depuração. IDs do AdMob num lugar só

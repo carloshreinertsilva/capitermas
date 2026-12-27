@@ -10,7 +10,7 @@ import '../core/partida.dart';
 import '../core/puzzle.dart';
 import '../l10n/idioma.dart';
 import '../servicos.dart';
-import '../core/solver.dart' show vazia;
+import '../core/solver.dart' show Passo, vazia;
 import '../services/audio.dart';
 import '../services/estatisticas.dart';
 import '../services/progresso.dart';
@@ -110,6 +110,10 @@ class _TelaJogoState extends State<TelaJogo> with WidgetsBindingObserver {
     _partida = Partida(
       p,
       marcarAutomatico: prog.marcarAutomatico && _podeAutomatico(prog),
+      guiada: partidaGuiada(
+        fase: widget.jogo.fase,
+        venceuAFase1: prog.fases.containsKey(1),
+      ),
     )..addListener(_aoMudar);
     _relogio = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
@@ -1113,8 +1117,27 @@ class _BotaoPequeno extends StatelessWidget {
 bool mostrarLegendaDosToques({int? fase, required int concluidas}) =>
     fase != null ? fase <= 3 : concluidas < 3;
 
-/// Situação da partida quando não há dica: a regra, ou a legenda dos toques
-/// nas primeiras fases.
+/// A primeira vitória é guiada: na fase 1, até vencer uma vez, o tabuleiro
+/// aponta a próxima casa certa (de graça e sem contar como dica).
+bool partidaGuiada({int? fase, required bool venceuAFase1}) =>
+    fase == 1 && !venceuAFase1;
+
+/// A frase da partida guiada: por que a capivara está ali e o que fazer.
+String textoDaGuia(Passo passo, {required bool comFolhinha}) {
+  if (comFolhinha) return tr('Isso! Agora toque de novo na mesma casa.');
+  final args = argsDaDica(passo.args);
+  if (args.containsKey('cor')) {
+    return tr('Cor {cor}: só sobrou esta casa. Toque 2 vezes nela!', args);
+  }
+  // O resolvedor diz a unidade no texto; as outras ficam na frase geral.
+  if (passo.texto.startsWith('Na linha {n} só sobrou')) {
+    return tr('Linha {n}: só sobrou esta casa. Toque 2 vezes nela!', args);
+  }
+  return tr('Tem capi aqui! Toque 2 vezes na casa que brilha.');
+}
+
+/// Situação da partida quando não há dica: a frase da partida guiada, a
+/// regra, ou a legenda dos toques nas primeiras fases.
 class _Situacao extends StatelessWidget {
   const _Situacao({required this.partida, this.legenda = false});
   final Partida partida;
@@ -1122,6 +1145,40 @@ class _Situacao extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (partida.guia case final passo?) {
+      final casa = passo.colocar.first;
+      final texto = textoDaGuia(
+        passo,
+        comFolhinha: partida.marcas[casa] == vazia,
+      );
+      return Semantics(
+        // Quem usa leitor de tela não vê o brilho: a casa vai no rótulo.
+        label: '$texto ${rotuloDaCasa(partida, casa)}',
+        liveRegion: true,
+        excludeSemantics: true,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              const IconeDoToque(duplo: true, tamanho: 34),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  texto,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Tema.texto(
+                    16,
+                    cor: Tema.madeiraEscura,
+                    peso: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     if (legenda && !partida.venceu && !partida.travada) {
       return Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
